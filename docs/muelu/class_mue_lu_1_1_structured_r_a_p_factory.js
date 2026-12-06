@@ -14,6 +14,7 @@ var class_mue_lu_1_1_structured_r_a_p_factory =
     [ "GetStructuredGraph", "class_mue_lu_1_1_structured_r_a_p_factory.html#aeca638d80574cb18e5a0b43c0238e6bf", null ],
     [ "DetectFineStencil", "class_mue_lu_1_1_structured_r_a_p_factory.html#afd61fa85cc5b5998c6758e2a4b046cf7", null ],
     [ "DeriveCoarseRAPStencil", "class_mue_lu_1_1_structured_r_a_p_factory.html#af53cc9352545711700b01c72f3309cfa", null ],
+    [ "MakeCoarseStencilMetadata", "class_mue_lu_1_1_structured_r_a_p_factory.html#acc86dcdc3a7004c8b3d2cd02cd4285b7", null ],
     [ "ConfigureRAPFactoryDelegate", "class_mue_lu_1_1_structured_r_a_p_factory.html#a699630949922d21cc3d943e81828adbf", null ],
     [ "GetStructuredMetadataFactory", "class_mue_lu_1_1_structured_r_a_p_factory.html#a27f986e8e8c1a9e264cf8e4f61052c92", null ],
     [ "hasDeclaredInput_", "class_mue_lu_1_1_structured_r_a_p_factory.html#a932d126750afd382cf96f1c9c79d123f", null ],

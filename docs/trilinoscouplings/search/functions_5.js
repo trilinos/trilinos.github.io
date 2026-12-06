@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['gethgradbasis_0',['getHGradBasis',['../example___poisson__stk_8cpp.html#a57776f3b7821490a97dd1d49710faa17',1,'example_Poisson_stk.cpp']]],
-  ['getpamgenmesh_1',['getPamgenMesh',['../example___stabilized_a_d_r_8cpp.html#a104cc80b573c41d04d419dfc07c64d91',1,'example_StabilizedADR.cpp']]]
+  ['rebalance_5flinearproblem_0',['Rebalance_LinearProblem',['../class_trilinos_couplings_1_1_rebalance___linear_problem.html#ae725f3b984d65c716d43b8c3321ed4e2',1,'TrilinosCouplings::Rebalance_LinearProblem']]]
 ];

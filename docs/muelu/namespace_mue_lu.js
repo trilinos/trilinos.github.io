@@ -15,8 +15,7 @@ var namespace_mue_lu =
       [ "getSmoother", "namespace_mue_lu_1_1_adaptive_details.html#a80e4fcc1bdcb9c63d2673a40c459ad92", null ]
     ] ],
     [ "StructuredRAPFactoryDetails", "namespace_mue_lu_1_1_structured_r_a_p_factory_details.html", [
-      [ "getLocalNodeIndices", "namespace_mue_lu_1_1_structured_r_a_p_factory_details.html#ac6a3fda17f060645b825e2bce25f8fa4", null ],
-      [ "resolveNeighbor", "namespace_mue_lu_1_1_structured_r_a_p_factory_details.html#af4b09167feb8744f2b9618c89346e4fc", null ]
+      [ "getLocalNodeIndices", "namespace_mue_lu_1_1_structured_r_a_p_factory_details.html#ac6a3fda17f060645b825e2bce25f8fa4", null ]
     ] ],
     [ "MueLuIntrepid", "namespace_mue_lu_1_1_mue_lu_intrepid.html", [
       [ "BasisFactory", "namespace_mue_lu_1_1_mue_lu_intrepid.html#af22c860bee501b5ffa0e720d8d8b968d", null ],
