@@ -152,13 +152,14 @@ class Anasazi::MultiVecTraits&lt; ScalarType, MV &gt;</div><p>Traits class which
   </dd>
 </dl>
 <p>This traits class tells <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a>'s solvers how to perform multivector operations for the multivector type MV. These operations include creating copies or views, finding the number of rows or columns (i.e., vectors) in a given multivector, and computing inner products, norms, and vector sums. (<a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a>'s solvers use the <a class="el" href="class_anasazi_1_1_operator_traits.html" title="Virtual base class which defines basic traits for the operator type.">OperatorTraits</a> traits class to apply operators to multivectors.)</p>
-<p><a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> gives users two different ways to tell its solvers how to compute with multivectors of a given type MV. The first and preferred way is for users to specialize <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a>, this traits class, for their given MV type. <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> provides specializations for MV = Epetra_MultiVector, Tpetra::MultiVector, and Thyra::MultiVectorBase. The second way is for users to make their multivector type (or a wrapper thereof) inherit from <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>. This works because <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> provides a specialization of <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> for <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>. Specializing <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> is more flexible because it does not require a multivector type to inherit from <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>; this is possible even if you do not have control over the interface of a class.</p>
-<p>If you have a different multivector type MV that you would like to use with <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a>, and if that type does not inherit from <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>, then you must implement a specialization of <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> for MV. Otherwise, this traits class will report a compile-time error (relating to <a class="el" href="struct_anasazi_1_1_undefined_multi_vec_traits.html" title="Used by MultiVecTraits to report lack of a specialization.">UndefinedMultiVecTraits</a>). Specializing <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> for your MV type is not hard. Just look at the examples for Epetra_MultiVector (in anasazi/epetra/src/AnasaziEpetraAdapter.hpp) and Tpetra::MultiVector (in <a class="el" href="_anasazi_tpetra_adapter_8hpp.html" title="Partial specialization of Anasazi::MultiVecTraits and Anasazi::OperatorTraits for Tpetra objects.">anasazi/tpetra/src/AnasaziTpetraAdapter.hpp</a>).</p>
-<dl class="section note"><dt>Note</dt><dd>You do <em>not</em> need to write a specialization of <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> if you are using Epetra, Tpetra, or Thyra multivectors. <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> already provides specializations for these types. Just relax and enjoy using the solvers! </dd></dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="_l_o_b_p_c_g_custom_status_test_8cpp-example.html#_a11">LOBPCGCustomStatusTest.cpp</a>, <a class="el" href="_trace_min_davidson_generalized_ex_8cpp-example.html#_a0">TraceMinDavidsonGeneralizedEx.cpp</a>, <a class="el" href="_trace_min_davidson_laplacian_ex_8cpp-example.html#_a0">TraceMinDavidsonLaplacianEx.cpp</a>, <a class="el" href="_trace_min_davidson_spec_trans_ex_8cpp-example.html#_a0">TraceMinDavidsonSpecTransEx.cpp</a>, and <a class="el" href="_trace_min_davidson_user_op_ex_8cpp-example.html#_a0">TraceMinDavidsonUserOpEx.cpp</a>.</dd>
+<p><a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> gives users two different ways to tell its solvers how to compute with multivectors of a given type MV. The first and preferred way is for users to specialize <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a>, this traits class, for their given MV type. <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> provides specializations for MV = Tpetra::MultiVector and Thyra::MultiVectorBase. <br  />
+ The second way is for users to make their multivector type (or a wrapper thereof) inherit from <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>. This works because <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> provides a specialization of <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> for <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>. Specializing <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> is more flexible because it does not require a multivector type to inherit from <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>; this is possible even if you do not have control over the interface of a class.</p>
+<p>If you have a different multivector type MV that you would like to use with <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a>, and if that type does not inherit from <a class="el" href="class_anasazi_1_1_multi_vec.html" title="Interface for multivectors used by Anasazi&#39;s linear solvers.">MultiVec</a>, then you must implement a specialization of <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> for MV. Otherwise, this traits class will report a compile-time error (relating to <a class="el" href="struct_anasazi_1_1_undefined_multi_vec_traits.html" title="Used by MultiVecTraits to report lack of a specialization.">UndefinedMultiVecTraits</a>). Specializing <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> for your MV type is not hard. Just look at the examples for Tpetra::MultiVector (in <a class="el" href="_anasazi_tpetra_adapter_8hpp.html" title="Partial specialization of Anasazi::MultiVecTraits and Anasazi::OperatorTraits for Tpetra objects.">anasazi/tpetra/src/AnasaziTpetraAdapter.hpp</a>).</p>
+<dl class="section note"><dt>Note</dt><dd>You do <em>not</em> need to write a specialization of <a class="el" href="class_anasazi_1_1_multi_vec_traits.html" title="Traits class which defines basic operations on multivectors.">MultiVecTraits</a> if you are using Tpetra or Thyra multivectors. <a class="el" href="namespace_anasazi.html" title="Namespace Anasazi contains the classes, structs, enums and utilities used by the Anasazi package.">Anasazi</a> already provides specializations for these types. Just relax and enjoy using the solvers! </dd></dl>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="_block_davidson_2cxx_main_8cpp-example.html#_a0">BlockDavidson/cxx_main.cpp</a>, <a class="el" href="_block_davidson_2cxx_main_lap_8cpp-example.html#_a0">BlockDavidson/cxx_main_lap.cpp</a>, <a class="el" href="_block_krylov_schur_2cxx_main_lap_8cpp-example.html#_a0">BlockKrylovSchur/cxx_main_lap.cpp</a>, <a class="el" href="_block_krylov_schur_2cxx_qevp_8cpp-example.html#_a0">BlockKrylovSchur/cxx_qevp.cpp</a>, <a class="el" href="_custom_status_test_2_l_o_b_p_c_g_custom_status_test_8cpp-example.html#_a11">CustomStatusTest/LOBPCGCustomStatusTest.cpp</a>, <a class="el" href="_l_o_b_p_c_g_2cxx_main_8cpp-example.html#_a0">LOBPCG/cxx_main.cpp</a>, <a class="el" href="_l_o_b_p_c_g_2cxx_simple_8cpp-example.html#_a0">LOBPCG/cxx_simple.cpp</a>, <a class="el" href="_m_v_o_p_tester_2cxx_main_complex_8cpp-example.html#_a2">MVOPTester/cxx_main_complex.cpp</a>, <a class="el" href="_trace_min_davidson_2_trace_min_davidson_generalized_ex_8cpp-example.html#_a0">TraceMinDavidson/TraceMinDavidsonGeneralizedEx.cpp</a>, <a class="el" href="_trace_min_davidson_2_trace_min_davidson_laplacian_ex_8cpp-example.html#_a0">TraceMinDavidson/TraceMinDavidsonLaplacianEx.cpp</a>, <a class="el" href="_trace_min_davidson_2_trace_min_davidson_spec_trans_ex_8cpp-example.html#_a0">TraceMinDavidson/TraceMinDavidsonSpecTransEx.cpp</a>, and <a class="el" href="_trace_min_davidson_2_trace_min_davidson_user_op_ex_8cpp-example.html#_a0">TraceMinDavidson/TraceMinDavidsonUserOpEx.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00095">95</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00092">92</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a395bf63c4efe4065e2a7708ef3817210" name="a395bf63c4efe4065e2a7708ef3817210"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a395bf63c4efe4065e2a7708ef3817210">&#9670;&#160;</a></span>Clone()</h2>
@@ -192,7 +193,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Creates a new empty <code>MV</code> containing <code>numvecs</code> columns. </p>
 <dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the new multivector of type <code>MV</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00104">104</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00101">101</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -224,7 +225,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Creates a new <code>MV</code> and copies contents of <code>mv</code> into the new vector (deep copy). </p>
 <dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the new multivector of type <code>MV</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00111">111</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00108">108</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -260,7 +261,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Creates a new <code>MV</code> and copies the selected contents of <code>mv</code> into the new vector (deep copy). </p>
 <p>The copied vectors from <code>mv</code> are indicated by the <code>index.size()</code> indices in <code>index</code>. </p><dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the new multivector of type <code>MV</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00119">119</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00116">116</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -304,7 +305,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the new multivector of type <code>MV</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00131">131</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00128">128</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -340,7 +341,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Creates a new <code>MV</code> that shares the selected contents of <code>mv</code> (shallow copy). </p>
 <p>The index of the <code>numvecs</code> vectors shallow copied from <code>mv</code> are indicated by the indices given in <code>index</code>. </p><dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the new multivector of type <code>MV</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00139">139</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00136">136</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -384,7 +385,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the non-const view of specified columns of mv </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00150">150</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00147">147</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -420,7 +421,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Creates a new const <code>MV</code> that shares the selected contents of <code>mv</code> (shallow copy). </p>
 <p>The index of the <code>numvecs</code> vectors shallow copied from <code>mv</code> are indicated by the indices given in <code>index</code>. </p><dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the new const multivector of type <code>MV</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00158">158</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00155">155</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -464,7 +465,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Reference-counted pointer to the const view of specified columns of mv </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00169">169</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00166">166</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -495,7 +496,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Return the number of rows in the given multivector <code>mv</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00178">178</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00175">175</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -526,7 +527,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Obtain the number of vectors in <code>mv</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00182">182</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00179">179</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -576,7 +577,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Update <code>mv</code> with <picture><source srcset="form_62_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha AB + \beta mv $" src="form_62.png" width="68" height="13"/></picture>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00192">192</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00189">189</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -626,7 +627,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Replace <code>mv</code> with <picture><source srcset="form_63_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha A + \beta B$" src="form_63.png" width="50" height="13"/></picture>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00199">199</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00196">196</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -661,7 +662,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Scale each element of the vectors in <code>mv</code> with <code>alpha</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00204">204</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00201">201</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -696,7 +697,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Scale each element of the <code>i-th</code> vector in <code>mv</code> with <code>alpha</code>[i]. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00209">209</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00206">206</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -742,7 +743,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Compute <span class="tt">C := alpha * A^H B</span>. </p>
 <p>The result C is a dense, globally replicated matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00216">216</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00213">213</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -782,7 +783,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Compute a vector <code>b</code> where the components are the individual dot-products of the <code>i-th</code> columns of <code>A</code> and <code>mv</code>, i.e. <picture><source srcset="form_67_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$b[i] = A[i]^Hmv[i]$" src="form_67.png" width="90" height="15"/></picture>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00222">222</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00219">219</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -817,7 +818,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Compute the 2-norm of each individual vector of <code>mv</code>. Upon return, <code>normvec</code>[i] holds the value of <picture><source srcset="form_66_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$||mv_i||_2$" src="form_66.png" width="40" height="14"/></picture>, the <code>i-th</code> column of <code>mv</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00232">232</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00229">229</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -858,7 +859,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>Copy the vectors in <code>A</code> to a set of vectors in <code>mv</code> indicated by the indices given in <code>index</code>. </p>
 <p>The <code>numvecs</code> vectors in <code>A</code> are copied to a subset of vectors in <code>mv</code> indicated by the indices given in <code>index</code>, i.e.<span class="tt"> mv[index[i]] = A[i]</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00244">244</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00241">241</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -908,7 +909,7 @@ template&lt;class ScalarType, class MV&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00259">259</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00256">256</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -944,7 +945,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 <p>mv := A </p>
 <p>Assign (deep copy) A into mv. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00265">265</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00262">262</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -975,7 +976,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Replace the vectors in <code>mv</code> with random vectors. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00270">270</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00267">267</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -1010,7 +1011,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Replace each element of the vectors in <code>mv</code> with <code>alpha</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00275">275</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00272">272</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>
@@ -1045,7 +1046,7 @@ template&lt;class ScalarType, class MV&gt; </div>
 
 <p>Print the <code>mv</code> multi-vector to the <code>os</code> output stream. </p>
 
-<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00285">285</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html#l00282">282</a> of file <a class="el" href="_anasazi_multi_vec_traits_8hpp_source.html">AnasaziMultiVecTraits.hpp</a>.</p>
 
 </div>
 </div>

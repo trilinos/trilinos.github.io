@@ -298,7 +298,9 @@ var searchData=
   ['isstaticallysized_3c_20tay_3a_3ataylor_3c_20t_20_3e_20_3e_295',['IsStaticallySized&lt; Tay::Taylor&lt; T &gt; &gt;',['../struct_sacado_1_1_is_statically_sized_3_01_tay_1_1_taylor_3_01_t_01_4_01_4.html',1,'Sacado']]],
   ['isstaticallysized_3c_20unsigned_20int_20_3e_296',['IsStaticallySized&lt; unsigned int &gt;',['../struct_sacado_1_1_is_statically_sized_3_01unsigned_01int_01_4.html',1,'Sacado']]],
   ['isstaticallysized_3c_20unsigned_20long_20_3e_297',['IsStaticallySized&lt; unsigned long &gt;',['../struct_sacado_1_1_is_statically_sized_3_01unsigned_01long_01_4.html',1,'Sacado']]],
-  ['isview_298',['IsView',['../struct_sacado_1_1_is_view.html',1,'Sacado']]],
-  ['isview_3c_20fad_3a_3ageneralfad_3c_20s_20_3e_20_3e_299',['IsView&lt; Fad::GeneralFad&lt; S &gt; &gt;',['../struct_sacado_1_1_is_view_3_01_fad_1_1_general_fad_3_01_s_01_4_01_4.html',1,'Sacado']]],
-  ['isview_3c_20sacado_3a_3afad_5fns_3a_3aviewfad_3c_20t_2c_20l_2c_20s_2c_20u_20_3e_20_3e_300',['IsView&lt; Sacado::FAD_NS::ViewFad&lt; T, l, s, U &gt; &gt;',['../struct_sacado_1_1_is_view_3_01_sacado_1_1_f_a_d___n_s_1_1_view_fad_3_01_t_00_01l_00_01s_00_01_u_01_4_01_4.html',1,'Sacado']]]
+  ['isunmanagedviewctorprop_298',['IsUnmanagedViewCtorProp',['../struct_sacado_1_1_impl_1_1_is_unmanaged_view_ctor_prop.html',1,'Sacado::Impl']]],
+  ['isunmanagedviewctorprop_3c_20kokkos_3a_3aimpl_3a_3aviewctorprop_3c_20p_2e_2e_2e_20_3e_20_3e_299',['IsUnmanagedViewCtorProp&lt; Kokkos::Impl::ViewCtorProp&lt; P... &gt; &gt;',['../struct_sacado_1_1_impl_1_1_is_unmanaged_view_ctor_prop_3_01_kokkos_1_1_impl_1_1_view_ctor_prop_3_01_p_8_8_8_01_4_01_4.html',1,'Sacado::Impl']]],
+  ['isview_300',['IsView',['../struct_sacado_1_1_is_view.html',1,'Sacado']]],
+  ['isview_3c_20fad_3a_3ageneralfad_3c_20s_20_3e_20_3e_301',['IsView&lt; Fad::GeneralFad&lt; S &gt; &gt;',['../struct_sacado_1_1_is_view_3_01_fad_1_1_general_fad_3_01_s_01_4_01_4.html',1,'Sacado']]],
+  ['isview_3c_20sacado_3a_3afad_5fns_3a_3aviewfad_3c_20t_2c_20l_2c_20s_2c_20u_20_3e_20_3e_302',['IsView&lt; Sacado::FAD_NS::ViewFad&lt; T, l, s, U &gt; &gt;',['../struct_sacado_1_1_is_view_3_01_sacado_1_1_f_a_d___n_s_1_1_view_fad_3_01_t_00_01l_00_01s_00_01_u_01_4_01_4.html',1,'Sacado']]]
 ];

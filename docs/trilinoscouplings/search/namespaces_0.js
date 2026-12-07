@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['epetraintrepidpoissonexample_0',['EpetraIntrepidPoissonExample',['../namespace_epetra_intrepid_poisson_example.html',1,'']]]
+  ['intrepidpoissonexample_0',['IntrepidPoissonExample',['../namespace_intrepid_poisson_example.html',1,'']]]
 ];

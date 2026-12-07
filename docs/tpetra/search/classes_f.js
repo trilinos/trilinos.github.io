@@ -9,5 +9,6 @@ var searchData=
   ['slot_6',['Slot',['../class_tpetra_1_1_details_1_1_spaces_1_1_slot.html',1,'Tpetra::Details::Spaces']]],
   ['solvermap_5fcrsmatrix_7',['SolverMap_CrsMatrix',['../class_tpetra_1_1_solver_map___crs_matrix.html',1,'Tpetra']]],
   ['solvermap_5flinearproblem_8',['SolverMap_LinearProblem',['../class_tpetra_1_1_solver_map___linear_problem.html',1,'Tpetra']]],
-  ['srcdistobject_9',['SrcDistObject',['../class_tpetra_1_1_src_dist_object.html',1,'Tpetra']]]
+  ['srcdistobject_9',['SrcDistObject',['../class_tpetra_1_1_src_dist_object.html',1,'Tpetra']]],
+  ['stenciloffset_10',['StencilOffset',['../struct_tpetra_1_1_experimental_1_1_stencil_offset.html',1,'Tpetra::Experimental']]]
 ];
