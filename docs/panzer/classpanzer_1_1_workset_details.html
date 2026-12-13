@@ -80,6 +80,7 @@ $(function() {
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="classpanzer_1_1_workset_details-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">panzer::WorksetDetails Class Reference</div></div>
 </div><!--header-->
@@ -107,7 +108,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ade5c541935369712ec45d005c9252c3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <br /></td></tr>
 <tr class="memitem:afeea119deabb0444c1a0fd4e4cb82f3d" id="r_afeea119deabb0444c1a0fd4e4cb82f3d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afeea119deabb0444c1a0fd4e4cb82f3d">setup</a> (const <a class="el" href="structpanzer_1_1_local_mesh_partition.html">LocalMeshPartition</a> &amp;partition, const <a class="el" href="structpanzer_1_1_workset_options.html">WorksetOptions</a> &amp;options)</td></tr>
 <tr class="memdesc:afeea119deabb0444c1a0fd4e4cb82f3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the workset details from a given chunk of the mesh.  <br /></td></tr>
+<tr class="memitem:adaac882e5191396e3dc97bb52c35f57e" id="r_adaac882e5191396e3dc97bb52c35f57e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adaac882e5191396e3dc97bb52c35f57e">setup</a> (const std::string &amp;element_block, const Teuchos::RCP&lt; const shards::CellTopology &gt; &amp;cell_topology, const <a class="el" href="#a6572740e51999893feedb17eca4d5400">CellCoordArray</a> &amp;<a class="el" href="#a1115859552b9aedea8f7a4249681edd7">cell_node_coordinates</a>, const std::vector&lt; size_t &gt; &amp;local_cell_ids, const int subcell_dimension, const int <a class="el" href="#aceca812a85b46718b10418abbcb2a4bf">subcell_index</a>, const <a class="el" href="structpanzer_1_1_workset_options.html">WorksetOptions</a> &amp;options)</td></tr>
+<tr class="memdesc:adaac882e5191396e3dc97bb52c35f57e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the workset details from the legacy workset builder data.  <br /></td></tr>
 <tr class="memitem:a41a6570da54dcbc7bbdd300700dc5aff" id="r_a41a6570da54dcbc7bbdd300700dc5aff"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classpanzer_1_1_subcell_connectivity.html">panzer::SubcellConnectivity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41a6570da54dcbc7bbdd300700dc5aff">getFaceConnectivity</a> () const</td></tr>
+<tr class="memdesc:a41a6570da54dcbc7bbdd300700dc5aff"><td class="mdescLeft">&#160;</td><td class="mdescRight">If workset corresponds to a sub cell, what is the index?  <br /></td></tr>
+<tr class="memitem:a9b1ed2d5f1ddff8ebf65a1643eb7aafc" id="r_a9b1ed2d5f1ddff8ebf65a1643eb7aafc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b1ed2d5f1ddff8ebf65a1643eb7aafc">addIntegrationValues</a> (const Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_integration_values2.html">panzer::IntegrationValues2</a>&lt; double &gt; &gt; &amp;values) const</td></tr>
+<tr class="memdesc:a9b1ed2d5f1ddff8ebf65a1643eb7aafc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add precomputed integration values for descriptor-based lookup.  <br /></td></tr>
+<tr class="memitem:ad495fa66c2eef174c3c5ae201805abc5" id="r_ad495fa66c2eef174c3c5ae201805abc5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad495fa66c2eef174c3c5ae201805abc5">addBasisValues</a> (const <a class="el" href="classpanzer_1_1_integration_descriptor.html">panzer::IntegrationDescriptor</a> &amp;integration_description, const Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_basis_values2.html">panzer::BasisValues2</a>&lt; double &gt; &gt; &amp;values) const</td></tr>
+<tr class="memdesc:ad495fa66c2eef174c3c5ae201805abc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add precomputed basis values for descriptor-based lookup.  <br /></td></tr>
+<tr class="memitem:add48fa79e15d477b23d9580fceafaabc" id="r_add48fa79e15d477b23d9580fceafaabc"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add48fa79e15d477b23d9580fceafaabc">numIntegrationValues</a> () const</td></tr>
+<tr class="memdesc:add48fa79e15d477b23d9580fceafaabc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of cached integration value objects.  <br /></td></tr>
+<tr class="memitem:ad6ed734939f13b2744345fe878d97cc4" id="r_ad6ed734939f13b2744345fe878d97cc4"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6ed734939f13b2744345fe878d97cc4">numBasisValues</a> () const</td></tr>
+<tr class="memdesc:ad6ed734939f13b2744345fe878d97cc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of cached basis value objects.  <br /></td></tr>
 <tr class="memitem:a1c617e0f5759cf653ecaff60390cebf4" id="r_a1c617e0f5759cf653ecaff60390cebf4"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classpanzer_1_1_integration_rule.html">panzer::IntegrationRule</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c617e0f5759cf653ecaff60390cebf4">getIntegrationRule</a> (const <a class="el" href="classpanzer_1_1_integration_descriptor.html">panzer::IntegrationDescriptor</a> &amp;description) const</td></tr>
 <tr class="memdesc:a1c617e0f5759cf653ecaff60390cebf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grab the integration rule for a given integration description (throws error if integration doesn't exist).  <br /></td></tr>
 <tr class="memitem:aab5f324cdeb1f6d0c157ca26b8a3455b" id="r_aab5f324cdeb1f6d0c157ca26b8a3455b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classpanzer_1_1_pure_basis.html">panzer::PureBasis</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab5f324cdeb1f6d0c157ca26b8a3455b">getBasis</a> (const <a class="el" href="classpanzer_1_1_basis_descriptor.html">panzer::BasisDescriptor</a> &amp;description) const</td></tr>
@@ -126,6 +138,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a411ff7290860060f288d90a20c3ccdbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the node coordinates for the cells.  <br /></td></tr>
 <tr class="memitem:a68cc932223355cc8b24f305a55121c45" id="r_a68cc932223355cc8b24f305a55121c45"><td class="memItemLeft" align="right" valign="top">Kokkos::View&lt; const int *, PHX::Device &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68cc932223355cc8b24f305a55121c45">getLocalCellIDs</a> () const</td></tr>
 <tr class="memdesc:a68cc932223355cc8b24f305a55121c45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the local cell IDs for the workset.  <br /></td></tr>
+<tr class="memitem:ad39f6df503016077efcb5351bbfe37cf" id="r_ad39f6df503016077efcb5351bbfe37cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad39f6df503016077efcb5351bbfe37cf">setOrientationsInterface</a> (const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_orientations_interface.html">OrientationsInterface</a> &gt; &amp;orientations)</td></tr>
+<tr class="memdesc:ad39f6df503016077efcb5351bbfe37cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the orientations interface used by lazy/eager basis-value construction.  <br /></td></tr>
 <tr class="memitem:ac844d90343b60b84e38dd8da491f5780" id="r_ac844d90343b60b84e38dd8da491f5780"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classpanzer_1_1_subcell_connectivity.html">SubcellConnectivity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac844d90343b60b84e38dd8da491f5780">getSubcellConnectivity</a> (const unsigned int subcell_dimension) const</td></tr>
 <tr class="memdesc:ac844d90343b60b84e38dd8da491f5780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the subcell connectivity for the workset topology.  <br /></td></tr>
 <tr class="memitem:a6a1761a34243f054915c6a7ab154ca4c" id="r_a6a1761a34243f054915c6a7ab154ca4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a1761a34243f054915c6a7ab154ca4c">hasSubcellConnectivity</a> (const unsigned int subcell_dimension) const</td></tr>
@@ -162,13 +176,6 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a2383e60556dd9b07df0437b220777a2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">DEPRECATED - use: <a class="el" href="#a6232cc1e6188fdcff95ef3679f99748d" title="Get the element block id.">getElementBlock()</a>.  <br /></td></tr>
 <tr class="memitem:aceca812a85b46718b10418abbcb2a4bf" id="r_aceca812a85b46718b10418abbcb2a4bf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aceca812a85b46718b10418abbcb2a4bf">subcell_index</a></td></tr>
 <tr class="memdesc:aceca812a85b46718b10418abbcb2a4bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">DEPRECATED - use: <a class="el" href="#ae258236ade4100fba7e9aa87e416464f" title="Get the subcell index (returns -1 if not a subcell).">getSubcellIndex()</a>.  <br /></td></tr>
-<tr class="memitem:aa1b84fe21213b3f043f126f7e98226fc" id="r_aa1b84fe21213b3f043f126f7e98226fc"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1b84fe21213b3f043f126f7e98226fc">ir_degrees</a></td></tr>
-<tr class="memdesc:aa1b84fe21213b3f043f126f7e98226fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">If workset corresponds to a sub cell, what is the index?  <br /></td></tr>
-<tr class="memitem:a5afcf1c5a090e7541fbf1353cc40cbcb" id="r_a5afcf1c5a090e7541fbf1353cc40cbcb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_integration_values2.html">panzer::IntegrationValues2</a>&lt; double &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5afcf1c5a090e7541fbf1353cc40cbcb">int_rules</a></td></tr>
-<tr class="memitem:a7cdac3d6e3f293f582a51444b4d602c8" id="r_a7cdac3d6e3f293f582a51444b4d602c8"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::vector&lt; std::string &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cdac3d6e3f293f582a51444b4d602c8">basis_names</a></td></tr>
-<tr class="memdesc:a7cdac3d6e3f293f582a51444b4d602c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value corresponds to basis type. Use the offest for indexing.  <br /></td></tr>
-<tr class="memitem:a521d7995e15735282ca9a7ed2635d7ac" id="r_a521d7995e15735282ca9a7ed2635d7ac"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_basis_values2.html">panzer::BasisValues2</a>&lt; double &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a521d7995e15735282ca9a7ed2635d7ac">bases</a></td></tr>
-<tr class="memdesc:a521d7995e15735282ca9a7ed2635d7ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Static basis function data, key is basis name, value is index in the static_bases vector.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -188,11 +195,15 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a35f05ab0863887d63e366df6b095cc20" id="r_a35f05ab0863887d63e366df6b095cc20"><td class="memItemLeft" align="right" valign="top">std::map&lt; size_t, std::map&lt; size_t, Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_basis_values2.html">panzer::BasisValues2</a>&lt; double &gt; &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35f05ab0863887d63e366df6b095cc20">basis_integration_values_map_</a></td></tr>
 <tr class="memitem:a8efe7fc467a5edf53ccf13e0c2c1b063" id="r_a8efe7fc467a5edf53ccf13e0c2c1b063"><td class="memItemLeft" align="right" valign="top">std::map&lt; size_t, std::map&lt; size_t, Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_basis_values2.html">panzer::BasisValues2</a>&lt; double &gt; &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8efe7fc467a5edf53ccf13e0c2c1b063">basis_point_values_map_</a></td></tr>
 <tr class="memitem:a2bd86ff47ed61e5bbd776b60a11d62a2" id="r_a2bd86ff47ed61e5bbd776b60a11d62a2"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_subcell_connectivity.html">panzer::SubcellConnectivity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bd86ff47ed61e5bbd776b60a11d62a2">face_connectivity_</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:ad99251595210a6f890e1c117f3fafc10" id="r_ad99251595210a6f890e1c117f3fafc10"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad99251595210a6f890e1c117f3fafc10">operator&lt;&lt;</a> (std::ostream &amp;os, const <a class="el" href="classpanzer_1_1_workset_details.html">panzer::WorksetDetails</a> &amp;w)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>This is used within the workset to make edge based (DG like) assembly an easier task. This basically allows separation of the workset abstraction from how it is accessed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00070">70</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00072">72</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a6572740e51999893feedb17eca4d5400" name="a6572740e51999893feedb17eca4d5400"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6572740e51999893feedb17eca4d5400">&#9670;&#160;</a></span>CellCoordArray</h2>
@@ -206,7 +217,7 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00072">72</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00074">74</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -228,13 +239,13 @@ Protected Attributes</h2></td></tr>
 
 <p>Default constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00078">78</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00082">82</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="afeea119deabb0444c1a0fd4e4cb82f3d" name="afeea119deabb0444c1a0fd4e4cb82f3d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afeea119deabb0444c1a0fd4e4cb82f3d">&#9670;&#160;</a></span>setup()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afeea119deabb0444c1a0fd4e4cb82f3d">&#9670;&#160;</a></span>setup() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -254,7 +265,57 @@ Protected Attributes</h2></td></tr>
 
 <p>Constructs the workset details from a given chunk of the mesh. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00093">93</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00095">95</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+
+</div>
+</div>
+<a id="adaac882e5191396e3dc97bb52c35f57e" name="adaac882e5191396e3dc97bb52c35f57e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adaac882e5191396e3dc97bb52c35f57e">&#9670;&#160;</a></span>setup() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panzer::WorksetDetails::setup </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>element_block</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Teuchos::RCP&lt; const shards::CellTopology &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>cell_topology</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a6572740e51999893feedb17eca4d5400">CellCoordArray</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>cell_node_coordinates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>local_cell_ids</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>subcell_dimension</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>subcell_index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpanzer_1_1_workset_options.html">WorksetOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constructs the workset details from the legacy workset builder data. </p>
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00176">176</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -272,9 +333,99 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>If workset corresponds to a sub cell, what is the index? </p>
 <p>Grab the face connectivity for this workset DEPRECATED - use: workset.getSubcellConnectivity(workset.numDimensions()-1) </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00194">194</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00242">242</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9b1ed2d5f1ddff8ebf65a1643eb7aafc" name="a9b1ed2d5f1ddff8ebf65a1643eb7aafc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b1ed2d5f1ddff8ebf65a1643eb7aafc">&#9670;&#160;</a></span>addIntegrationValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panzer::WorksetDetails::addIntegrationValues </td>
+          <td>(</td>
+          <td class="paramtype">const Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_integration_values2.html">panzer::IntegrationValues2</a>&lt; double &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add precomputed integration values for descriptor-based lookup. </p>
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00249">249</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad495fa66c2eef174c3c5ae201805abc5" name="ad495fa66c2eef174c3c5ae201805abc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad495fa66c2eef174c3c5ae201805abc5">&#9670;&#160;</a></span>addBasisValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panzer::WorksetDetails::addBasisValues </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpanzer_1_1_integration_descriptor.html">panzer::IntegrationDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>integration_description</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_basis_values2.html">panzer::BasisValues2</a>&lt; double &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add precomputed basis values for descriptor-based lookup. </p>
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00266">266</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+
+</div>
+</div>
+<a id="add48fa79e15d477b23d9580fceafaabc" name="add48fa79e15d477b23d9580fceafaabc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add48fa79e15d477b23d9580fceafaabc">&#9670;&#160;</a></span>numIntegrationValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t panzer::WorksetDetails::numIntegrationValues </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of cached integration value objects. </p>
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00287">287</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad6ed734939f13b2744345fe878d97cc4" name="ad6ed734939f13b2744345fe878d97cc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6ed734939f13b2744345fe878d97cc4">&#9670;&#160;</a></span>numBasisValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t panzer::WorksetDetails::numBasisValues </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of cached basis value objects. </p>
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00294">294</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -295,7 +446,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Grab the integration rule for a given integration description (throws error if integration doesn't exist). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00507">507</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00647">647</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -316,7 +467,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Grab the pure basis (contains data layouts) for a given basis description (throws error if integration doesn't exist). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00538">538</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00678">678</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -345,7 +496,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the element block id. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00131">131</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00141">141</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -374,7 +525,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the sideset id (returns "" if not a sideset). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00136">136</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00146">146</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -403,7 +554,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the cell dimension for the mesh. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00141">141</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00151">151</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -432,7 +583,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the subcell index (returns -1 if not a subcell). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00146">146</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00156">156</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -461,7 +612,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the subcell dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00151">151</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00161">161</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -490,7 +641,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the node coordinates for the cells. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00156">156</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00166">166</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -519,7 +670,28 @@ Protected Attributes</h2></td></tr>
 
 <p>Get the local cell IDs for the workset. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00161">161</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00171">171</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ad39f6df503016077efcb5351bbfe37cf" name="ad39f6df503016077efcb5351bbfe37cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad39f6df503016077efcb5351bbfe37cf">&#9670;&#160;</a></span>setOrientationsInterface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void panzer::WorksetDetails::setOrientationsInterface </td>
+          <td>(</td>
+          <td class="paramtype">const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_orientations_interface.html">OrientationsInterface</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>orientations</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the orientations interface used by lazy/eager basis-value construction. </p>
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00215">215</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -567,7 +739,7 @@ Protected Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classpanzer_1_1_subcell_connectivity.html">SubcellConnectivity</a> object containing connectivity information for subcell dimension </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00183">183</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00231">231</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -588,7 +760,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Check if subcell connectivity exists for a given dimension. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00174">174</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00222">222</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -627,7 +799,7 @@ Protected Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Object containing integration values </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00201">201</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00305">305</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -650,7 +822,7 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00263">263</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00377">377</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -678,7 +850,7 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00294">294</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00411">411</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -706,7 +878,7 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00437">437</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00575">575</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -728,7 +900,7 @@ Protected Attributes</h2></td></tr>
 <p>Grab the basis values for a given basis description and integration description (throws error if it doesn't exist). </p>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000002">Todo</a></b></dt><dd>This needs to be const, but one path for workset construction requires non-const </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00405">405</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00543">543</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -757,7 +929,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Number of total cells in workset (owned, ghost, and virtual). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00274">274</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00288">288</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -786,7 +958,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Number of cells owned by this workset. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00277">277</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00291">291</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -815,7 +987,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Number of cells owned by a different workset. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00280">280</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00294">294</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -844,7 +1016,7 @@ Protected Attributes</h2></td></tr>
 
 <p>Number of cells not owned by any workset - these are used for boundary conditions. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00283">283</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00297">297</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -874,7 +1046,39 @@ Protected Attributes</h2></td></tr>
 
 <p>Provides access to set numbers of cells (required for backwards compatibility). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00557">557</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00697">697</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="ad99251595210a6f890e1c117f3fafc10" name="ad99251595210a6f890e1c117f3fafc10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad99251595210a6f890e1c117f3fafc10">&#9670;&#160;</a></span>operator&lt;&lt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classpanzer_1_1_workset_details.html">panzer::WorksetDetails</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>w</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8cpp_source.html#l00708">708</a> of file <a class="el" href="_panzer___workset_8cpp_source.html">Panzer_Workset.cpp</a>.</p>
 
 </div>
 </div>
@@ -893,7 +1097,7 @@ Protected Attributes</h2></td></tr>
 
 <p>DEPRECATED - use: <a class="el" href="#a7c9763e496784421b53d8d341c1baf21" title="Number of total cells in workset (owned, ghost, and virtual).">numCells()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00083">83</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00095">95</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -911,7 +1115,7 @@ Protected Attributes</h2></td></tr>
 
 <p>DEPRECATED - use: <a class="el" href="#ac865adc1535b6e68fcfd4114dc046805" title="Get the subcell dimension.">getSubcellDimension()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00086">86</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00098">98</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -927,7 +1131,7 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00089">89</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00101">101</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -943,7 +1147,7 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00092">92</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00104">104</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -961,7 +1165,7 @@ Protected Attributes</h2></td></tr>
 
 <p>DEPRECATED - use: <a class="el" href="#a411ff7290860060f288d90a20c3ccdbf" title="Get the node coordinates for the cells.">getCellNodes()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00095">95</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00107">107</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -979,7 +1183,7 @@ Protected Attributes</h2></td></tr>
 
 <p>DEPRECATED - use: <a class="el" href="#a6232cc1e6188fdcff95ef3679f99748d" title="Get the element block id.">getElementBlock()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00098">98</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00110">110</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -997,94 +1201,7 @@ Protected Attributes</h2></td></tr>
 
 <p>DEPRECATED - use: <a class="el" href="#ae258236ade4100fba7e9aa87e416464f" title="Get the subcell index (returns -1 if not a subcell).">getSubcellIndex()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00101">101</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
-
-</div>
-</div>
-<a id="aa1b84fe21213b3f043f126f7e98226fc" name="aa1b84fe21213b3f043f126f7e98226fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1b84fe21213b3f043f126f7e98226fc">&#9670;&#160;</a></span>ir_degrees</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">Teuchos::RCP&lt; std::vector&lt;int&gt; &gt; panzer::WorksetDetails::ir_degrees</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>If workset corresponds to a sub cell, what is the index? </p>
-<p>Value correspondes to integration order. Use the offest for indexing. </p>
-
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00105">105</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a5afcf1c5a090e7541fbf1353cc40cbcb" name="a5afcf1c5a090e7541fbf1353cc40cbcb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5afcf1c5a090e7541fbf1353cc40cbcb">&#9670;&#160;</a></span>int_rules</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;Teuchos::RCP&lt;<a class="el" href="classpanzer_1_1_integration_values2.html">panzer::IntegrationValues2</a>&lt;double&gt; &gt; &gt; panzer::WorksetDetails::int_rules</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel mutable">mutable</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00108">108</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a7cdac3d6e3f293f582a51444b4d602c8" name="a7cdac3d6e3f293f582a51444b4d602c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7cdac3d6e3f293f582a51444b4d602c8">&#9670;&#160;</a></span>basis_names</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">Teuchos::RCP&lt; std::vector&lt;std::string&gt; &gt; panzer::WorksetDetails::basis_names</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Value corresponds to basis type. Use the offest for indexing. </p>
-
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00112">112</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a521d7995e15735282ca9a7ed2635d7ac" name="a521d7995e15735282ca9a7ed2635d7ac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a521d7995e15735282ca9a7ed2635d7ac">&#9670;&#160;</a></span>bases</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_basis_values2.html">panzer::BasisValues2</a>&lt;double&gt; &gt; &gt; panzer::WorksetDetails::bases</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel mutable">mutable</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Static basis function data, key is basis name, value is index in the static_bases vector. </p>
-
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00116">116</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00113">113</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1108,7 +1225,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00292">292</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00308">308</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1132,7 +1249,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00294">294</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00310">310</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1156,7 +1273,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00295">295</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00311">311</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1180,7 +1297,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00296">296</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00312">312</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1204,7 +1321,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00298">298</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00314">314</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1228,7 +1345,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00300">300</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00316">316</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1252,7 +1369,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00302">302</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00318">318</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1276,7 +1393,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00304">304</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00320">320</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1300,7 +1417,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00308">308</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00324">324</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1324,7 +1441,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00309">309</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00325">325</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1348,7 +1465,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00310">310</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00326">326</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1372,7 +1489,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00312">312</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00328">328</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1396,7 +1513,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00313">313</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00329">329</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1420,7 +1537,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00314">314</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00330">330</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1444,7 +1561,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00315">315</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00331">331</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
@@ -1468,7 +1585,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00317">317</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___workset_8hpp_source.html#l00333">333</a> of file <a class="el" href="_panzer___workset_8hpp_source.html">Panzer_Workset.hpp</a>.</p>
 
 </div>
 </div>
