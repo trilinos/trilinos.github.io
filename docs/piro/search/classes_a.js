@@ -16,6 +16,5 @@ var searchData=
   ['transientdecorator_13',['TransientDecorator',['../class_piro_1_1_transient_decorator.html',1,'Piro']]],
   ['transientsolver_14',['TransientSolver',['../class_piro_1_1_transient_solver.html',1,'Piro']]],
   ['transientsolver_3c_20real_20_3e_15',['TransientSolver&lt; Real &gt;',['../class_piro_1_1_transient_solver.html',1,'Piro']]],
-  ['trapezoiddecorator_16',['TrapezoidDecorator',['../class_piro_1_1_trapezoid_decorator.html',1,'Piro']]],
-  ['trapezoidrulesolver_17',['TrapezoidRuleSolver',['../class_piro_1_1_trapezoid_rule_solver.html',1,'Piro']]]
+  ['trapezoidrulesolver_16',['TrapezoidRuleSolver',['../class_piro_1_1_trapezoid_rule_solver.html',1,'Piro']]]
 ];

@@ -91,7 +91,7 @@ $(function() {
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef __Panzer_TypeAssocMap_hpp__</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define __Panzer_TypeAssocMap_hpp__</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;Sacado_mpl_for_each.hpp&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;Phalanx_TypeList.hpp&quot;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacepanzer.html">panzer</a> {</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
@@ -104,7 +104,7 @@ $(function() {
 <div class="foldopen" id="foldopen00026" data-start="{" data-end="}">
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classpanzer_1_1_type_assoc_map.html#aa581ebbf23059ba6f50837e701f2dea0">   26</a></span>  <a class="code hl_function" href="classpanzer_1_1_type_assoc_map.html#aa581ebbf23059ba6f50837e701f2dea0">TypeAssocMap</a>() </div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> sz = Sacado::mpl::size&lt;TypesVector&gt;::value;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">constexpr</span> std::size_t sz = PHX::mpl::size_v&lt;TypesVector&gt;;</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_variable" href="classpanzer_1_1_type_assoc_map.html#a22fb5d431b0fcead159559b069045387">mapValues_</a>.resize(sz);</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  }</div>
 </div>
@@ -113,7 +113,7 @@ $(function() {
 <div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classpanzer_1_1_type_assoc_map.html#aeb1391296bf12c261e1e8a0190515418">   34</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classpanzer_1_1_type_assoc_map.html#aeb1391296bf12c261e1e8a0190515418">set</a>(ValueType v) </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  { </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> idx = Sacado::mpl::find&lt;TypesVector,T&gt;::value;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">constexpr</span> std::size_t idx = PHX::mpl::index_v&lt;T,TypesVector&gt;;</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_variable" href="classpanzer_1_1_type_assoc_map.html#a22fb5d431b0fcead159559b069045387">mapValues_</a>[idx] = v; </div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  }</div>
 </div>
@@ -122,7 +122,7 @@ $(function() {
 <div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classpanzer_1_1_type_assoc_map.html#ab9c52fb2688aac375b240043a07c87d0">   42</a></span>  ValueType <a class="code hl_function" href="classpanzer_1_1_type_assoc_map.html#ab9c52fb2688aac375b240043a07c87d0">get</a>()<span class="keyword"> const </span></div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">  </span>{ </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> idx = Sacado::mpl::find&lt;TypesVector,T&gt;::value;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">constexpr</span> std::size_t idx = PHX::mpl::index_v&lt;T,TypesVector&gt;;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classpanzer_1_1_type_assoc_map.html#a22fb5d431b0fcead159559b069045387">mapValues_</a>[idx]; </div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  }</div>
 </div>
@@ -130,7 +130,7 @@ $(function() {
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> BuilderOpT&gt;</div>
 <div class="foldopen" id="foldopen00049" data-start="{" data-end="}">
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classpanzer_1_1_type_assoc_map.html#aec8a2b0632abeab553016b4125e0c754">   49</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classpanzer_1_1_type_assoc_map.html#aec8a2b0632abeab553016b4125e0c754">buildObjects</a>(<span class="keyword">const</span> BuilderOpT &amp; builder)</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  { Sacado::mpl::for_each_no_kokkos&lt;TypesVector&gt;(BuildObjects&lt;BuilderOpT&gt;(<a class="code hl_variable" href="classpanzer_1_1_type_assoc_map.html#a22fb5d431b0fcead159559b069045387">mapValues_</a>,builder)); }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  { PHX::mpl::for_each_type&lt;TypesVector&gt;(BuildObjects&lt;BuilderOpT&gt;(<a class="code hl_variable" href="classpanzer_1_1_type_assoc_map.html#a22fb5d431b0fcead159559b069045387">mapValues_</a>,builder)); }</div>
 </div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">public</span>:</div>
@@ -143,8 +143,8 @@ $(function() {
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a2a1eb8b14fbe206c4e08a43672afc9d0">   59</a></span>    <a class="code hl_function" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a2a1eb8b14fbe206c4e08a43672afc9d0">BuildObjects</a>(std::vector&lt;ValueType&gt; &amp; mv,<span class="keyword">const</span> BuilderOpT&amp; builder) : <a class="code hl_variable" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#af17701003bfacc7e36c934bd6cc78a99">mv_</a>(mv), <a class="code hl_variable" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#aea325032f719f9f6cbc40e8e2bdd58b0">builder_</a>(builder) {}</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
 <div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a9b674fb8b4431db7fd8877a567cf12e0">   61</a></span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a9b674fb8b4431db7fd8877a567cf12e0">operator()</a>(T)<span class="keyword"> const </span>{ </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      <span class="keyword">const</span> <span class="keywordtype">int</span> idx = Sacado::mpl::find&lt;TypesVector,T&gt;::value;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a834bf09c8121b45d56167e0a512e7679">   61</a></span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="keywordtype">void</span> <a class="code hl_function" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a834bf09c8121b45d56167e0a512e7679">operator()</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      <span class="keyword">constexpr</span> std::size_t idx = PHX::mpl::index_v&lt;T,TypesVector&gt;;</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      <a class="code hl_variable" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#af17701003bfacc7e36c934bd6cc78a99">mv_</a>[idx] = <a class="code hl_variable" href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#aea325032f719f9f6cbc40e8e2bdd58b0">builder_</a>.template build&lt;T&gt;(); </div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
 </div>
@@ -166,7 +166,7 @@ $(function() {
 <div class="ttc" id="aclasspanzer_1_1_type_assoc_map_html_aec8a2b0632abeab553016b4125e0c754"><div class="ttname"><a href="classpanzer_1_1_type_assoc_map.html#aec8a2b0632abeab553016b4125e0c754">panzer::TypeAssocMap::buildObjects</a></div><div class="ttdeci">void buildObjects(const BuilderOpT &amp;builder)</div><div class="ttdef"><b>Definition</b> <a href="#l00049">Panzer_TypeAssocMap.hpp:49</a></div></div>
 <div class="ttc" id="anamespacepanzer_html"><div class="ttname"><a href="namespacepanzer.html">panzer</a></div><div class="ttdoc">Computes .</div><div class="ttdef"><b>Definition</b> <a href="_panzer___basis_values___evaluator__decl_8hpp_source.html#l00022">Panzer_BasisValues_Evaluator_decl.hpp:22</a></div></div>
 <div class="ttc" id="astructpanzer_1_1_type_assoc_map_1_1_build_objects_html_a2a1eb8b14fbe206c4e08a43672afc9d0"><div class="ttname"><a href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a2a1eb8b14fbe206c4e08a43672afc9d0">panzer::TypeAssocMap::BuildObjects::BuildObjects</a></div><div class="ttdeci">BuildObjects(std::vector&lt; ValueType &gt; &amp;mv, const BuilderOpT &amp;builder)</div><div class="ttdef"><b>Definition</b> <a href="#l00059">Panzer_TypeAssocMap.hpp:59</a></div></div>
-<div class="ttc" id="astructpanzer_1_1_type_assoc_map_1_1_build_objects_html_a9b674fb8b4431db7fd8877a567cf12e0"><div class="ttname"><a href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a9b674fb8b4431db7fd8877a567cf12e0">panzer::TypeAssocMap::BuildObjects::operator()</a></div><div class="ttdeci">void operator()(T) const</div><div class="ttdef"><b>Definition</b> <a href="#l00061">Panzer_TypeAssocMap.hpp:61</a></div></div>
+<div class="ttc" id="astructpanzer_1_1_type_assoc_map_1_1_build_objects_html_a834bf09c8121b45d56167e0a512e7679"><div class="ttname"><a href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#a834bf09c8121b45d56167e0a512e7679">panzer::TypeAssocMap::BuildObjects::operator()</a></div><div class="ttdeci">void operator()() const</div><div class="ttdef"><b>Definition</b> <a href="#l00061">Panzer_TypeAssocMap.hpp:61</a></div></div>
 <div class="ttc" id="astructpanzer_1_1_type_assoc_map_1_1_build_objects_html_aea325032f719f9f6cbc40e8e2bdd58b0"><div class="ttname"><a href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#aea325032f719f9f6cbc40e8e2bdd58b0">panzer::TypeAssocMap::BuildObjects::builder_</a></div><div class="ttdeci">const BuilderOpT &amp; builder_</div><div class="ttdef"><b>Definition</b> <a href="#l00058">Panzer_TypeAssocMap.hpp:58</a></div></div>
 <div class="ttc" id="astructpanzer_1_1_type_assoc_map_1_1_build_objects_html_af17701003bfacc7e36c934bd6cc78a99"><div class="ttname"><a href="structpanzer_1_1_type_assoc_map_1_1_build_objects.html#af17701003bfacc7e36c934bd6cc78a99">panzer::TypeAssocMap::BuildObjects::mv_</a></div><div class="ttdeci">std::vector&lt; ValueType &gt; &amp; mv_</div><div class="ttdef"><b>Definition</b> <a href="#l00057">Panzer_TypeAssocMap.hpp:57</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

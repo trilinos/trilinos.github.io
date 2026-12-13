@@ -99,7 +99,7 @@ Classes</h2></td></tr>
 <tr class="memitem:IOClosureModelFactory" id="r_IOClosureModelFactory"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpanzer__stk_1_1_i_o_closure_model_factory.html">IOClosureModelFactory</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classpanzer_1_1_closure_model_factory.html">panzer::ClosureModelFactory</a> decorator that provides evaluators for writing fields to exodus files. Wraps a user closure model factory. <a class="el" href="classpanzer__stk_1_1_i_o_closure_model_factory.html#aef5be8a7e473810ee9cb20a9e5901e22" title="Delegates to the wrapped factory&#39;s buildClosureModels() for the named model.">buildClosureModels()</a> delegates to the wrapped factory for every evaluation type; the <a class="el" href="structpanzer_1_1_traits_1_1_residual.html" title="Evaluation type for computing the residual only, using RealType as the scalar type.">panzer::Traits::Residual</a> specialization additionally builds the scatter evaluators needed to write selected nodal/cell fields out to the STK mesh for visualization/output, since output only needs to happen once per workset regardless of evaluation type.  <a href="classpanzer__stk_1_1_i_o_closure_model_factory.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IOClosureModelFactory_5FTemplateBuilder" id="r_IOClosureModelFactory_5FTemplateBuilder"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpanzer__stk_1_1_i_o_closure_model_factory___template_builder.html">IOClosureModelFactory_TemplateBuilder</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builder functor used with Sacado::mpl::TemplateManager to construct one <a class="el" href="classpanzer__stk_1_1_i_o_closure_model_factory.html" title="A panzer::ClosureModelFactory decorator that provides evaluators for writing fields to exodus files....">panzer_stk::IOClosureModelFactory&lt;EvalT&gt;</a> per evaluation type, each wrapping the same underlying closure model factory template manager, mesh, and output field selection.  <a href="classpanzer__stk_1_1_i_o_closure_model_factory___template_builder.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builder functor used with PHX::TemplateManager to construct one <a class="el" href="classpanzer__stk_1_1_i_o_closure_model_factory.html" title="A panzer::ClosureModelFactory decorator that provides evaluators for writing fields to exodus files....">panzer_stk::IOClosureModelFactory&lt;EvalT&gt;</a> per evaluation type, each wrapping the same underlying closure model factory template manager, mesh, and output field selection.  <a href="classpanzer__stk_1_1_i_o_closure_model_factory___template_builder.html#details">More...</a><br /></td></tr>
 <tr class="memitem:STKMeshAccessor" id="r_STKMeshAccessor"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpanzer__stk_1_1_s_t_k_mesh_accessor.html">STKMeshAccessor</a></td></tr>
 <tr class="memitem:ModelEvaluatorFactory" id="r_ModelEvaluatorFactory"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpanzer__stk_1_1_model_evaluator_factory.html">ModelEvaluatorFactory</a></td></tr>
 <tr class="memitem:SetMeshFunctor" id="r_SetMeshFunctor"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpanzer__stk_1_1_set_mesh_functor.html">SetMeshFunctor</a></td></tr>
@@ -144,9 +144,13 @@ Functions</h2></td></tr>
 <tr class="memitem:ae2a67a87f2cd32a11f5ddd42896478b7" id="r_ae2a67a87f2cd32a11f5ddd42896478b7"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; <a class="elRef" href="/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/nox/doc/html/class_thyra_1_1_linear_op_with_solve_factory_base.html">Thyra::LinearOpWithSolveFactoryBase</a>&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2a67a87f2cd32a11f5ddd42896478b7">buildLOWSFactory</a> (bool blockedAssembly, const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_global_indexer.html">panzer::GlobalIndexer</a> &gt; &amp;globalIndexer, const Teuchos::RCP&lt; <a class="el" href="classpanzer_1_1_conn_manager.html">panzer::ConnManager</a> &gt; &amp;conn_manager, int spatialDim, const Teuchos::RCP&lt; const <a class="el" href="class_teuchos_1_1_mpi_comm.html">Teuchos::MpiComm</a>&lt; int &gt; &gt; &amp;mpi_comm, const Teuchos::RCP&lt; Teuchos::ParameterList &gt; &amp;strat_params, bool writeCoordinates=false, bool writeTopo=false, const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_global_indexer.html">panzer::GlobalIndexer</a> &gt; &amp;auxGlobalIndexer=Teuchos::null, bool useCoordinates=true)</td></tr>
 <tr class="memdesc:ae2a67a87f2cd32a11f5ddd42896478b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience overload accepting a generic <a class="el" href="classpanzer_1_1_conn_manager.html" title="Pure virtual base class for supplying mesh connectivity information to the DOF Manager.">panzer::ConnManager</a>, which must actually be a <a class="el" href="classpanzer__stk_1_1_s_t_k_conn_manager.html" title="A panzer::ConnManager implementation backed by an STK mesh, mapping local element IDs to global mesh-...">panzer_stk::STKConnManager</a>; dynamic-casts conn_manager and delegates to the <a class="el" href="classpanzer__stk_1_1_s_t_k_conn_manager.html" title="A panzer::ConnManager implementation backed by an STK mesh, mapping local element IDs to global mesh-...">panzer_stk::STKConnManager</a> overload of <a class="el" href="#af659a0c1b548566129a41c3d5c166e38" title="Builds a Thyra LOWS (linear-op-with-solve) factory from a Stratimikos parameter list,...">buildLOWSFactory()</a> below.  <br /></td></tr>
 <tr class="memitem:a2713e661c9bd1590b3ad7fa636dbf642" id="r_a2713e661c9bd1590b3ad7fa636dbf642"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::vector&lt; <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2713e661c9bd1590b3ad7fa636dbf642">buildWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const std::string &amp;eBlock, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs)</td></tr>
+<tr class="memitem:aa7c255ca81ed7b67ac1507ee2ec547be" id="r_aa7c255ca81ed7b67ac1507ee2ec547be"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::vector&lt; <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7c255ca81ed7b67ac1507ee2ec547be">buildWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const std::string &amp;eBlock, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs, const bool lazy_workset_evaluation)</td></tr>
+<tr class="memitem:af9261d136265afae8ccb96519ba387ba" id="r_af9261d136265afae8ccb96519ba387ba"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::vector&lt; <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9261d136265afae8ccb96519ba387ba">buildWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const std::string &amp;eBlock, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs, const bool lazy_workset_evaluation, const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_orientations_interface.html">panzer::OrientationsInterface</a> &gt; &amp;orientations)</td></tr>
 <tr class="memitem:a70312a6502beb5d1ae9a830307b450ca" id="r_a70312a6502beb5d1ae9a830307b450ca"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::vector&lt; <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70312a6502beb5d1ae9a830307b450ca">buildWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs, const std::string &amp;sideset, const std::string &amp;eBlock, bool useCascade)</td></tr>
 <tr class="memitem:a5b81bf1c4091ce365a8fa6bf7343f926" id="r_a5b81bf1c4091ce365a8fa6bf7343f926"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::map&lt; unsigned, <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b81bf1c4091ce365a8fa6bf7343f926">buildBCWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs_a, const std::string &amp;eblock_a, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs_b, const std::string &amp;eblock_b, const std::string &amp;sideset)</td></tr>
 <tr class="memitem:a87d79574bdfb3b974974e7de141770cb" id="r_a87d79574bdfb3b974974e7de141770cb"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::map&lt; unsigned, <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87d79574bdfb3b974974e7de141770cb">buildBCWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs, const std::string &amp;eblockID, const std::string &amp;sidesetID)</td></tr>
+<tr class="memitem:a05a2430b8c52c2efa28ad540995ead19" id="r_a05a2430b8c52c2efa28ad540995ead19"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::map&lt; unsigned, <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05a2430b8c52c2efa28ad540995ead19">buildBCWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs, const std::string &amp;eblockID, const std::string &amp;sidesetID, const bool lazy_workset_evaluation)</td></tr>
+<tr class="memitem:ab81bb66950b4b692910caf0be473c226" id="r_ab81bb66950b4b692910caf0be473c226"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; std::map&lt; unsigned, <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab81bb66950b4b692910caf0be473c226">buildBCWorksets</a> (const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;mesh, const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;needs, const std::string &amp;eblockID, const std::string &amp;sidesetID, const bool lazy_workset_evaluation, const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_orientations_interface.html">panzer::OrientationsInterface</a> &gt; &amp;orientations)</td></tr>
 <tr class="memitem:af5abae32447a393b453a30bee8b09231" id="r_af5abae32447a393b453a30bee8b09231"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5abae32447a393b453a30bee8b09231">computeSidesetNodeNormals</a> (std::unordered_map&lt; unsigned, std::vector&lt; double &gt; &gt; &amp;normals, const Teuchos::RCP&lt; const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &gt; &amp;mesh, const std::string &amp;sidesetName, const std::string &amp;elementBlockName, std::ostream *out=NULL, std::ostream *pout=NULL)</td></tr>
 <tr class="memdesc:af5abae32447a393b453a30bee8b09231"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the normals for all nodes associated with a sideset surface.  <br /></td></tr>
 <tr class="memitem:a406442f7223aebb34951cbb52f1718cd" id="r_a406442f7223aebb34951cbb52f1718cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a406442f7223aebb34951cbb52f1718cd">computeSidesetNodeNormals</a> (std::unordered_map&lt; std::size_t, Kokkos::DynRankView&lt; double, PHX::Device &gt; &gt; &amp;elementToNormalMap, const Teuchos::RCP&lt; const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &gt; &amp;mesh, const std::string &amp;sidesetName, const std::string &amp;elementBlockName, std::ostream *out=NULL, std::ostream *pout=NULL)</td></tr>
@@ -379,7 +383,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a2713e661c9bd1590b3ad7fa636dbf642" name="a2713e661c9bd1590b3ad7fa636dbf642"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2713e661c9bd1590b3ad7fa636dbf642">&#9670;&#160;</a></span>buildWorksets() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2713e661c9bd1590b3ad7fa636dbf642">&#9670;&#160;</a></span>buildWorksets() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -416,8 +420,79 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aa7c255ca81ed7b67ac1507ee2ec547be" name="aa7c255ca81ed7b67ac1507ee2ec547be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7c255ca81ed7b67ac1507ee2ec547be">&#9670;&#160;</a></span>buildWorksets() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Teuchos::RCP&lt; std::vector&lt; <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt; panzer_stk::buildWorksets </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>eBlock</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>needs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>lazy_workset_evaluation</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00029">29</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af9261d136265afae8ccb96519ba387ba" name="af9261d136265afae8ccb96519ba387ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9261d136265afae8ccb96519ba387ba">&#9670;&#160;</a></span>buildWorksets() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Teuchos::RCP&lt; std::vector&lt; <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt; panzer_stk::buildWorksets </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>eBlock</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>needs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>lazy_workset_evaluation</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_orientations_interface.html">panzer::OrientationsInterface</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>orientations</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00038">38</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a70312a6502beb5d1ae9a830307b450ca" name="a70312a6502beb5d1ae9a830307b450ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a70312a6502beb5d1ae9a830307b450ca">&#9670;&#160;</a></span>buildWorksets() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a70312a6502beb5d1ae9a830307b450ca">&#9670;&#160;</a></span>buildWorksets() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -463,12 +538,12 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>vector of worksets for the corresponding element block. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00042">42</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00066">66</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
 
 </div>
 </div>
 <a id="a5b81bf1c4091ce365a8fa6bf7343f926" name="a5b81bf1c4091ce365a8fa6bf7343f926"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b81bf1c4091ce365a8fa6bf7343f926">&#9670;&#160;</a></span>buildBCWorksets() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b81bf1c4091ce365a8fa6bf7343f926">&#9670;&#160;</a></span>buildBCWorksets() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -536,12 +611,12 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>vector of worksets for the corresponding edge</dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00161">161</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00185">185</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
 
 </div>
 </div>
 <a id="a87d79574bdfb3b974974e7de141770cb" name="a87d79574bdfb3b974974e7de141770cb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a87d79574bdfb3b974974e7de141770cb">&#9670;&#160;</a></span>buildBCWorksets() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a87d79574bdfb3b974974e7de141770cb">&#9670;&#160;</a></span>buildBCWorksets() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -581,7 +656,88 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Map relating local element side IDs to a workset.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>All elements for a bc that are associated with a particular side ID are grouped into a single workset </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00250">250</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00274">274</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a05a2430b8c52c2efa28ad540995ead19" name="a05a2430b8c52c2efa28ad540995ead19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05a2430b8c52c2efa28ad540995ead19">&#9670;&#160;</a></span>buildBCWorksets() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Teuchos::RCP&lt; std::map&lt; unsigned, <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt; panzer_stk::buildBCWorksets </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>needs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>eblockID</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sidesetID</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>lazy_workset_evaluation</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00283">283</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab81bb66950b4b692910caf0be473c226" name="ab81bb66950b4b692910caf0be473c226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab81bb66950b4b692910caf0be473c226">&#9670;&#160;</a></span>buildBCWorksets() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Teuchos::RCP&lt; std::map&lt; unsigned, <a class="el" href="classpanzer_1_1_workset.html">panzer::Workset</a> &gt; &gt; panzer_stk::buildBCWorksets </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classpanzer__stk_1_1_s_t_k___interface.html">panzer_stk::STK_Interface</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structpanzer_1_1_workset_needs.html">panzer::WorksetNeeds</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>needs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>eblockID</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>sidesetID</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const bool</td>          <td class="paramname"><span class="paramname"><em>lazy_workset_evaluation</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Teuchos::RCP&lt; const <a class="el" href="classpanzer_1_1_orientations_interface.html">panzer::OrientationsInterface</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>orientations</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html#l00293">293</a> of file <a class="el" href="_panzer___s_t_k___setup_utilities_8cpp_source.html">Panzer_STK_SetupUtilities.cpp</a>.</p>
 
 </div>
 </div>
@@ -695,7 +851,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___surface_node_normals_8cpp_source.html#l00208">208</a> of file <a class="el" href="_panzer___s_t_k___surface_node_normals_8cpp_source.html">Panzer_STK_SurfaceNodeNormals.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___s_t_k___surface_node_normals_8cpp_source.html#l00209">209</a> of file <a class="el" href="_panzer___s_t_k___surface_node_normals_8cpp_source.html">Panzer_STK_SurfaceNodeNormals.cpp</a>.</p>
 
 </div>
 </div>

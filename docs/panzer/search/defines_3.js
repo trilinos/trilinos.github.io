@@ -4,7 +4,7 @@ var searchData=
   ['panzer_5fblockeddof_5fmanager_5ffactory_5fimpl_5fhpp_1',['PANZER_BlockedDOF_MANAGER_FACTORY_IMPL_HPP',['../_panzer___blocked_d_o_f_manager_factory_8cpp.html#abf67976b195a1c7bd7608bee6232669d',1,'Panzer_BlockedDOFManagerFactory.cpp']]],
   ['panzer_5fbuild_5fbcstrategy_5fobjects_2',['PANZER_BUILD_BCSTRATEGY_OBJECTS',['../_panzer___b_c_strategy___factory___defines_8hpp.html#a89f27cef6593846eba560fd367d9c854',1,'Panzer_BCStrategy_Factory_Defines.hpp']]],
   ['panzer_5fbuild_5feqset_5fobjects_3',['PANZER_BUILD_EQSET_OBJECTS',['../_panzer___equation_set___factory___defines_8hpp.html#aa67faa825830a770f5c2045fb4d33174',1,'Panzer_EquationSet_Factory_Defines.hpp']]],
-  ['panzer_5fcache_5fdata_4',['PANZER_CACHE_DATA',['../_panzer___basis_values2__impl_8hpp.html#a3a1f549ae22320700bde39f858206b8a',1,'Panzer_BasisValues2_impl.hpp']]],
+  ['panzer_5fcache_5ffield_5fif_5fenabled_4',['PANZER_CACHE_FIELD_IF_ENABLED',['../_panzer___basis_values2__impl_8hpp.html#a07f11e84ed20739487eff0b257d5bb79',1,'Panzer_BasisValues2_impl.hpp']]],
   ['panzer_5fcross_5',['PANZER_CROSS',['../_panzer___integration_values2_8cpp.html#a82bd2b7f2f38256cabe97afed448e96d',1,'Panzer_IntegrationValues2.cpp']]],
   ['panzer_5fdeclare_5fbcstrategy_5ftemplate_5fbuilder_6',['PANZER_DECLARE_BCSTRATEGY_TEMPLATE_BUILDER',['../_panzer___b_c_strategy___factory___defines_8hpp.html#ad555e968560c33d90df2690a7fce814d',1,'Panzer_BCStrategy_Factory_Defines.hpp']]],
   ['panzer_5fdeclare_5fbcstrategy_5ftemplate_5fbuilder_5fextra_7',['PANZER_DECLARE_BCSTRATEGY_TEMPLATE_BUILDER_EXTRA',['../_panzer___b_c_strategy___factory___defines_8hpp.html#ab8e1071ba6a1493507bc1c97cfb516d6',1,'Panzer_BCStrategy_Factory_Defines.hpp']]],

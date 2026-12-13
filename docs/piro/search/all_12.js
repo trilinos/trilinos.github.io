@@ -18,7 +18,7 @@ var searchData=
   ['transientdecorator_15',['TransientDecorator',['../class_piro_1_1_transient_decorator.html',1,'Piro']]],
   ['transientsolver_16',['TransientSolver',['../class_piro_1_1_transient_solver.html',1,'Piro::TransientSolver&lt; Scalar &gt;'],['../class_piro_1_1_transient_solver.html#aa86edcaa8e7f042b57dfc63c95e5d40a',1,'Piro::TransientSolver::TransientSolver()']]],
   ['transientsolver_3c_20real_20_3e_17',['TransientSolver&lt; Real &gt;',['../class_piro_1_1_transient_solver.html',1,'Piro']]],
-  ['trapezoiddecorator_18',['TrapezoidDecorator',['../class_piro_1_1_trapezoid_decorator.html',1,'Piro']]],
-  ['trapezoidrulesolver_19',['TrapezoidRuleSolver',['../class_piro_1_1_trapezoid_rule_solver.html',1,'Piro::TrapezoidRuleSolver&lt; Scalar &gt;'],['../class_piro_1_1_trapezoid_rule_solver.html#a79291df8517142112c7979248de28da5',1,'Piro::TrapezoidRuleSolver::TrapezoidRuleSolver()']]],
+  ['trapezoiddecorator_18',['TrapezoidDecorator',['../namespace_piro.html#a7f9867aa27856340ace0239d001743f1',1,'Piro']]],
+  ['trapezoidrulesolver_19',['TrapezoidRuleSolver',['../class_piro_1_1_trapezoid_rule_solver.html',1,'Piro::TrapezoidRuleSolver&lt; Scalar &gt;'],['../class_piro_1_1_trapezoid_rule_solver.html#aea7e30214e78b3212d84226ebdc73f6c',1,'Piro::TrapezoidRuleSolver::TrapezoidRuleSolver()']]],
   ['trilinos_2011_204_20',['Disclaimer for Beta-Release in Trilinos 11.4',['../index.html#piro_disclaimer',1,'']]]
 ];
