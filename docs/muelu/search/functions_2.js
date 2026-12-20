@@ -86,7 +86,7 @@ var searchData=
   ['constraintfactory_83',['ConstraintFactory',['../class_mue_lu_1_1_constraint_factory.html#ab80b8c43ff59e1008adb8202a92c83c9',1,'MueLu::ConstraintFactory']]],
   ['constraintkernel_84',['constraintKernel',['../struct_mue_lu_1_1constraint_kernel.html#a65ae2407fd985f5a3a14b1228089aa49',1,'MueLu::constraintKernel']]],
   ['construct1dmap_85',['Construct1DMap',['../class_mue_lu_1_1_brick_aggregation_factory.html#ae7c331e332c31585bfac6a1aa3436cf7',1,'MueLu::BrickAggregationFactory']]],
-  ['constructgids_86',['ConstructGIDs',['../struct_mue_lu_1_1_repartition_utilities.html#abcf6723622e0fe4e1eb0151e9d768e30',1,'MueLu::RepartitionUtilities']]],
+  ['constructgids_86',['ConstructGIDs',['../class_mue_lu_1_1_repartition_utilities.html#abcf6723622e0fe4e1eb0151e9d768e30',1,'MueLu::RepartitionUtilities']]],
   ['constructionerrormsg_87',['constructionErrorMsg',['../class_mue_lu_1_1_smoother_base.html#a963e25989b17df37fcb1163e31258d63',1,'MueLu::SmootherBase']]],
   ['constructionsuccessful_88',['constructionSuccessful',['../class_mue_lu_1_1_smoother_base.html#a46b6bf8b4f84f6b42ecab2393a31b33c',1,'MueLu::SmootherBase']]],
   ['constxpetralinearop_89',['constXpetraLinearOp',['../class_thyra_1_1_xpetra_linear_op.html#a4fb4adc48c24259ea9523150fe3959a6',1,'Thyra::XpetraLinearOp::constXpetraLinearOp()'],['../class_thyra_1_1_xpetra_linear_op.html#a4fb4adc48c24259ea9523150fe3959a6',1,'Thyra::constXpetraLinearOp()']]],

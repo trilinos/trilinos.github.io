@@ -1,14 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"class_zoltan2_1_1_alg_random.html#a64f8d1b802febb5f45ab6d330084ed53":[19,0,2,13,2],
-"class_zoltan2_1_1_alg_random.html#aaaa2a9894cfe0114ee793c668ebddddd":[18,0,4,15,4],
-"class_zoltan2_1_1_alg_random.html#aaaa2a9894cfe0114ee793c668ebddddd":[19,0,2,13,4],
-"class_zoltan2_1_1_alg_random.html#aabac1d3351793dc7736989a5a385e501":[18,0,4,15,1],
-"class_zoltan2_1_1_alg_random.html#aabac1d3351793dc7736989a5a385e501":[19,0,2,13,1],
-"class_zoltan2_1_1_alg_random.html#ac93d3f219e515f89b25cf9023e4fcc0f":[18,0,4,15,0],
-"class_zoltan2_1_1_alg_random.html#ac93d3f219e515f89b25cf9023e4fcc0f":[19,0,2,13,0],
-"class_zoltan2_1_1_alg_random.html#ae645b038cb73101c97243b2b2317c9f5":[18,0,4,15,3],
-"class_zoltan2_1_1_alg_random.html#ae645b038cb73101c97243b2b2317c9f5":[19,0,2,13,3],
 "class_zoltan2_1_1_alg_sarma.html":[18,0,4,36],
 "class_zoltan2_1_1_alg_sarma.html":[19,0,2,34],
 "class_zoltan2_1_1_alg_sarma.html#a051708b44863254c98b3a47701dec649":[18,0,4,36,1],
@@ -249,5 +240,14 @@ var NAVTREEINDEX7 =
 "class_zoltan2_1_1_base_adapter_root.html#afaa2ba1912345361a39dca561b981735":[19,0,2,79,2],
 "class_zoltan2_1_1_base_adapter_root.html#afc1a41211f303fe818fa2b22591ba748":[18,0,4,81,1],
 "class_zoltan2_1_1_base_adapter_root.html#afc1a41211f303fe818fa2b22591ba748":[19,0,2,79,1],
-"class_zoltan2_1_1_base_class_metrics.html":[18,0,4,133]
+"class_zoltan2_1_1_base_class_metrics.html":[18,0,4,133],
+"class_zoltan2_1_1_base_class_metrics.html":[19,0,2,131],
+"class_zoltan2_1_1_base_class_metrics.html#a15f973d80ccaebe351309b417f0f10b3":[18,0,4,133,3],
+"class_zoltan2_1_1_base_class_metrics.html#a15f973d80ccaebe351309b417f0f10b3":[19,0,2,131,3],
+"class_zoltan2_1_1_base_class_metrics.html#a2390f88e0c9e8117925ca12227745c55":[18,0,4,133,13],
+"class_zoltan2_1_1_base_class_metrics.html#a2390f88e0c9e8117925ca12227745c55":[19,0,2,131,13],
+"class_zoltan2_1_1_base_class_metrics.html#a28bbfbc5278281242b86c9043d76fb88":[18,0,4,133,11],
+"class_zoltan2_1_1_base_class_metrics.html#a28bbfbc5278281242b86c9043d76fb88":[19,0,2,131,11],
+"class_zoltan2_1_1_base_class_metrics.html#a32a8dddbb6fb580c3afb18b60cbb5719":[18,0,4,133,7],
+"class_zoltan2_1_1_base_class_metrics.html#a32a8dddbb6fb580c3afb18b60cbb5719":[19,0,2,131,7]
 };

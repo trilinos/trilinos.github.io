@@ -92,6 +92,10 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:aac49865a45af7a03984c5fd6cc5dded6" id="r_aac49865a45af7a03984c5fd6cc5dded6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac49865a45af7a03984c5fd6cc5dded6">storeLinearSolverFactory</a> (std::string_view key, const std::shared_ptr&lt; void &gt; &amp;factory)</td></tr>
+<tr class="memdesc:aac49865a45af7a03984c5fd6cc5dded6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a factory in the process-wide type-erased registry.  <br /></td></tr>
+<tr class="memitem:a0b8388c6a31a12c284c8a037babddbc9" id="r_a0b8388c6a31a12c284c8a037babddbc9"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b8388c6a31a12c284c8a037babddbc9">retrieveLinearSolverFactory</a> (std::string_view key)</td></tr>
+<tr class="memdesc:a0b8388c6a31a12c284c8a037babddbc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a factory from the process-wide type-erased registry.  <br /></td></tr>
 <tr class="memitem:a9c8ad7745636b91916c33cbee631786b" id="r_a9c8ad7745636b91916c33cbee631786b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c8ad7745636b91916c33cbee631786b">rememberRegisteredSomeLinearSolverFactory</a> (const std::string &amp;packageName)</td></tr>
 <tr class="memdesc:a9c8ad7745636b91916c33cbee631786b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember which packages registered at least one <a class="el" href="class_trilinos_1_1_details_1_1_linear_solver_factory.html" title="Interface for a &quot;factory&quot; that creates solvers.">LinearSolverFactory</a>, with any template parameters.  <br /></td></tr>
 <tr class="memitem:a8e34bcac649f747449516c541143e313" id="r_a8e34bcac649f747449516c541143e313"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e34bcac649f747449516c541143e313">registeredSomeLinearSolverFactory</a> (const std::string &amp;packageName)</td></tr>
@@ -103,6 +107,73 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Implementation details of implementation details. </p>
 <p>We've already warned you that the <a class="el" href="namespace_details.html" title="Namespace of implementation details.">Details</a> namespace is full of implementation details. This inner namespace has implementation details of <em>implementation details</em>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="aac49865a45af7a03984c5fd6cc5dded6" name="aac49865a45af7a03984c5fd6cc5dded6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac49865a45af7a03984c5fd6cc5dded6">&#9670;&#160;</a></span>storeLinearSolverFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Trilinos::Details::Impl::storeLinearSolverFactory </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::shared_ptr&lt; void &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>factory</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Store a factory in the process-wide type-erased registry. </p>
+<p>Both registration and lookup go through this one non-template registry in teuchosremainder.dll; see the comment on erasedFactories() in <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a> for why the repository cannot keep the factory in a static data member of its own class template.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>[in] Key built by LinearSolverFactoryRepository::factoryKey. </td></tr>
+    <tr><td class="paramname">factory</td><td>[in] Factory to store.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if <code>factory</code> is null. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00057">57</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0b8388c6a31a12c284c8a037babddbc9" name="a0b8388c6a31a12c284c8a037babddbc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b8388c6a31a12c284c8a037babddbc9">&#9670;&#160;</a></span>retrieveLinearSolverFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; void &gt; Trilinos::Details::Impl::retrieveLinearSolverFactory </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retrieve a factory from the process-wide type-erased registry. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>[in] Key built by LinearSolverFactoryRepository::factoryKey.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The stored factory, or a null pointer if nothing was stored under <code>key</code>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00068">68</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a9c8ad7745636b91916c33cbee631786b" name="a9c8ad7745636b91916c33cbee631786b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9c8ad7745636b91916c33cbee631786b">&#9670;&#160;</a></span>rememberRegisteredSomeLinearSolverFactory()</h2>
 
@@ -122,7 +193,7 @@ Functions</h2></td></tr>
 <p>This is helpful for debugging failures to register a <a class="el" href="class_trilinos_1_1_details_1_1_linear_solver_factory.html" title="Interface for a &quot;factory&quot; that creates solvers.">LinearSolverFactory</a> with the correct template parameters.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if the package has already registered some <a class="el" href="class_trilinos_1_1_details_1_1_linear_solver_factory.html" title="Interface for a &quot;factory&quot; that creates solvers.">LinearSolverFactory</a> before, else false. (Same as what registeredSomeLinearSolverFactory(packageName) would have returned.) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00046">46</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00075">75</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
 
 </div>
 </div>
@@ -144,7 +215,7 @@ Functions</h2></td></tr>
 <p>Did the package with the given name register at least one <a class="el" href="class_trilinos_1_1_details_1_1_linear_solver_factory.html" title="Interface for a &quot;factory&quot; that creates solvers.">LinearSolverFactory</a>, with any template parameters? </p>
 <p>This is helpful for debugging failures to register a <a class="el" href="class_trilinos_1_1_details_1_1_linear_solver_factory.html" title="Interface for a &quot;factory&quot; that creates solvers.">LinearSolverFactory</a> with the correct template parameters. </p>
 
-<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00060">60</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00083">83</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
 
 </div>
 </div>
@@ -166,7 +237,7 @@ Functions</h2></td></tr>
 <p>Whether the CMake run-time registration option is ON. </p>
 <p>This doesn't actually say whether run-time registration has happened for a particular combination of (MV, OP, NormType) template parameters. Also, some packages or users may have registered a factory manually; this has nothing to do with that. </p>
 
-<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00072">72</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html#l00089">89</a> of file <a class="el" href="_trilinos___details___linear_solver_factory_8cpp_source.html">Trilinos_Details_LinearSolverFactory.cpp</a>.</p>
 
 </div>
 </div>

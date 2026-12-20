@@ -13,7 +13,7 @@ var searchData=
   ['lactivated_5f_10',['Lactivated_',['../classROL_1_1BoundConstraint.html#a9009534a62d00284c80283a135c93018',1,'ROL::BoundConstraint::Lactivated_'],['../classROL_1_1ROL_1_1BoundConstraint.html#ae539cd88b1362911b2bae143e99ec98b',1,'ROL::ROL::BoundConstraint::Lactivated_']]],
   ['lagmultvec_11',['lagmultVec',['../structROL_1_1ROL_1_1AlgorithmState.html#af844d41101bb433929835def8491c368',1,'ROL::ROL::AlgorithmState::lagmultVec'],['../structROL_1_1AlgorithmState.html#a5f67e8f08ffa96788f059d18c7645bf4',1,'ROL::AlgorithmState::lagmultVec']]],
   ['lagrange_12',['Lagrange',['../classLagrange.html',1,'Lagrange&lt; Real &gt;'],['../classLagrange.html#a170754dc58adcbf7a7de57d9a6b0d43b',1,'Lagrange::Lagrange()']]],
-  ['lagrange_20multiplier_20for_20the_20inequality_20constraint_20here_20subscript_20i_13',['Lagrange multiplier for the inequality constraint here subscript i',['../classROL_1_1InteriorPoint_1_1PrimalDualResidual.html#autotoc_md153',1,'z - Lagrange multiplier for the inequality constraint (here subscript i)'],['../classROL_1_1InteriorPoint_1_1PrimalDualResidual.html#autotoc_md157',1,'z - Lagrange multiplier for the inequality constraint (here subscript i)']]],
+  ['lagrange_20multiplier_20for_20the_20inequality_20constraint_20here_20subscript_20i_13',['z - Lagrange multiplier for the inequality constraint (here subscript i)',['../classROL_1_1InteriorPoint_1_1PrimalDualResidual.html#autotoc_md153',1,'']]],
   ['lagrange_2ehpp_14',['Lagrange.hpp',['../Lagrange_8hpp.html',1,'']]],
   ['lagrange_5f_15',['lagrange_',['../structNodalBasis.html#a94757fe4a73c3aa9068e2403bd316432',1,'NodalBasis']]],
   ['lalpha_5f_16',['lalpha_',['../classROL_1_1PrimalDualRisk.html#a9fb66b213d06ab4412cef27c298a1bc6',1,'ROL::PrimalDualRisk']]],

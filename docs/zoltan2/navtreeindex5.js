@@ -1,14 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"class_some_bad_type.html#ae7bb253e948cebfb384b237adf94c792":[19,0,27,0],
-"class_strided_data.html":[19,0,28],
-"class_strided_data.html#a06b33f79816e590949d389a607576f0d":[19,0,28,6],
-"class_strided_data.html#a09c9d3210fc9e8e4437ab3c55a76a129":[19,0,28,0],
-"class_strided_data.html#a13ab1ee35a4ffdc44bae5344dc2e9234":[19,0,28,7],
-"class_strided_data.html#a14586e65d4fee3fa3e12bbb1ac1419ff":[19,0,28,4],
-"class_strided_data.html#a83445b4c57f46362d6ea049378232f1a":[19,0,28,3],
-"class_strided_data.html#ab0741a2f623815a51e89e6a200649b06":[19,0,28,5],
-"class_strided_data.html#ac668ce2f97e3deb35153a6135567511f":[19,0,28,2],
 "class_strided_data.html#ae9798c8747dba3a0062c3830faf41309":[19,0,28,1],
 "class_teuchos_1_1_multi_jagged_combined_min_max_total_reduction_op.html":[18,0,2,2],
 "class_teuchos_1_1_multi_jagged_combined_min_max_total_reduction_op.html":[19,0,1,2],
@@ -249,5 +240,14 @@ var NAVTREEINDEX5 =
 "class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a46a6d2a93ef83b0a5105556e4a513da9":[19,0,2,1,17],
 "class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a55d78a4fc29c64a60ee8fe28b75a350f":[18,0,4,3,4],
 "class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a55d78a4fc29c64a60ee8fe28b75a350f":[19,0,2,1,4],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a759e7da1ec5bf9a35bb380a3f589863e":[18,0,4,3,8]
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a759e7da1ec5bf9a35bb380a3f589863e":[18,0,4,3,8],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a759e7da1ec5bf9a35bb380a3f589863e":[19,0,2,1,8],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a7affb03d2fe684667d744c9c09f9c766":[18,0,4,3,1],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a7affb03d2fe684667d744c9c09f9c766":[19,0,2,1,1],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a9b1382e018917189f582d216b82f0b9b":[18,0,4,3,0],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a9b1382e018917189f582d216b82f0b9b":[19,0,2,1,0],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#aaad85996e4e5a5d324772ea9b2a3afd2":[18,0,4,3,11],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#aaad85996e4e5a5d324772ea9b2a3afd2":[19,0,2,1,11],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#abad4df760af0a1f84f810f8f1ae93a32":[18,0,4,3,13],
+"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#abad4df760af0a1f84f810f8f1ae93a32":[19,0,2,1,13]
 };

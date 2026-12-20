@@ -1,14 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"_zoltan2___tpetra_row_matrix_adapter_8hpp_source.html":[20,0,1,0,3,15],
-"_zoltan2___typedefs_8hpp.html":[20,0,4,0,5,11],
-"_zoltan2___typedefs_8hpp.html#aa659651d9fb9ce11ae89521c42b3621c":[20,0,4,0,5,11,0],
-"_zoltan2___typedefs_8hpp.html#ae868d6db78969d79668cf2d93b0fe78f":[20,0,4,0,5,11,1],
-"_zoltan2___typedefs_8hpp_source.html":[20,0,4,0,5,11],
-"_zoltan2___util_8cpp.html":[20,0,1,0,7,18],
-"_zoltan2___util_8cpp_source.html":[20,0,1,0,7,18],
-"_zoltan2___util_8hpp.html":[20,0,1,0,7,19],
-"_zoltan2___util_8hpp_source.html":[20,0,1,0,7,19],
 "_zoltan2___vector_adapter_8hpp.html":[20,0,1,0,3,16],
 "_zoltan2___vector_adapter_8hpp_source.html":[20,0,1,0,3,16],
 "_zoltan2___version_8cpp.html":[20,0,1,0,7,20],
@@ -249,5 +240,14 @@ var NAVTREEINDEX3 =
 "class_geometric_gen_1_1_coordinate_grid_distribution.html#af0ddaa61603dd4bf9b0278fdc08ead19":[19,0,0,14,12],
 "class_geometric_gen_1_1_coordinate_grid_distribution.html#af662c804b7a89d48dbc684d76d884d20":[18,0,1,14,4],
 "class_geometric_gen_1_1_coordinate_grid_distribution.html#af662c804b7a89d48dbc684d76d884d20":[19,0,0,14,4],
-"class_geometric_gen_1_1_coordinate_grid_distribution.html#af84818026b020968519bbdd610054186":[18,0,1,14,14]
+"class_geometric_gen_1_1_coordinate_grid_distribution.html#af84818026b020968519bbdd610054186":[18,0,1,14,14],
+"class_geometric_gen_1_1_coordinate_grid_distribution.html#af84818026b020968519bbdd610054186":[19,0,0,14,14],
+"class_geometric_gen_1_1_coordinate_grid_distribution.html#af9da5dac1542f98b7a37a716edf736f2":[18,0,1,14,5],
+"class_geometric_gen_1_1_coordinate_grid_distribution.html#af9da5dac1542f98b7a37a716edf736f2":[19,0,0,14,5],
+"class_geometric_gen_1_1_coordinate_normal_distribution.html":[18,0,1,12],
+"class_geometric_gen_1_1_coordinate_normal_distribution.html":[19,0,0,12],
+"class_geometric_gen_1_1_coordinate_normal_distribution.html#a04268942fb552fa60011a1ec013a6c66":[18,0,1,12,6],
+"class_geometric_gen_1_1_coordinate_normal_distribution.html#a04268942fb552fa60011a1ec013a6c66":[19,0,0,12,6],
+"class_geometric_gen_1_1_coordinate_normal_distribution.html#a1ede326ca0bcbf8dfc49e132f4c2ff1e":[18,0,1,12,3],
+"class_geometric_gen_1_1_coordinate_normal_distribution.html#a1ede326ca0bcbf8dfc49e132f4c2ff1e":[19,0,0,12,3]
 };

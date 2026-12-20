@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['timeintegral_0',['TimeIntegral',['../namespace_tempus.html#a6f11a8b38b28d4a4fed9b5b40d50b162af6b48673592510804fe9dbf88cb5c5f1',1,'Tempus']]]
+  ['only_5fmass_0',['ONLY_MASS',['../namespace_tempus.html#a879a615b699d0cf3838b6b76eaad14a5ab5264d2d9f6b45d818c1450f666dd044',1,'Tempus']]]
 ];

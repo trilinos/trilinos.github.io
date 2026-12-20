@@ -107,13 +107,13 @@ Goal</h1>
 </ul>
 </li>
 </ul>
-<p><b>Note:</b> A solution state is termed "&lt;b&gt;consistent&lt;/b&gt;" when the solution and its derivatives satisfy the governing equations at time <picture><source srcset="form_471_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t$" src="form_471.png" width="5" height="9"/></picture>, i.e., satisfy the explicit and/or implicit forms of the model.</p>
+<p><b>Note:</b> A solution state is termed "&lt;b&gt;consistent&lt;/b&gt;" when the solution and its derivatives satisfy the governing equations at time <picture><source srcset="form_551_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t$" src="form_551.png"/></picture>, i.e., satisfy the explicit and/or implicit forms of the model.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_472_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mbox{Explicit:} &amp; \dot{x} = \mathbf{f}(x,t),
+<picture><source srcset="form_552_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mbox{Explicit:} &amp; \dot{x} = \mathbf{f}(x,t),
                    &amp; \ddot{x} = \mathbf{f}(\dot{x},x,t) \\
   \mbox{Implicit:} &amp; \mathcal{F}(\dot{x},x,t) = 0,
                    &amp; \mathcal{F}(\ddot{x},\dot{x},x,t) = 0
-\end{eqnarray*}" src="form_472.png" width="233" height="33"/></picture>
+\end{eqnarray*}" src="form_552.png"/></picture>
 </p>
 <p>This is the first step in separating the stepping algorithm from the surrounding application logic. Rather than coding the Forward Euler right-hand-side evaluation and update directly in the time loop, the application now delegates that work to a <a class="el" href="namespace_tempus.html">Tempus</a> stepper object.</p>
 <h1 class="doxsection"><a class="anchor" id="tempus_tutorial_transition_04_05_same"></a>
@@ -123,7 +123,7 @@ What stays the same</h1>
 <li>The application still manages the overall time loop directly.</li>
 <li>The application still manages the <a class="el" href="class_tempus_1_1_solution_history.html">Tempus::SolutionHistory</a>.</li>
 <li>The timestep size is still selected manually and assigned to the working state by the application.</li>
-<li>The output table still reports the step index, time, <picture><source srcset="form_454_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_0$" src="form_454.png" width="13" height="9"/></picture>, and <picture><source srcset="form_455_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_1$" src="form_455.png" width="13" height="9"/></picture>.</li>
+<li>The output table still reports the step index, time, <picture><source srcset="form_435_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_0$" src="form_435.png"/></picture>, and <picture><source srcset="form_436_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_1$" src="form_436.png"/></picture>.</li>
 <li>The regression check remains a separate final comparison.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="tempus_tutorial_transition_04_05_snippets"></a>

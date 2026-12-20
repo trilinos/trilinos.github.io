@@ -624,10 +624,10 @@ $(function() {
 <div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>  <span class="keyword">typedef</span> Tpetra::Map&lt;LO, GO, node_type&gt; <a class="code hl_class" href="class_ifpack2_1_1_container.html">map_type</a>;</div>
 <div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span> </div>
 <div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>  LO NumIn = 0, NumL = 0, NumU = 0;</div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>  <span class="keywordtype">bool</span> DiagFound         = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>  <span class="keywordtype">size_t</span> NumNonzeroDiags = 0;</div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>  <span class="keywordtype">size_t</span> MaxNumEntries   = this-&gt;A_-&gt;getLocalMaxNumRowEntries();</div>
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>  LO blockMatSize        = blockSize_ * blockSize_;</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>  <span class="keywordtype">bool</span> DiagFound = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>  <span class="comment">// size_t NumNonzeroDiags = 0;</span></div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>  <span class="keywordtype">size_t</span> MaxNumEntries = this-&gt;A_-&gt;getLocalMaxNumRowEntries();</div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>  LO blockMatSize      = blockSize_ * blockSize_;</div>
 <div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span> </div>
 <div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>  <span class="comment">// First check that the local row map ordering is the same as the local portion of the column map.</span></div>
 <div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>  <span class="comment">// The extraction of the strictly lower/upper parts of A, as well as the factorization,</span></div>
@@ -743,7 +743,7 @@ $(function() {
 <div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>    <span class="comment">// Check in things for this row of L and U</span></div>
 <div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span> </div>
 <div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>    <span class="keywordflow">if</span> (DiagFound) {</div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>      ++NumNonzeroDiags;</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>      <span class="comment">// ++NumNonzeroDiags;</span></div>
 <div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>    } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>      <span class="keywordflow">for</span> (LO jj = 0; jj &lt; blockSize_; ++jj)</div>
 <div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>        diagValues[jj * (blockSize_ + 1)] = this-&gt;Athresh_;</div>

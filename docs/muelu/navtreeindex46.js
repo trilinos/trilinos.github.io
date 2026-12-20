@@ -1,5 +1,17 @@
 var NAVTREEINDEX46 =
 {
+"namespace_mue_lu_1_1_notay_utils.html#ad4577c304da6c9d38285c684b469de81":[9,0,7,7,0],
+"namespace_mue_lu_1_1_perf_details.html":[9,0,7,16],
+"namespace_mue_lu_1_1_perf_details.html#a4fa92fde16c95439d5d408c82c58c817":[9,0,7,16,2],
+"namespace_mue_lu_1_1_perf_details.html#a6106081de5970f06c4ea0373a1a5f023":[9,0,7,16,0],
+"namespace_mue_lu_1_1_perf_details.html#a8623a7faff5b641d9736c340b1e29b6b":[9,0,7,16,4],
+"namespace_mue_lu_1_1_perf_details.html#a8fa975d7c249a2f08ebd276cbccbd5cc":[9,0,7,16,6],
+"namespace_mue_lu_1_1_perf_details.html#a9f7199a9d920505f140e33a68955d236":[9,0,7,16,5],
+"namespace_mue_lu_1_1_perf_details.html#aad7e2f711f25c2e70ce620f36d94763b":[9,0,7,16,3],
+"namespace_mue_lu_1_1_perf_details.html#acdd82ab90d0e1ce2d5e11512c107b562":[9,0,7,16,1],
+"namespace_mue_lu_1_1_structured_r_a_p_factory_details.html":[9,0,7,9],
+"namespace_mue_lu_1_1_structured_r_a_p_factory_details.html#ac6a3fda17f060645b825e2bce25f8fa4":[9,0,7,9,0],
+"namespace_mue_lu_tests.html":[9,0,8],
 "namespace_stratimikos.html":[9,0,9],
 "namespace_stratimikos.html#a32b2b3334a4ad4ea60ac11e51e97e73b":[9,0,9,3],
 "namespace_stratimikos.html#a549d558aa71ef1c3b1d11e4d766bee02":[9,0,9,0],
@@ -237,17 +249,5 @@ var NAVTREEINDEX46 =
 "struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a3135d3aed96f0382705b21488961274d":[10,0,2,3,3,0,14],
 "struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a65aea00283beb03d1a1556a2742ae1bf":[9,0,7,3,3,0,10],
 "struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a65aea00283beb03d1a1556a2742ae1bf":[10,0,2,3,3,0,10],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a67b005cc3687bde063609d824d4f60b3":[9,0,7,3,3,0,4],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a67b005cc3687bde063609d824d4f60b3":[10,0,2,3,3,0,4],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a682bc6b6c485a020db6363617fbb4791":[9,0,7,3,3,0,15],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a682bc6b6c485a020db6363617fbb4791":[10,0,2,3,3,0,15],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a72cac1b7f37dfcccb67c0a90c1c9b117":[9,0,7,3,3,0,19],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a72cac1b7f37dfcccb67c0a90c1c9b117":[10,0,2,3,3,0,19],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a7665d0b3bbeb2fae691aba47fdd84796":[9,0,7,3,3,0,2],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a7665d0b3bbeb2fae691aba47fdd84796":[10,0,2,3,3,0,2],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a7f2a21c2fa8f197dc623f5c61139a7e9":[9,0,7,3,3,0,12],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a7f2a21c2fa8f197dc623f5c61139a7e9":[10,0,2,3,3,0,12],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a85218411b70f0686261df001e87b6325":[9,0,7,3,3,0,17],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a85218411b70f0686261df001e87b6325":[10,0,2,3,3,0,17],
-"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a965289358fba9577e7ce91fd16c28a08":[9,0,7,3,3,0,3]
+"struct_mue_lu_1_1_cut_drop_1_1_scaled_distance_laplacian_comparison_1_1_comparator.html#a67b005cc3687bde063609d824d4f60b3":[9,0,7,3,3,0,4]
 };

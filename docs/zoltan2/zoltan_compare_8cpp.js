@@ -4,7 +4,6 @@ var zoltan_compare_8cpp =
     [ "SET_ZID", "zoltan_compare_8cpp.html#ae268aff67ece3b15dee9bbc245f885fd", null ],
     [ "tGraph_t", "zoltan_compare_8cpp.html#a59ead3803a27661493beb0201c067805", null ],
     [ "tMatrix_t", "zoltan_compare_8cpp.html#a3d620e79224e7f123cebed1c1718a075", null ],
-    [ "tMVector_t", "zoltan_compare_8cpp.html#a316474c3f950c0852271fa46c768886e", null ],
     [ "vectorAdapter_t", "zoltan_compare_8cpp.html#ae510cbc3f7f737f615be346683dfefe6", null ],
     [ "matrixAdapter_t", "zoltan_compare_8cpp.html#a9524d25eebc89b9376c91e42df372cab", null ],
     [ "quality_t", "zoltan_compare_8cpp.html#a81000887f21e7a189410706210445463", null ],

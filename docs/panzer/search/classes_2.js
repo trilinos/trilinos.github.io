@@ -57,7 +57,9 @@ var searchData=
   ['crossproduct_54',['CrossProduct',['../classpanzer_1_1_cross_product.html',1,'panzer']]],
   ['cubehexmeshfactory_55',['CubeHexMeshFactory',['../classpanzer__stk_1_1_cube_hex_mesh_factory.html',1,'panzer_stk']]],
   ['cubetetmeshfactory_56',['CubeTetMeshFactory',['../classpanzer__stk_1_1_cube_tet_mesh_factory.html',1,'panzer_stk']]],
-  ['custommeshfactory_57',['CustomMeshFactory',['../classpanzer__stk_1_1_custom_mesh_factory.html',1,'panzer_stk']]],
-  ['customsolverfactory_58',['CustomSolverFactory',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]],
-  ['customsolverfactory_3c_20scalar_2c_20mv_2c_20op_2c_20dm_20_3e_59',['CustomSolverFactory&lt; Scalar, MV, OP, DM &gt;',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]]
+  ['currentsolutionprovider_57',['CurrentSolutionProvider',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/belos/doc/html/class_belos_1_1_current_solution_provider.html',1,'Belos']]],
+  ['currentsolutionprovider_3c_20scalartype_2c_20mv_2c_20op_2c_20dm_20_3e_58',['CurrentSolutionProvider&lt; ScalarType, MV, OP, DM &gt;',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/belos/doc/html/class_belos_1_1_current_solution_provider.html',1,'Belos']]],
+  ['custommeshfactory_59',['CustomMeshFactory',['../classpanzer__stk_1_1_custom_mesh_factory.html',1,'panzer_stk']]],
+  ['customsolverfactory_60',['CustomSolverFactory',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]],
+  ['customsolverfactory_3c_20scalar_2c_20mv_2c_20op_2c_20dm_20_3e_61',['CustomSolverFactory&lt; Scalar, MV, OP, DM &gt;',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/panzer/doc/../../../packages/belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]]
 ];

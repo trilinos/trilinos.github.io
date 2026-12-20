@@ -161,16 +161,16 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::TimeStepControlStrategyBasicVS&lt; Scalar &gt;</div><p>StepControlStrategy class for <a class="el" href="class_tempus_1_1_time_step_control.html" title="TimeStepControl manages the time step size. There several mechanisms that effect the time step size a...">TimeStepControl</a>. </p>
-<p>This <a class="el" href="class_tempus_1_1_time_step_control_strategy.html" title="TimeStepControlStrategy class for TimeStepControl.">TimeStepControlStrategy</a> primarily tries to maintain a certain level of change in the solution ill-respective of the error involved, e.g., the solution should change between 1% and 3% ( <picture><source srcset="form_321_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{min}=0.01$" src="form_321.png" width="65" height="11"/></picture> and <picture><source srcset="form_322_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{max}=0.03$" src="form_322.png" width="66" height="11"/></picture>) every time step. The relative solution change is measured by   </p><p class="formulaDsp">
-<picture><source srcset="form_323_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \eta_{n-1} = \frac{|| x_{n-1} - x_{n-2} ||}{ || x_{n-2} || + \epsilon }
-\&zwj;]" src="form_323.png" width="128" height="31"/></picture>
+<p>This <a class="el" href="class_tempus_1_1_time_step_control_strategy.html" title="TimeStepControlStrategy class for TimeStepControl.">TimeStepControlStrategy</a> primarily tries to maintain a certain level of change in the solution ill-respective of the error involved, e.g., the solution should change between 1% and 3% ( <picture><source srcset="form_382_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{min}=0.01$" src="form_382.png"/></picture> and <picture><source srcset="form_383_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{max}=0.03$" src="form_383.png"/></picture>) every time step. The relative solution change is measured by   </p><p class="formulaDsp">
+<picture><source srcset="form_384_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \eta_{n-1} = \frac{|| x_{n-1} - x_{n-2} ||}{ || x_{n-2} || + \epsilon }
+\&zwj;]" src="form_384.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_324_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\epsilon$" src="form_324.png" width="5" height="6"/></picture> is a small constant to ensure that <picture><source srcset="form_325_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{n-1}$" src="form_325.png" width="26" height="9"/></picture> remains finite. The user can select the desired relative change in the solution by choosing a range for <picture><source srcset="form_325_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{n-1}$" src="form_325.png" width="26" height="9"/></picture>   </p><p class="formulaDsp">
-<picture><source srcset="form_326_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \eta_{min} &lt; \eta_{n-1} &lt; \eta_{max}
-\&zwj;]" src="form_326.png" width="111" height="10"/></picture>
+<p> where <picture><source srcset="form_385_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\epsilon$" src="form_385.png"/></picture> is a small constant to ensure that <picture><source srcset="form_386_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{n-1}$" src="form_386.png"/></picture> remains finite. The user can select the desired relative change in the solution by choosing a range for <picture><source srcset="form_386_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{n-1}$" src="form_386.png"/></picture>   </p><p class="formulaDsp">
+<picture><source srcset="form_387_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \eta_{min} &lt; \eta_{n-1} &lt; \eta_{max}
+\&zwj;]" src="form_387.png"/></picture>
 </p>
-<p> If the solution change is outside this range, an amplification ( <picture><source srcset="form_327_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\rho$" src="form_327.png" width="8" height="9"/></picture>) or reduction factor ( <picture><source srcset="form_328_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\sigma$" src="form_328.png" width="8" height="6"/></picture>) is applied to the timestep to bring the solution change back into the desired range. This can be written as            </p><p class="formulaDsp">
-<picture><source srcset="form_329_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \Delta t_n = \left\{
+<p> If the solution change is outside this range, an amplification ( <picture><source srcset="form_388_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\rho$" src="form_388.png"/></picture>) or reduction factor ( <picture><source srcset="form_389_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\sigma$" src="form_389.png"/></picture>) is applied to the timestep to bring the solution change back into the desired range. This can be written as            </p><p class="formulaDsp">
+<picture><source srcset="form_390_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \Delta t_n = \left\{
     \begin{array}{rll}
       \sigma \Delta t_{n-1} &amp; \mbox{if $\eta_{n-1} &gt; \eta_{max}$}
                             &amp; \mbox{where $0 &lt; \sigma &lt; 1$}             \\
@@ -180,13 +180,13 @@ class Tempus::TimeStepControlStrategyBasicVS&lt; Scalar &gt;</div><p>StepControl
                       \mbox{else if $\eta_{min}&lt;\eta_{n-1}&lt;\eta_{max}$} \\
     \end{array}
   \right.
-\&zwj;]" src="form_329.png" width="358" height="46"/></picture>
+\&zwj;]" src="form_390.png"/></picture>
 </p>
 <p> In the full implementation, several other mechanisms can amplify or reduce the timestep.</p><ul>
 <li><a class="el" href="class_tempus_1_1_stepper.html" title="Thyra Base interface for time steppers.">Stepper</a> fails</li>
-<li>Maximum Absolute error, <picture><source srcset="form_330_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$e_{abs}^{max}$" src="form_330.png" width="25" height="13"/></picture></li>
-<li>Maximum Relative error, <picture><source srcset="form_331_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$e_{rel}^{max}$" src="form_331.png" width="25" height="13"/></picture>                     <p class="formulaDsp">
-<picture><source srcset="form_332_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \Delta t_n = \left\{
+<li>Maximum Absolute error, <picture><source srcset="form_391_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$e_{abs}^{max}$" src="form_391.png"/></picture></li>
+<li>Maximum Relative error, <picture><source srcset="form_392_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$e_{rel}^{max}$" src="form_392.png"/></picture>                     <p class="formulaDsp">
+<picture><source srcset="form_393_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \Delta t_n = \left\{
     \begin{array}{rll}
       \sigma \Delta t_{n-1} &amp; \mbox{if Stepper fails}
                             &amp; \mbox{where $0 &lt; \sigma &lt; 1$}            \\
@@ -205,18 +205,18 @@ class Tempus::TimeStepControlStrategyBasicVS&lt; Scalar &gt;</div><p>StepControl
              \Delta t_{n-1} &amp; \mbox{else} &amp;                            \\
     \end{array}
   \right.
-\&zwj;]" src="form_332.png" width="316" height="121"/></picture>
+\&zwj;]" src="form_393.png"/></picture>
 </p>
 </li>
 </ul>
 <p>Note</p><ul>
 <li>Only one amplification or reduction is applied each timestep.</li>
 <li>The priority is specified by the order of list.</li>
-<li>The timestep, <picture><source srcset="form_333_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t_n$" src="form_333.png" width="21" height="13"/></picture>, is still constrained to the maximum and minimum timestep size. <picture><source srcset="form_334_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t_{min} &lt; \Delta t_n &lt; \Delta t_{max}$" src="form_334.png" width="124" height="13"/></picture></li>
-<li>If <picture><source srcset="form_335_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \eta_{min} &lt; \eta_n &lt; \eta_{max}$" src="form_335.png" width="99" height="10"/></picture>, the timestep is unchanged, i.e., constant timestep size.</li>
-<li>To have constant timesteps, set <picture><source srcset="form_336_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{min}=0$" src="form_336.png" width="49" height="11"/></picture> and <picture><source srcset="form_337_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{max}=10^{16}$" src="form_337.png" width="66" height="14"/></picture>. These are the defaults.</li>
-<li>From (Denner, 2014), amplification factor, <picture><source srcset="form_327_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\rho$" src="form_327.png" width="8" height="9"/></picture>, is required to be less than 1.91 for stability ( <picture><source srcset="form_338_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\rho &lt; 1.91$" src="form_338.png" width="46" height="11"/></picture>).</li>
-<li>Denner (2014) suggests that <picture><source srcset="form_339_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{min} = 0.1*\eta_{max}$" src="form_339.png" width="96" height="11"/></picture> and the numerical tests confirm this for their problems.</li>
+<li>The timestep, <picture><source srcset="form_394_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t_n$" src="form_394.png"/></picture>, is still constrained to the maximum and minimum timestep size. <picture><source srcset="form_395_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t_{min} &lt; \Delta t_n &lt; \Delta t_{max}$" src="form_395.png"/></picture></li>
+<li>If <picture><source srcset="form_396_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \eta_{min} &lt; \eta_n &lt; \eta_{max}$" src="form_396.png"/></picture>, the timestep is unchanged, i.e., constant timestep size.</li>
+<li>To have constant timesteps, set <picture><source srcset="form_397_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{min}=0$" src="form_397.png"/></picture> and <picture><source srcset="form_398_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{max}=10^{16}$" src="form_398.png"/></picture>. These are the defaults.</li>
+<li>From (Denner, 2014), amplification factor, <picture><source srcset="form_388_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\rho$" src="form_388.png"/></picture>, is required to be less than 1.91 for stability ( <picture><source srcset="form_399_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\rho &lt; 1.91$" src="form_399.png"/></picture>).</li>
+<li>Denner (2014) suggests that <picture><source srcset="form_400_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\eta_{min} = 0.1*\eta_{max}$" src="form_400.png"/></picture> and the numerical tests confirm this for their problems.</li>
 </ul>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 References</h4>

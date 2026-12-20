@@ -81,85 +81,87 @@ $(function() {
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">const</span> Kokkos::DynRankView&lt;ortValueType,   ortProperties...&gt;  orts,</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> BasisType* cellBasis,</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_class" href="class_intrepid2_1_1_projection_struct.html">ProjectionStruct&lt;DeviceType, typename BasisType::scalarType&gt;</a> * projStruct){</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  <span class="keyword">typedef</span> <span class="keyword">typename</span> BasisType::scalarType <a class="code hl_class" href="class_intrepid2_1_1_basis.html">scalarType</a>;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="keyword">typedef</span> Kokkos::DynRankView&lt;scalarType,DeviceType&gt; ScalarViewType;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  ordinal_type dim = cellBasis-&gt;<a class="code hl_function" href="class_intrepid2_1_1_basis.html#ac5da89726bf5eccb4f086194baf90e9e">getBaseCellTopology</a>().getDimension();</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  ordinal_type basisCardinality = cellBasis-&gt;getCardinality();</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>  ordinal_type numCells = targetAtTargetEPoints.extent(0);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keyword">auto</span> refTargetEWeights = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#a984f30882561ac8cb6b8b9cdcb1ad102">getTargetEvalWeights</a>(dim,0);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">auto</span> targetEPointsRange = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#ad0dec1db7e648f307bb62f7b983dbc62">getTargetPointsRange</a>();</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  <span class="keyword">auto</span> refBasisEWeights = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#aa9107e3f5fcb1d68c6048d3c85020300">getBasisEvalWeights</a>(dim,0);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">auto</span> basisEPointsRange = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#a5745dc074e6999f97734f7a5e87cc02e">getBasisPointsRange</a>();</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  ordinal_type numTargetEPoints = range_size(targetEPointsRange(dim,0));</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  ordinal_type numBasisEPoints = range_size(basisEPointsRange(dim,0));</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  ScalarViewType basisAtBasisEPoints(<span class="stringliteral">&quot;basisAtBasisEPoints&quot;</span>, 1, basisCardinality, numBasisEPoints);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  ScalarViewType basisAtTargetEPoints(<span class="stringliteral">&quot;basisAtTargetEPoints&quot;</span>, basisCardinality, numTargetEPoints);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keyword">auto</span> basisEPoints = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#aec4067bbcd49ef7b7734afd2fe488229">getAllEvalPoints</a>(EvalPointsType::BASIS);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keyword">auto</span> targetEPoints = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#aec4067bbcd49ef7b7734afd2fe488229">getAllEvalPoints</a>(EvalPointsType::TARGET);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  cellBasis-&gt;getValues(Kokkos::subview(basisAtBasisEPoints, 0, Kokkos::ALL(), Kokkos::ALL()), basisEPoints);</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  cellBasis-&gt;getValues(basisAtTargetEPoints, targetEPoints);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  ScalarViewType weightedBasisAtTargetEPoints(<span class="stringliteral">&quot;weightedBasisAtTargetEPoints_&quot;</span>,numCells, basisCardinality, numTargetEPoints);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  ScalarViewType weightedBasisAtBasisEPoints(<span class="stringliteral">&quot;weightedBasisAtBasisEPoints&quot;</span>, 1, basisCardinality, numBasisEPoints);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keyword">auto</span> tagToOrdinal = Kokkos::create_mirror_view_and_copy(MemSpaceType(), cellBasis-&gt;getAllDofOrdinal());</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="keyword">auto</span> cellDofs = Kokkos::subview(tagToOrdinal, dim, 0, Kokkos::ALL());</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  ScalarViewType</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  massMat0(<span class="stringliteral">&quot;massMat0&quot;</span>, 1, basisCardinality, basisCardinality),</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  massMat(<span class="stringliteral">&quot;massMat&quot;</span>, numCells, basisCardinality, basisCardinality),</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  rhsMat(<span class="stringliteral">&quot;rhsMat&quot;</span>, numCells, basisCardinality  );</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  ordinal_type offsetBasis = basisEPointsRange(dim,0).first;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  ordinal_type offsetTarget = targetEPointsRange(dim,0).first;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="keyword">using </span>HostSpaceType = Kokkos::DefaultHostExecutionSpace;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keyword">auto</span> hWeightedBasisAtBasisEPoints = Kokkos::create_mirror_view(weightedBasisAtBasisEPoints);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keyword">auto</span> hWeightedBasisAtTargetEPoints = Kokkos::create_mirror_view(weightedBasisAtTargetEPoints);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keyword">auto</span> hBasisAtBasisEPoints = Kokkos::create_mirror_view_and_copy(HostSpaceType(), basisAtBasisEPoints);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keyword">auto</span> hBasisAtTargetEPoints = Kokkos::create_mirror_view_and_copy(HostSpaceType(), basisAtTargetEPoints);</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="keywordflow">for</span>(ordinal_type j=0; j &lt;basisCardinality; ++j) {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    ordinal_type idof = cellBasis-&gt;getDofOrdinal(dim, 0, j);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>      <span class="keywordflow">for</span>(ordinal_type iq=0; iq &lt;ordinal_type(refBasisEWeights.extent(0)); ++iq)</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        hWeightedBasisAtBasisEPoints(0,j,iq) = hBasisAtBasisEPoints(0,idof,offsetBasis+iq) * refBasisEWeights(iq);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>      <span class="keywordflow">for</span>(ordinal_type iq=0; iq &lt;ordinal_type(refTargetEWeights.extent(0)); ++iq)</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        hWeightedBasisAtTargetEPoints(0,j,iq) = hBasisAtTargetEPoints(idof,offsetTarget+iq)* refTargetEWeights(iq);</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  }</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  Kokkos::deep_copy(weightedBasisAtBasisEPoints,hWeightedBasisAtBasisEPoints);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  Kokkos::deep_copy(weightedBasisAtTargetEPoints,hWeightedBasisAtTargetEPoints);</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  <a class="code hl_function" href="class_intrepid2_1_1_function_space_tools.html#a20dda08118b33dcee53bc0b418743bd7">FunctionSpaceTools&lt;DeviceType &gt;::integrate</a>(massMat0, basisAtBasisEPoints, weightedBasisAtBasisEPoints);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <a class="code hl_function" href="class_intrepid2_1_1_real_space_tools.html#af909613851044f47e6fa2ffaa48aa22d">RealSpaceTools&lt;DeviceType&gt;::clone</a>(massMat, Kokkos::subview(massMat0,0,Kokkos::ALL(), Kokkos::ALL()));</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <a class="code hl_function" href="class_intrepid2_1_1_real_space_tools.html#af909613851044f47e6fa2ffaa48aa22d">RealSpaceTools&lt;DeviceType&gt;::clone</a>(weightedBasisAtTargetEPoints,  Kokkos::subview(weightedBasisAtTargetEPoints,0,Kokkos::ALL(), Kokkos::ALL()));</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <a class="code hl_function" href="class_intrepid2_1_1_function_space_tools.html#a20dda08118b33dcee53bc0b418743bd7">FunctionSpaceTools&lt;DeviceType &gt;::integrate</a>(rhsMat, targetAtTargetEPoints, weightedBasisAtTargetEPoints);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keyword">typedef</span> Kokkos::DynRankView&lt;scalarType, Kokkos::LayoutRight, DeviceType&gt; WorkArrayViewType;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  ScalarViewType t_(<span class="stringliteral">&quot;t&quot;</span>,numCells, basisCardinality);</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  WorkArrayViewType w_(<span class="stringliteral">&quot;w&quot;</span>,numCells,basisCardinality);</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <a class="code hl_struct" href="struct_intrepid2_1_1_projection_tools_1_1_elem_system.html">ElemSystem</a> cellSystem(<span class="stringliteral">&quot;cellSystem&quot;</span>, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  cellSystem.<a class="code hl_function" href="struct_intrepid2_1_1_projection_tools_1_1_elem_system.html#a4e0b3ec7ea4fb25c10bb47f0fa8957e7">solve</a>(basisCoeffs, massMat, rhsMat, t_, w_, cellDofs, basisCardinality);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>  <a class="code hl_define" href="_intrepid2___concepts_8hpp.html#a61927ce5064ff8daecf149b9762a7e3f">INTREPID2_CHECK_SAME_VALUE_TYPE</a>(basisCoeffsValueType, funValsValueType);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="keyword">typedef</span> <span class="keyword">typename</span> BasisType::scalarType <a class="code hl_class" href="class_intrepid2_1_1_basis.html">scalarType</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keyword">typedef</span> Kokkos::DynRankView&lt;scalarType,DeviceType&gt; ScalarViewType;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  ordinal_type dim = cellBasis-&gt;<a class="code hl_function" href="class_intrepid2_1_1_basis.html#ac5da89726bf5eccb4f086194baf90e9e">getBaseCellTopology</a>().getDimension();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  ordinal_type basisCardinality = cellBasis-&gt;getCardinality();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  ordinal_type numCells = targetAtTargetEPoints.extent(0);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">auto</span> refTargetEWeights = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#a984f30882561ac8cb6b8b9cdcb1ad102">getTargetEvalWeights</a>(dim,0);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  <span class="keyword">auto</span> targetEPointsRange = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#ad0dec1db7e648f307bb62f7b983dbc62">getTargetPointsRange</a>();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">auto</span> refBasisEWeights = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#aa9107e3f5fcb1d68c6048d3c85020300">getBasisEvalWeights</a>(dim,0);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <span class="keyword">auto</span> basisEPointsRange = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#a5745dc074e6999f97734f7a5e87cc02e">getBasisPointsRange</a>();</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  ordinal_type numTargetEPoints = range_size(targetEPointsRange(dim,0));</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  ordinal_type numBasisEPoints = range_size(basisEPointsRange(dim,0));</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  ScalarViewType basisAtBasisEPoints(<span class="stringliteral">&quot;basisAtBasisEPoints&quot;</span>, 1, basisCardinality, numBasisEPoints);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  ScalarViewType basisAtTargetEPoints(<span class="stringliteral">&quot;basisAtTargetEPoints&quot;</span>, basisCardinality, numTargetEPoints);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <span class="keyword">auto</span> basisEPoints = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#aec4067bbcd49ef7b7734afd2fe488229">getAllEvalPoints</a>(EvalPointsType::BASIS);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keyword">auto</span> targetEPoints = projStruct-&gt;<a class="code hl_function" href="class_intrepid2_1_1_projection_struct.html#aec4067bbcd49ef7b7734afd2fe488229">getAllEvalPoints</a>(EvalPointsType::TARGET);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  cellBasis-&gt;getValues(Kokkos::subview(basisAtBasisEPoints, 0, Kokkos::ALL(), Kokkos::ALL()), basisEPoints);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  cellBasis-&gt;getValues(basisAtTargetEPoints, targetEPoints);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  ScalarViewType weightedBasisAtTargetEPoints(<span class="stringliteral">&quot;weightedBasisAtTargetEPoints_&quot;</span>,numCells, basisCardinality, numTargetEPoints);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  ScalarViewType weightedBasisAtBasisEPoints(<span class="stringliteral">&quot;weightedBasisAtBasisEPoints&quot;</span>, 1, basisCardinality, numBasisEPoints);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="keyword">auto</span> tagToOrdinal = Kokkos::create_mirror_view_and_copy(MemSpaceType(), cellBasis-&gt;getAllDofOrdinal());</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="keyword">auto</span> cellDofs = Kokkos::subview(tagToOrdinal, dim, 0, Kokkos::ALL());</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  ScalarViewType</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  massMat0(<span class="stringliteral">&quot;massMat0&quot;</span>, 1, basisCardinality, basisCardinality),</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  massMat(<span class="stringliteral">&quot;massMat&quot;</span>, numCells, basisCardinality, basisCardinality),</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  rhsMat(<span class="stringliteral">&quot;rhsMat&quot;</span>, numCells, basisCardinality  );</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  ordinal_type offsetBasis = basisEPointsRange(dim,0).first;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  ordinal_type offsetTarget = targetEPointsRange(dim,0).first;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>  <span class="keyword">using </span>HostSpaceType = Kokkos::DefaultHostExecutionSpace;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>  <span class="keyword">auto</span> hWeightedBasisAtBasisEPoints = Kokkos::create_mirror_view(weightedBasisAtBasisEPoints);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keyword">auto</span> hWeightedBasisAtTargetEPoints = Kokkos::create_mirror_view(weightedBasisAtTargetEPoints);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keyword">auto</span> hBasisAtBasisEPoints = Kokkos::create_mirror_view_and_copy(HostSpaceType(), basisAtBasisEPoints);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  <span class="keyword">auto</span> hBasisAtTargetEPoints = Kokkos::create_mirror_view_and_copy(HostSpaceType(), basisAtTargetEPoints);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keywordflow">for</span>(ordinal_type j=0; j &lt;basisCardinality; ++j) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    ordinal_type idof = cellBasis-&gt;getDofOrdinal(dim, 0, j);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>      <span class="keywordflow">for</span>(ordinal_type iq=0; iq &lt;ordinal_type(refBasisEWeights.extent(0)); ++iq)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        hWeightedBasisAtBasisEPoints(0,j,iq) = hBasisAtBasisEPoints(0,idof,offsetBasis+iq) * refBasisEWeights(iq);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>      <span class="keywordflow">for</span>(ordinal_type iq=0; iq &lt;ordinal_type(refTargetEWeights.extent(0)); ++iq)</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        hWeightedBasisAtTargetEPoints(0,j,iq) = hBasisAtTargetEPoints(idof,offsetTarget+iq)* refTargetEWeights(iq);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  Kokkos::deep_copy(weightedBasisAtBasisEPoints,hWeightedBasisAtBasisEPoints);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  Kokkos::deep_copy(weightedBasisAtTargetEPoints,hWeightedBasisAtTargetEPoints);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <a class="code hl_function" href="class_intrepid2_1_1_function_space_tools.html#a20dda08118b33dcee53bc0b418743bd7">FunctionSpaceTools&lt;DeviceType &gt;::integrate</a>(massMat0, basisAtBasisEPoints, weightedBasisAtBasisEPoints);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <a class="code hl_function" href="class_intrepid2_1_1_real_space_tools.html#af909613851044f47e6fa2ffaa48aa22d">RealSpaceTools&lt;DeviceType&gt;::clone</a>(massMat, Kokkos::subview(massMat0,0,Kokkos::ALL(), Kokkos::ALL()));</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <a class="code hl_function" href="class_intrepid2_1_1_real_space_tools.html#af909613851044f47e6fa2ffaa48aa22d">RealSpaceTools&lt;DeviceType&gt;::clone</a>(weightedBasisAtTargetEPoints,  Kokkos::subview(weightedBasisAtTargetEPoints,0,Kokkos::ALL(), Kokkos::ALL()));</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <a class="code hl_function" href="class_intrepid2_1_1_function_space_tools.html#a20dda08118b33dcee53bc0b418743bd7">FunctionSpaceTools&lt;DeviceType &gt;::integrate</a>(rhsMat, targetAtTargetEPoints, weightedBasisAtTargetEPoints);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>  <span class="keyword">typedef</span> Kokkos::DynRankView&lt;scalarType, Kokkos::LayoutRight, DeviceType&gt; WorkArrayViewType;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  ScalarViewType t_(<span class="stringliteral">&quot;t&quot;</span>,numCells, basisCardinality);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  WorkArrayViewType w_(<span class="stringliteral">&quot;w&quot;</span>,numCells,basisCardinality);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  <a class="code hl_struct" href="struct_intrepid2_1_1_projection_tools_1_1_elem_system.html">ElemSystem</a> cellSystem(<span class="stringliteral">&quot;cellSystem&quot;</span>, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  cellSystem.<a class="code hl_function" href="struct_intrepid2_1_1_projection_tools_1_1_elem_system.html#a4e0b3ec7ea4fb25c10bb47f0fa8957e7">solve</a>(basisCoeffs, massMat, rhsMat, t_, w_, cellDofs, basisCardinality);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
 </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>} <span class="comment">// Intrepid2 namespace</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>} <span class="comment">// Intrepid2 namespace</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
 <div class="ttc" id="a_intrepid2___array_tools_8hpp_html"><div class="ttname"><a href="_intrepid2___array_tools_8hpp.html">Intrepid2_ArrayTools.hpp</a></div><div class="ttdoc">Header file for Intrepid2::ArrayTools class providing utilities for array operations.</div></div>
+<div class="ttc" id="a_intrepid2___concepts_8hpp_html_a61927ce5064ff8daecf149b9762a7e3f"><div class="ttname"><a href="_intrepid2___concepts_8hpp.html#a61927ce5064ff8daecf149b9762a7e3f">INTREPID2_CHECK_SAME_VALUE_TYPE</a></div><div class="ttdeci">#define INTREPID2_CHECK_SAME_VALUE_TYPE(...)</div><div class="ttdoc">Placed in the body of OrientationTools, ProjectionTools and LagrangianInterpolation functions to chec...</div><div class="ttdef"><b>Definition</b> <a href="_intrepid2___concepts_8hpp_source.html#l00134">Intrepid2_Concepts.hpp:134</a></div></div>
 <div class="ttc" id="a_intrepid2___default_cubature_factory_8hpp_html"><div class="ttname"><a href="_intrepid2___default_cubature_factory_8hpp.html">Intrepid2_DefaultCubatureFactory.hpp</a></div><div class="ttdoc">Header file for the abstract base class Intrepid2::DefaultCubatureFactory.</div></div>
 <div class="ttc" id="a_intrepid2___function_space_tools_8hpp_html"><div class="ttname"><a href="_intrepid2___function_space_tools_8hpp.html">Intrepid2_FunctionSpaceTools.hpp</a></div><div class="ttdoc">Header file for the Intrepid2::FunctionSpaceTools class.</div></div>
 <div class="ttc" id="aclass_intrepid2_1_1_basis_html"><div class="ttname"><a href="class_intrepid2_1_1_basis.html">Intrepid2::scalarType</a></div></div>
-<div class="ttc" id="aclass_intrepid2_1_1_basis_html_ac5da89726bf5eccb4f086194baf90e9e"><div class="ttname"><a href="class_intrepid2_1_1_basis.html#ac5da89726bf5eccb4f086194baf90e9e">Intrepid2::Basis::getBaseCellTopology</a></div><div class="ttdeci">shards::CellTopology getBaseCellTopology() const</div><div class="ttdoc">Returns the base cell topology for which the basis is defined. See Shards documentation https://trili...</div><div class="ttdef"><b>Definition</b> <a href="_intrepid2___basis_8hpp_source.html#l00848">Intrepid2_Basis.hpp:848</a></div></div>
+<div class="ttc" id="aclass_intrepid2_1_1_basis_html_ac5da89726bf5eccb4f086194baf90e9e"><div class="ttname"><a href="class_intrepid2_1_1_basis.html#ac5da89726bf5eccb4f086194baf90e9e">Intrepid2::Basis::getBaseCellTopology</a></div><div class="ttdeci">shards::CellTopology getBaseCellTopology() const</div><div class="ttdoc">Returns the base cell topology for which the basis is defined. See Shards documentation https://trili...</div><div class="ttdef"><b>Definition</b> <a href="_intrepid2___basis_8hpp_source.html#l00850">Intrepid2_Basis.hpp:850</a></div></div>
 <div class="ttc" id="aclass_intrepid2_1_1_function_space_tools_html_a20dda08118b33dcee53bc0b418743bd7"><div class="ttname"><a href="class_intrepid2_1_1_function_space_tools.html#a20dda08118b33dcee53bc0b418743bd7">Intrepid2::FunctionSpaceTools::integrate</a></div><div class="ttdeci">static void integrate(Kokkos::DynRankView&lt; outputValueValueType, outputValueProperties... &gt; outputValues, const Kokkos::DynRankView&lt; leftValueValueType, leftValueProperties... &gt; leftValues, const Kokkos::DynRankView&lt; rightValueValueType, rightValueProperties... &gt; rightValues, const bool sumInto=false)</div><div class="ttdoc">Contracts leftValues and rightValues arrays on the point and possibly space dimensions and stores the...</div><div class="ttdef"><b>Definition</b> <a href="_intrepid2___function_space_tools_def_8hpp_source.html#l00392">Intrepid2_FunctionSpaceToolsDef.hpp:393</a></div></div>
 <div class="ttc" id="aclass_intrepid2_1_1_projection_struct_html"><div class="ttname"><a href="class_intrepid2_1_1_projection_struct.html">Intrepid2::ProjectionStruct</a></div><div class="ttdoc">An helper class to compute the evaluation points and weights needed for performing projections.</div><div class="ttdef"><b>Definition</b> <a href="_intrepid2___projection_struct_8hpp_source.html#l00054">Intrepid2_ProjectionStruct.hpp:54</a></div></div>
 <div class="ttc" id="aclass_intrepid2_1_1_projection_struct_html_a5745dc074e6999f97734f7a5e87cc02e"><div class="ttname"><a href="class_intrepid2_1_1_projection_struct.html#a5745dc074e6999f97734f7a5e87cc02e">Intrepid2::ProjectionStruct::getBasisPointsRange</a></div><div class="ttdeci">const range_tag getBasisPointsRange() const</div><div class="ttdoc">Returns the range tag of the basis evaluation points subcells.</div><div class="ttdef"><b>Definition</b> <a href="_intrepid2___projection_struct_8hpp_source.html#l00343">Intrepid2_ProjectionStruct.hpp:343</a></div></div>

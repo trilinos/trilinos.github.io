@@ -207,22 +207,22 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperNewmarkExplicitAForm&lt; Scalar &gt;</div><p>Newmark Explicit time stepper. </p>
-<p>This is the specific case of the more general Newmark time stepper where this stepper is explicit ( <picture><source srcset="form_224_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_224.png" width="31" height="13"/></picture>) (i.e., no solver used).</p>
+<p>This is the specific case of the more general Newmark time stepper where this stepper is explicit ( <picture><source srcset="form_285_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_285.png"/></picture>) (i.e., no solver used).</p>
 <p>The governing equation is solved by this stepper is    </p><p class="formulaDsp">
-<picture><source srcset="form_256_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathbf{M}\, \ddot{\mathbf{x}} + \mathbf{C}\, \dot{\mathbf{x}}
+<picture><source srcset="form_317_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathbf{M}\, \ddot{\mathbf{x}} + \mathbf{C}\, \dot{\mathbf{x}}
    + \mathbf{K}\, \mathbf{x} = \mathbf{F}(t)
-\&zwj;]" src="form_256.png" width="134" height="14"/></picture>
+\&zwj;]" src="form_317.png"/></picture>
 </p>
-<p> For the A-form (i.e., solving for the acceleration, <picture><source srcset="form_257_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{a} = \ddot{\mathbf{x}}$" src="form_257.png" width="33" height="10"/></picture>), we have the following explicit ODE     </p><p class="formulaDsp">
-<picture><source srcset="form_258_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[    \mathbf{a} = -\mathbf{M}^{-1}\left[ \mathbf{C}\, \mathbf{v}
+<p> For the A-form (i.e., solving for the acceleration, <picture><source srcset="form_318_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{a} = \ddot{\mathbf{x}}$" src="form_318.png"/></picture>), we have the following explicit ODE     </p><p class="formulaDsp">
+<picture><source srcset="form_319_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[    \mathbf{a} = -\mathbf{M}^{-1}\left[ \mathbf{C}\, \mathbf{v}
    + \mathbf{K}\, \mathbf{d} - \mathbf{F}(t) \right]
    = \bar{\mathbf{f}}(\mathbf{d}, \mathbf{v}, t)
-\&zwj;]" src="form_258.png" width="228" height="16"/></picture>
+\&zwj;]" src="form_319.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_259_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{v} = \dot{\mathbf{x}}$" src="form_259.png" width="34" height="10"/></picture> and <picture><source srcset="form_260_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{d} = \mathbf{x}$" src="form_260.png" width="34" height="10"/></picture>.</p>
+<p> where <picture><source srcset="form_320_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{v} = \dot{\mathbf{x}}$" src="form_320.png"/></picture> and <picture><source srcset="form_321_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{d} = \mathbf{x}$" src="form_321.png"/></picture>.</p>
 <p><b> Algorithm </b> The algorithm for the Newmark Explicit A-form is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_261_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
+<picture><source srcset="form_322_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
    \rule{5in}{0.4pt} \\
    {\bf Algorithm} Newmark Explicit A-form \\
    \rule{5in}{0.4pt} \vspace{-15pt}
@@ -252,11 +252,11 @@ BEFORE\_EXPLICIT\_EVAL)} \item \quad  $\mathbf{a}^n =
    \end{enumerate}
    \vspace{-10pt} \rule{5in}{0.4pt}
    }
-\end{center}" src="form_261.png" width="451" height="275"/></picture>
+\end{center}" src="form_322.png"/></picture>
 </p>
-<p>Note that with useFSAL=false <picture><source srcset="form_29_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_29.png" width="14" height="9"/></picture> and <picture><source srcset="form_102_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_{n-1}$" src="form_102.png" width="26" height="11"/></picture> are not at the same time level at the end of the time step (i.e., they are not sync'ed).</p>
+<p>Note that with useFSAL=false <picture><source srcset="form_71_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_71.png"/></picture> and <picture><source srcset="form_164_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_{n-1}$" src="form_164.png"/></picture> are not at the same time level at the end of the time step (i.e., they are not sync'ed).</p>
 <p>To have them at the same time level, we can use the First-Same-As-Last (FSAL) principle where the function evaulation from the last time step can be used as the first function evalulation of the current step.</p>
-<p>The default is to use FSAL (useFSAL=true), but will also work with useFSAL=false. Using useFSAL=true does assume that the solution, <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png" width="8" height="6"/></picture>, its time derivative, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png" width="8" height="9"/></picture>, and its second time derivative, <picture><source srcset="form_3_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}$" src="form_3.png" width="8" height="9"/></picture>, are consistent at the initial conditions (ICs), i.e., <picture><source srcset="form_262_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}_{0} = \bar{f}(x_{0},\dot{x}_{0},t_{0})$" src="form_262.png" width="94" height="15"/></picture>. This can be ensured by setting setICConsistency("Consistent"), and checked with setICConsistencyCheck(true). </p>
+<p>The default is to use FSAL (useFSAL=true), but will also work with useFSAL=false. Using useFSAL=true does assume that the solution, <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png"/></picture>, its time derivative, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png"/></picture>, and its second time derivative, <picture><source srcset="form_3_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}$" src="form_3.png"/></picture>, are consistent at the initial conditions (ICs), i.e., <picture><source srcset="form_323_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}_{0} = \bar{f}(x_{0},\dot{x}_{0},t_{0})$" src="form_323.png"/></picture>. This can be ensured by setting setICConsistency("Consistent"), and checked with setICConsistencyCheck(true). </p>
 
 <p class="definition">Definition at line <a class="el" href="_tempus___stepper_newmark_explicit_a_form__decl_8hpp_source.html#l00093">93</a> of file <a class="el" href="_tempus___stepper_newmark_explicit_a_form__decl_8hpp_source.html">Tempus_StepperNewmarkExplicitAForm_decl.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>

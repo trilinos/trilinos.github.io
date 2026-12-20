@@ -1,14 +1,5 @@
 var NAVTREEINDEX14 =
 {
-"class_zoltan2_1_1_matrix_adapter.html#a624f401d3ffdce56c762c797146ad124":[19,0,2,92,15],
-"class_zoltan2_1_1_matrix_adapter.html#a654d9b3e793b292b0a317a1f6a3f1f57":[18,0,4,94,32],
-"class_zoltan2_1_1_matrix_adapter.html#a654d9b3e793b292b0a317a1f6a3f1f57":[19,0,2,92,32],
-"class_zoltan2_1_1_matrix_adapter.html#a65f067403194b0f872120b80038b659b":[18,0,4,94,34],
-"class_zoltan2_1_1_matrix_adapter.html#a65f067403194b0f872120b80038b659b":[19,0,2,92,34],
-"class_zoltan2_1_1_matrix_adapter.html#a6a955cabb234fc1d467ff1713745cca8":[18,0,4,94,3],
-"class_zoltan2_1_1_matrix_adapter.html#a6a955cabb234fc1d467ff1713745cca8":[19,0,2,92,3],
-"class_zoltan2_1_1_matrix_adapter.html#a7af01e59759c9b844d454b862aba6cce":[18,0,4,94,14],
-"class_zoltan2_1_1_matrix_adapter.html#a7af01e59759c9b844d454b862aba6cce":[19,0,2,92,14],
 "class_zoltan2_1_1_matrix_adapter.html#a8353ded052ed70fc9712be84ed3b27ff":[18,0,4,94,33],
 "class_zoltan2_1_1_matrix_adapter.html#a8353ded052ed70fc9712be84ed3b27ff":[19,0,2,92,33],
 "class_zoltan2_1_1_matrix_adapter.html#a85e3719866856acf6962d36088f5f470":[18,0,4,94,16],
@@ -249,5 +240,14 @@ var NAVTREEINDEX14 =
 "class_zoltan2_1_1_ordering_problem.html#ad4c06f7b02fe7fa1eb7ba92c8e35ed83":[19,0,2,116,7],
 "class_zoltan2_1_1_ordering_problem.html#adef1d043a6ffb51045afc939aa5259cc":[18,0,4,118,11],
 "class_zoltan2_1_1_ordering_problem.html#adef1d043a6ffb51045afc939aa5259cc":[19,0,2,116,11],
-"class_zoltan2_1_1_ordering_problem.html#aee4cd951aba87a46fd6e4bebf29a1a1c":[18,0,4,118,3]
+"class_zoltan2_1_1_ordering_problem.html#aee4cd951aba87a46fd6e4bebf29a1a1c":[18,0,4,118,3],
+"class_zoltan2_1_1_ordering_problem.html#aee4cd951aba87a46fd6e4bebf29a1a1c":[19,0,2,116,3],
+"class_zoltan2_1_1_ordering_solution.html":[18,0,4,119],
+"class_zoltan2_1_1_ordering_solution.html":[19,0,2,117],
+"class_zoltan2_1_1_ordering_solution.html#a05d4b480e6b097cbef29d531109ca5ce":[18,0,4,119,35],
+"class_zoltan2_1_1_ordering_solution.html#a05d4b480e6b097cbef29d531109ca5ce":[19,0,2,117,35],
+"class_zoltan2_1_1_ordering_solution.html#a08c6b410221276060edcf63c44c174aa":[18,0,4,119,29],
+"class_zoltan2_1_1_ordering_solution.html#a08c6b410221276060edcf63c44c174aa":[19,0,2,117,29],
+"class_zoltan2_1_1_ordering_solution.html#a174a85eba969300206a89ded586df559":[18,0,4,119,36],
+"class_zoltan2_1_1_ordering_solution.html#a174a85eba969300206a89ded586df559":[19,0,2,117,36]
 };

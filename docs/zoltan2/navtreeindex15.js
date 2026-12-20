@@ -1,14 +1,5 @@
 var NAVTREEINDEX15 =
 {
-"class_zoltan2_1_1_ordering_problem.html#aee4cd951aba87a46fd6e4bebf29a1a1c":[19,0,2,116,3],
-"class_zoltan2_1_1_ordering_solution.html":[18,0,4,119],
-"class_zoltan2_1_1_ordering_solution.html":[19,0,2,117],
-"class_zoltan2_1_1_ordering_solution.html#a05d4b480e6b097cbef29d531109ca5ce":[18,0,4,119,35],
-"class_zoltan2_1_1_ordering_solution.html#a05d4b480e6b097cbef29d531109ca5ce":[19,0,2,117,35],
-"class_zoltan2_1_1_ordering_solution.html#a08c6b410221276060edcf63c44c174aa":[18,0,4,119,29],
-"class_zoltan2_1_1_ordering_solution.html#a08c6b410221276060edcf63c44c174aa":[19,0,2,117,29],
-"class_zoltan2_1_1_ordering_solution.html#a174a85eba969300206a89ded586df559":[18,0,4,119,36],
-"class_zoltan2_1_1_ordering_solution.html#a174a85eba969300206a89ded586df559":[19,0,2,117,36],
 "class_zoltan2_1_1_ordering_solution.html#a1e090176cf8bd97bf0ac4a4718d28f96":[18,0,4,119,17],
 "class_zoltan2_1_1_ordering_solution.html#a1e090176cf8bd97bf0ac4a4718d28f96":[19,0,2,117,17],
 "class_zoltan2_1_1_ordering_solution.html#a2eb4f77d96c3450d29dce08dda95eb48":[18,0,4,119,37],
@@ -249,5 +240,14 @@ var NAVTREEINDEX15 =
 "class_zoltan2_1_1_partitioning_solution.html#a3faad871c3122736e6d2ce65a1991868":[19,0,2,121,4],
 "class_zoltan2_1_1_partitioning_solution.html#a56c35f605216c8263240a2cf93b1ee5e":[18,0,4,123,0],
 "class_zoltan2_1_1_partitioning_solution.html#a56c35f605216c8263240a2cf93b1ee5e":[19,0,2,121,0],
-"class_zoltan2_1_1_partitioning_solution.html#a60d4f1e29542329e11989ea2987f3c17":[18,0,4,123,1]
+"class_zoltan2_1_1_partitioning_solution.html#a60d4f1e29542329e11989ea2987f3c17":[18,0,4,123,1],
+"class_zoltan2_1_1_partitioning_solution.html#a60d4f1e29542329e11989ea2987f3c17":[19,0,2,121,1],
+"class_zoltan2_1_1_partitioning_solution.html#a62b420eae9648b9f4efd4408bcb95911":[18,0,4,123,21],
+"class_zoltan2_1_1_partitioning_solution.html#a62b420eae9648b9f4efd4408bcb95911":[19,0,2,121,21],
+"class_zoltan2_1_1_partitioning_solution.html#a68db60a375198b0a859988594f7e0df0":[18,0,4,123,11],
+"class_zoltan2_1_1_partitioning_solution.html#a68db60a375198b0a859988594f7e0df0":[19,0,2,121,11],
+"class_zoltan2_1_1_partitioning_solution.html#a72e1a3bc66902aad74d9d0db6801dbb5":[18,0,4,123,24],
+"class_zoltan2_1_1_partitioning_solution.html#a72e1a3bc66902aad74d9d0db6801dbb5":[19,0,2,121,24],
+"class_zoltan2_1_1_partitioning_solution.html#a77461070fa5631a6da415c8f7ec24bbd":[18,0,4,123,17],
+"class_zoltan2_1_1_partitioning_solution.html#a77461070fa5631a6da415c8f7ec24bbd":[19,0,2,121,17]
 };

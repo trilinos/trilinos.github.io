@@ -1,14 +1,5 @@
 var NAVTREEINDEX18 =
 {
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a77c7322ffa82776b0e729348f6270765":[19,0,2,98,42],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a7d52ce465d04b8353c95f68bd1eabd8b":[18,0,4,100,41],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a7d52ce465d04b8353c95f68bd1eabd8b":[19,0,2,98,41],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a8162ac4209848c8268df282731a9f836":[18,0,4,100,44],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a8162ac4209848c8268df282731a9f836":[19,0,2,98,44],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a85ef7445962d6766b1e62b2a65e5e62f":[18,0,4,100,34],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a85ef7445962d6766b1e62b2a65e5e62f":[19,0,2,98,34],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a91ba19bc87b2ba573d1f7bb65aafb032":[18,0,4,100,40],
-"class_zoltan2_1_1_tpetra_row_graph_adapter.html#a91ba19bc87b2ba573d1f7bb65aafb032":[19,0,2,98,40],
 "class_zoltan2_1_1_tpetra_row_graph_adapter.html#a975ebe77e838d67fb6588663d35b3735":[18,0,4,100,29],
 "class_zoltan2_1_1_tpetra_row_graph_adapter.html#a975ebe77e838d67fb6588663d35b3735":[19,0,2,98,29],
 "class_zoltan2_1_1_tpetra_row_graph_adapter.html#a9770dc1b273c4b87e7e4cd0bf5c86bb0":[18,0,4,100,23],
@@ -249,5 +240,14 @@ var NAVTREEINDEX18 =
 "class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abd27b30d64f14b577dc6597b00fca04b":[19,0,2,100,17],
 "class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abf78c4cc649711dc314a9bc590283bb8":[18,0,4,102,19],
 "class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abf78c4cc649711dc314a9bc590283bb8":[19,0,2,100,19],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abfec6d80ad4ec3aa7a3d08c9583ae0ea":[18,0,4,102,13]
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abfec6d80ad4ec3aa7a3d08c9583ae0ea":[18,0,4,102,13],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abfec6d80ad4ec3aa7a3d08c9583ae0ea":[19,0,2,100,13],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ad26017f1de818a9a6a9da2e4de424388":[18,0,4,102,24],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ad26017f1de818a9a6a9da2e4de424388":[19,0,2,100,24],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ae0bc757bfb0da650cc9bdee75d34fdc5":[18,0,4,102,21],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ae0bc757bfb0da650cc9bdee75d34fdc5":[19,0,2,100,21],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#aee02f5a2032c5aef8b995acd6ce9aa9b":[18,0,4,102,18],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#aee02f5a2032c5aef8b995acd6ce9aa9b":[19,0,2,100,18],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#af9483968d7a98183dbaf8b26bf51ddef":[18,0,4,102,10],
+"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#af9483968d7a98183dbaf8b26bf51ddef":[19,0,2,100,10]
 };

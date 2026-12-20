@@ -158,63 +158,63 @@ Public functions overridden from ParameterListAcceptor.</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus_Test::VanDerPol_IMEX_ExplicitModel&lt; Scalar &gt;</div><p>van der Pol model formulated for IMEX. </p>
-<p>This is a canonical equation of a nonlinear oscillator (Hairer, Norsett, and Wanner, pp. 111-115, and Hairer and Wanner, pp. 4-5) for an electrical circuit. In implicit ODE form, <picture><source srcset="form_110_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \mathcal{F}(\dot{x},x,t) = 0 $" src="form_110.png" width="74" height="14"/></picture>, the scaled problem can be written as    </p><p class="formulaDsp">
-<picture><source srcset="form_400_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \dot{x}_0(t) - x_1(t) &amp; = &amp; 0 \\
+<p>This is a canonical equation of a nonlinear oscillator (Hairer, Norsett, and Wanner, pp. 111-115, and Hairer and Wanner, pp. 4-5) for an electrical circuit. In implicit ODE form, <picture><source srcset="form_172_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \mathcal{F}(\dot{x},x,t) = 0 $" src="form_172.png"/></picture>, the scaled problem can be written as    </p><p class="formulaDsp">
+<picture><source srcset="form_482_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \dot{x}_0(t) - x_1(t) &amp; = &amp; 0 \\
   \dot{x}_1(t) - [(1-x_0^2)x_1-x_0]/\epsilon &amp; = &amp; 0
-\end{eqnarray*}" src="form_400.png" width="186" height="33"/></picture>
+\end{eqnarray*}" src="form_482.png"/></picture>
 </p>
 <p> where the initial conditions are    </p><p class="formulaDsp">
-<picture><source srcset="form_401_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  x_0(t_0=0) &amp; = &amp; 2 \\
+<picture><source srcset="form_483_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  x_0(t_0=0) &amp; = &amp; 2 \\
   x_1(t_0=0) &amp; = &amp; 0
-\end{eqnarray*}" src="form_401.png" width="96" height="33"/></picture>
+\end{eqnarray*}" src="form_483.png"/></picture>
 </p>
 <p> and the initial time derivatives are    </p><p class="formulaDsp">
-<picture><source srcset="form_402_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \dot{x}_0(t_0=0) &amp; = &amp; x_1(t_0=0) = 0 \\
+<picture><source srcset="form_484_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \dot{x}_0(t_0=0) &amp; = &amp; x_1(t_0=0) = 0 \\
   \dot{x}_1(t_0=0) &amp; = &amp; [(1-x_0^2)x_1-x_0]/\epsilon = -2/\epsilon
-\end{eqnarray*}" src="form_402.png" width="236" height="33"/></picture>
+\end{eqnarray*}" src="form_484.png"/></picture>
 </p>
 <p> For an IMEX time stepper, we need to rewrite this in the following form    </p><p class="formulaDsp">
-<picture><source srcset="form_403_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  M(x,t)\, \dot{x}(x,t) + G(x,t) + F(x,t) &amp; = &amp; 0, \\
+<picture><source srcset="form_485_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  M(x,t)\, \dot{x}(x,t) + G(x,t) + F(x,t) &amp; = &amp; 0, \\
   \mathcal{G}(\dot{x},x,t) + F(x,t) &amp; = &amp; 0,
-\end{eqnarray*}" src="form_403.png" width="224" height="33"/></picture>
+\end{eqnarray*}" src="form_485.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_113_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{G}(\dot{x},x,t) = M(x,t)\, \dot{x} + G(x,t)$" src="form_113.png" width="165" height="14"/></picture>, <picture><source srcset="form_114_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M(x,t)$" src="form_114.png" width="39" height="14"/></picture> is the mass matrix, <picture><source srcset="form_115_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$F(x,t)$" src="form_115.png" width="35" height="14"/></picture> is the operator representing the "slow" physics (and evolved explicitly), and <picture><source srcset="form_116_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$G(x,t)$" src="form_116.png" width="35" height="14"/></picture> is the operator representing the "fast" physics. For the van der Pol problem, we can separate the terms as follows       </p><p class="formulaDsp">
-<picture><source srcset="form_404_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  x      = \left[\begin{array}{c} x_0 \\ x_1 \end{array}\right],\;
+<p> where <picture><source srcset="form_175_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{G}(\dot{x},x,t) = M(x,t)\, \dot{x} + G(x,t)$" src="form_175.png"/></picture>, <picture><source srcset="form_176_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M(x,t)$" src="form_176.png"/></picture> is the mass matrix, <picture><source srcset="form_177_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$F(x,t)$" src="form_177.png"/></picture> is the operator representing the "slow" physics (and evolved explicitly), and <picture><source srcset="form_178_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$G(x,t)$" src="form_178.png"/></picture> is the operator representing the "fast" physics. For the van der Pol problem, we can separate the terms as follows       </p><p class="formulaDsp">
+<picture><source srcset="form_486_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  x      = \left[\begin{array}{c} x_0 \\ x_1 \end{array}\right],\;
   F(x,t) = \left[\begin{array}{c} -x_1 \\ x_0/\epsilon\end{array}\right],
   \mbox{ and }
   G(x,t) = \left[\begin{array}{c} 0 \\
                  -(1-x_0^2)x_1/\epsilon \end{array}\right]
-\&zwj;]" src="form_404.png" width="366" height="31"/></picture>
+\&zwj;]" src="form_486.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_405_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M(x,t)=I$" src="form_405.png" width="64" height="14"/></picture> is the identity matrix.</p>
+<p> where <picture><source srcset="form_487_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M(x,t)=I$" src="form_487.png"/></picture> is the identity matrix.</p>
 <p>Thus the explicit van der Pol model (<a class="el" href="class_tempus___test_1_1_van_der_pol___i_m_e_x___explicit_model.html" title="van der Pol model formulated for IMEX.">VanDerPol_IMEX_ExplicitModel</a>) formulated for IMEX is    </p><p class="formulaDsp">
-<picture><source srcset="form_406_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mathcal{F}_0 &amp; = &amp; \dot{x}_0(t) - x_1(t) = 0 \\
+<picture><source srcset="form_488_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mathcal{F}_0 &amp; = &amp; \dot{x}_0(t) - x_1(t) = 0 \\
   \mathcal{F}_1 &amp; = &amp; \dot{x}_1(t) + x_0/\epsilon = 0
-\end{eqnarray*}" src="form_406.png" width="141" height="33"/></picture>
+\end{eqnarray*}" src="form_488.png"/></picture>
 </p>
 <p> and the implicit van der Pol model (<a class="el" href="class_tempus___test_1_1_van_der_pol___i_m_e_x___implicit_model.html" title="van der Pol model formulated for IMEX-RK.">VanDerPol_IMEX_ImplicitModel</a>) formulated for IMEX is    </p><p class="formulaDsp">
-<picture><source srcset="form_407_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mathcal{G}_0 &amp; = &amp; \dot{x}_0(t) = 0 \\
+<picture><source srcset="form_489_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mathcal{G}_0 &amp; = &amp; \dot{x}_0(t) = 0 \\
   \mathcal{G}_1 &amp; = &amp; \dot{x}_1(t) - (1-x_0^2)x_1/\epsilon = 0
-\end{eqnarray*}" src="form_407.png" width="181" height="33"/></picture>
+\end{eqnarray*}" src="form_489.png"/></picture>
 </p>
-<p>Recalling the defintion of the iteration matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>,     </p><p class="formulaDsp">
-<picture><source srcset="form_408_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W_{ij} \equiv \frac{d\mathcal{F}_i}{dx_j} =
+<p>Recalling the defintion of the iteration matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>,     </p><p class="formulaDsp">
+<picture><source srcset="form_490_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W_{ij} \equiv \frac{d\mathcal{F}_i}{dx_j} =
     \alpha \frac{\partial\mathcal{F}_i}{\partial \dot{x}_j}
   + \beta \frac{\partial\mathcal{F}_i}{\partial x_j}
-\&zwj;]" src="form_408.png" width="154" height="31"/></picture>
+\&zwj;]" src="form_490.png"/></picture>
 </p>
 <p> where         </p><p class="formulaDsp">
-<picture><source srcset="form_409_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha = \left\{
+<picture><source srcset="form_491_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha = \left\{
     \begin{array}{cl}
       \frac{\partial\dot{x}_i}{\partial x_j} &amp; \mbox{ if } i = j \\
       0 &amp; \mbox{ if } i \neq j
     \end{array} \right.
   \;\;\;\; \mbox{ and } \;\;\;\;
   \beta = 1
-\&zwj;]" src="form_409.png" width="211" height="33"/></picture>
+\&zwj;]" src="form_491.png"/></picture>
 </p>
 <p> we can write for the explicit van der Pol model (<a class="el" href="class_tempus___test_1_1_van_der_pol___i_m_e_x___explicit_model.html" title="van der Pol model formulated for IMEX.">VanDerPol_IMEX_ExplicitModel</a>)              </p><p class="formulaDsp">
-<picture><source srcset="form_410_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  W_{00} = \alpha \frac{\partial\mathcal{F}_0}{\partial \dot{x}_0}
+<picture><source srcset="form_492_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  W_{00} = \alpha \frac{\partial\mathcal{F}_0}{\partial \dot{x}_0}
           + \beta \frac{\partial\mathcal{F}_0}{\partial x_0}
        &amp; = &amp; \alpha \\
   W_{01} = \alpha \frac{\partial\mathcal{F}_0}{\partial \dot{x}_1}
@@ -226,7 +226,7 @@ class Tempus_Test::VanDerPol_IMEX_ExplicitModel&lt; Scalar &gt;</div><p>van der 
   W_{11} = \alpha \frac{\partial\mathcal{F}_1}{\partial \dot{x}_1}
           + \beta \frac{\partial\mathcal{F}_1}{\partial x_1}
        &amp; = &amp; \alpha \\
-\end{eqnarray*}" src="form_410.png" width="173" height="126"/></picture>
+\end{eqnarray*}" src="form_492.png"/></picture>
 </p>
  
 <p class="definition">Definition at line <a class="el" href="_van_der_pol___i_m_e_x___explicit_model__decl_8hpp_source.html#l00108">108</a> of file <a class="el" href="_van_der_pol___i_m_e_x___explicit_model__decl_8hpp_source.html">VanDerPol_IMEX_ExplicitModel_decl.hpp</a>.</p>

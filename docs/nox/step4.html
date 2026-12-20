@@ -89,12 +89,6 @@ CXXFLAGS = -I$(NOX_PREFIX)/include/
 LDFLAGS = -L$(NOX_PREFIX)/lib
 LIBS = -lnox -lnoxlapack -llapack -lblas
 CXXFLAGS = -I$(NOX_PREFIX)/include/
-</pre><p>Compiling with Epetra support:</p>
-<p>We assume that Epetra, EpetraExt, Aztec, and Ifpack are installed in the same directory as NOX.</p>
-<pre class="fragment">NOX_PREFIX = /usr/local
-LDFLAGS = -L$(NOX_PREFIX)/lib
-LIBS = -lnox -lnoxepetra -laztecoo -lifpack -lepetraext -lepetra  -llapack -lblas
-CXXFLAGS = -I$(NOX_PREFIX)/include/
 </pre><dl class="section note"><dt>Note</dt><dd>If compiling without using the export makefile system, you have to be very careful about which libraries are needed to link against. Enabling configure options typically brings in new library requirements. The export makefile system catches this automatically. Not using export makefiles means YOU will have to catch the additional dependencies.</dd></dl>
 <h1 class="doxsection"><a class="anchor" id="step4_problems"></a>
 If you have problems...</h1>

@@ -205,36 +205,36 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperLeapfrog&lt; Scalar &gt;</div><p>Leapfrog time stepper. </p>
 <p>For the governing equation,   </p><p class="formulaDsp">
-<picture><source srcset="form_245_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   M(t) \ddot{x} + K(t) x = F(t),
-\&zwj;]" src="form_245.png" width="126" height="14"/></picture>
+<picture><source srcset="form_306_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   M(t) \ddot{x} + K(t) x = F(t),
+\&zwj;]" src="form_306.png"/></picture>
 </p>
 <p> one can write the explicit ODE system,   </p><p class="formulaDsp">
-<picture><source srcset="form_246_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \ddot{x} = f(x,t),
-\&zwj;]" src="form_246.png" width="61" height="14"/></picture>
+<picture><source srcset="form_307_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \ddot{x} = f(x,t),
+\&zwj;]" src="form_307.png"/></picture>
 </p>
 <p> where   </p><p class="formulaDsp">
-<picture><source srcset="form_247_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   f(x,t) = \left(M(t)\right)^{-1} \left( F(t) - K(t) x \right).
-\&zwj;]" src="form_247.png" width="191" height="16"/></picture>
+<picture><source srcset="form_308_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   f(x,t) = \left(M(t)\right)^{-1} \left( F(t) - K(t) x \right).
+\&zwj;]" src="form_308.png"/></picture>
 </p>
 <p> The Leapfrog stepper can be written as     </p><p class="formulaDsp">
-<picture><source srcset="form_248_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   x_{n+1}         &amp; = &amp; x_{n} + \Delta t\, \dot{x}_{n+1/2} \\
+<picture><source srcset="form_309_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   x_{n+1}         &amp; = &amp; x_{n} + \Delta t\, \dot{x}_{n+1/2} \\
    \ddot{x}_{n+1}  &amp; = &amp; f(x_{n+1},t_{n+1}) \\
    \dot{x}_{n+3/2} &amp; = &amp; \dot{x}_{n+1/2} + \Delta t\, \ddot{x}_{n+1}
-\end{eqnarray*}" src="form_248.png" width="165" height="53"/></picture>
+\end{eqnarray*}" src="form_309.png"/></picture>
 </p>
 <p> where the position and velocity are leapfrogged over each other. On startup the velocity half-step can be obtained with    </p><p class="formulaDsp">
-<picture><source srcset="form_249_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{x}_{n+1/2} &amp; = &amp; \dot{x}_{n} + \frac{1}{2} \Delta t\, \ddot{x}_{n} \\
+<picture><source srcset="form_310_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{x}_{n+1/2} &amp; = &amp; \dot{x}_{n} + \frac{1}{2} \Delta t\, \ddot{x}_{n} \\
    \dot{x}_{n+1/2} &amp; = &amp; \dot{x}_{n} + \frac{1}{2} \Delta t\, f(x_{n},t_{n})
-\end{eqnarray*}" src="form_249.png" width="174" height="56"/></picture>
+\end{eqnarray*}" src="form_310.png"/></picture>
 </p>
 <p> and to complete the time step, the final velocity half-step is obtained with    </p><p class="formulaDsp">
-<picture><source srcset="form_250_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{x}_{n+1}&amp;=&amp;\dot{x}_{n+1/2} +\frac{1}{2} \Delta t\, \ddot{x}_{n+1} \\
+<picture><source srcset="form_311_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{x}_{n+1}&amp;=&amp;\dot{x}_{n+1/2} +\frac{1}{2} \Delta t\, \ddot{x}_{n+1} \\
    \dot{x}_{n+1}&amp;=&amp;\dot{x}_{n+1/2} +\frac{1}{2} \Delta t\, f(x_{n+1},t_{n+1})
-\end{eqnarray*}" src="form_250.png" width="211" height="56"/></picture>
+\end{eqnarray*}" src="form_311.png"/></picture>
 </p>
 <p><b> Algorithm </b> The single-timestep algorithm for Leapfrog is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_251_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
+<picture><source srcset="form_312_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
    \rule{5in}{0.4pt} \\
    {\bf Algorithm} Leapfrog \\
    \rule{5in}{0.4pt} \vspace{-15pt}
@@ -258,9 +258,9 @@ $\dot{x}_{n+3/2} \leftarrow \dot{x}_{n+1/2} + \Delta t\, \ddot{x}_{n+1}$
    \end{enumerate}
    \vspace{-10pt} \rule{5in}{0.4pt}
    }
-\end{center}" src="form_251.png" width="451" height="275"/></picture>
+\end{center}" src="form_312.png"/></picture>
 </p>
-<p> where one can begin with <picture><source srcset="form_252_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_n,\dot{x}_{n+1/2})$" src="form_252.png" width="65" height="15"/></picture> or <picture><source srcset="form_253_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_n,\dot{x}_{n})$" src="form_253.png" width="43" height="14"/></picture> and/or end with <picture><source srcset="form_254_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_{n+1},\dot{x}_{n+3/2})$" src="form_254.png" width="78" height="15"/></picture> or <picture><source srcset="form_255_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_{n+1},\dot{x}_{n+1})$" src="form_255.png" width="68" height="14"/></picture>.</p>
+<p> where one can begin with <picture><source srcset="form_313_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_n,\dot{x}_{n+1/2})$" src="form_313.png"/></picture> or <picture><source srcset="form_314_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_n,\dot{x}_{n})$" src="form_314.png"/></picture> and/or end with <picture><source srcset="form_315_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_{n+1},\dot{x}_{n+3/2})$" src="form_315.png"/></picture> or <picture><source srcset="form_316_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$(x_{n+1},\dot{x}_{n+1})$" src="form_316.png"/></picture>.</p>
 <p>The First-Same-As-Last (FSAL) principle is not used with Leapfrog because of the algorithm's prescribed order of solution update. The default is to set useFSAL=false, and useFSAL=true will issue a warning that it will have no affect. </p>
 
 <p class="definition">Definition at line <a class="el" href="_tempus___stepper_leapfrog__decl_8hpp_source.html#l00092">92</a> of file <a class="el" href="_tempus___stepper_leapfrog__decl_8hpp_source.html">Tempus_StepperLeapfrog_decl.hpp</a>.</p>

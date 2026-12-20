@@ -148,8 +148,6 @@ Private Member Functions</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a037e3521fba85da6c0077f0a5ffc3d9a" id="r_a037e3521fba85da6c0077f0a5ffc3d9a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespacepanzer.html#a5f0e24e10516196b3cfa0f22c5f0514c">panzer::EvaluatorStyle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a037e3521fba85da6c0077f0a5ffc3d9a">evalStyle_</a></td></tr>
 <tr class="memdesc:a037e3521fba85da6c0077f0a5ffc3d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">An <span class="tt">enum</span> determining the behavior of this <span class="tt">Evaluator</span>.  <br /></td></tr>
-<tr class="memitem:a63140866f75553b216221bb82b21173c" id="r_a63140866f75553b216221bb82b21173c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63140866f75553b216221bb82b21173c">useDescriptors_</a></td></tr>
-<tr class="memdesc:a63140866f75553b216221bb82b21173c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A flag indicating whether or not to use the descriptor interface.  <br /></td></tr>
 <tr class="memitem:a521fee931076a0c6cce99287a20fa8d4" id="r_a521fee931076a0c6cce99287a20fa8d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classpanzer_1_1_basis_descriptor.html">panzer::BasisDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a521fee931076a0c6cce99287a20fa8d4">bd_</a></td></tr>
 <tr class="memdesc:a521fee931076a0c6cce99287a20fa8d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt"><a class="el" href="classpanzer_1_1_basis_descriptor.html">BasisDescriptor</a></span> for the basis to use.  <br /></td></tr>
 <tr class="memitem:a5dbed5879e4ad80e75e0ed578797b2dd" id="r_a5dbed5879e4ad80e75e0ed578797b2dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classpanzer_1_1_integration_descriptor.html">panzer::IntegrationDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5dbed5879e4ad80e75e0ed578797b2dd">id_</a></td></tr>
@@ -167,10 +165,6 @@ $" src="form_13.png" width="14" height="10"/></picture>).  <br /></td></tr>
 <tr class="memdesc:a12df2aeab29669bae959dce509c640cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The (possibly empty) list of fields that are multipliers out in front of the integral ( <picture><source srcset="form_8_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ a(x) $" src="form_8.png" width="23" height="14"/></picture>, <picture><source srcset="form_9_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ b(x) $" src="form_9.png" width="21" height="14"/></picture>, etc.).  <br /></td></tr>
 <tr class="memitem:a0746607934ce2cbf06d1671731934a7d" id="r_a0746607934ce2cbf06d1671731934a7d"><td class="memItemLeft" align="right" valign="top">PHX::View&lt; Kokkos::View&lt; const <a class="el" href="#aa19b027ea27ae10a60155719193c95dd">ScalarT</a> **, typename PHX::DevLayout&lt; <a class="el" href="#aa19b027ea27ae10a60155719193c95dd">ScalarT</a> &gt;::type, Kokkos::MemoryUnmanaged &gt; * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0746607934ce2cbf06d1671731934a7d">kokkosFieldMults_</a></td></tr>
 <tr class="memdesc:a0746607934ce2cbf06d1671731934a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <span class="tt">PHX::View</span> representation of the (possibly empty) list of fields that are multipliers out in front of the integral ( <picture><source srcset="form_8_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ a(x) $" src="form_8.png" width="23" height="14"/></picture>, <picture><source srcset="form_9_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ b(x) $" src="form_9.png" width="21" height="14"/></picture>, etc.).  <br /></td></tr>
-<tr class="memitem:a206417cf25d4b2d25d350e5cff531a2f" id="r_a206417cf25d4b2d25d350e5cff531a2f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a206417cf25d4b2d25d350e5cff531a2f">basisName_</a></td></tr>
-<tr class="memdesc:a206417cf25d4b2d25d350e5cff531a2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name of the basis we're using.  <br /></td></tr>
-<tr class="memitem:aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0" id="r_aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0">basisIndex_</a></td></tr>
-<tr class="memdesc:aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The index in the <span class="tt"><a class="el" href="classpanzer_1_1_workset.html">Workset</a></span> bases for our particular <span class="tt"><a class="el" href="classpanzer_1_1_basis_i_r_layout.html">BasisIRLayout</a></span> name.  <br /></td></tr>
 <tr class="memitem:a67e08a886ac65b9f2d4464439b9e253c" id="r_a67e08a886ac65b9f2d4464439b9e253c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67e08a886ac65b9f2d4464439b9e253c">spaceDim_</a></td></tr>
 <tr class="memdesc:a67e08a886ac65b9f2d4464439b9e253c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The spatial dimension of the vector-valued function we're integrating, either 2 or 3.  <br /></td></tr>
 <tr class="memitem:ac0eee7ec9adeb7eacac7d1b58b3d3ea7" id="r_ac0eee7ec9adeb7eacac7d1b58b3d3ea7"><td class="memItemLeft" align="right" valign="top">PHX::MDField&lt; <a class="el" href="#aa19b027ea27ae10a60155719193c95dd">ScalarT</a>, <a class="el" href="structpanzer_1_1_cell.html">panzer::Cell</a>, <a class="el" href="structpanzer_1_1_i_p.html">panzer::IP</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0eee7ec9adeb7eacac7d1b58b3d3ea7">result2D_</a></td></tr>
@@ -485,7 +479,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html#l00252">252</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html#l00251">251</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -515,7 +509,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html#l00656">656</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html#l00649">649</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -548,7 +542,7 @@ template&lt;typename EvalT, typename TRAITS&gt; </div>
 <p>Get all the parameters that we support such that the <span class="tt">ParameterList</span> Constructor can do some validation of the input <span class="tt">ParameterList</span>.</p>
 <dl class="section return"><dt>Returns</dt><dd>A <span class="tt">ParameterList</span> with all the valid parameters (keys) in it. The values tied to those keys are meaningless default values. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html#l00752">752</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector_impl.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html#l00744">744</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector__impl_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector_impl.hpp</a>.</p>
 
 </div>
 </div>
@@ -585,34 +579,6 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 </div>
 </div>
-<a id="a63140866f75553b216221bb82b21173c" name="a63140866f75553b216221bb82b21173c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63140866f75553b216221bb82b21173c">&#9670;&#160;</a></span>useDescriptors_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits.html">Traits</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="classpanzer_1_1_integrator___curl_basis_dot_vector.html">panzer::Integrator_CurlBasisDotVector</a>&lt; EvalT, <a class="el" href="structpanzer_1_1_traits.html">Traits</a> &gt;::useDescriptors_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>A flag indicating whether or not to use the descriptor interface. </p>
-
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00263">263</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
-
-</div>
-</div>
 <a id="a521fee931076a0c6cce99287a20fa8d4" name="a521fee931076a0c6cce99287a20fa8d4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a521fee931076a0c6cce99287a20fa8d4">&#9670;&#160;</a></span>bd_</h2>
 
@@ -637,7 +603,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>The <span class="tt"><a class="el" href="classpanzer_1_1_basis_descriptor.html">BasisDescriptor</a></span> for the basis to use. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00268">268</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00262">262</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -665,7 +631,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>The <span class="tt"><a class="el" href="classpanzer_1_1_integration_descriptor.html">IntegrationDescriptor</a></span> for the quadrature to use. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00273">273</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00267">267</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -693,7 +659,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>A field to which we'll contribute, or in which we'll store, the result of computing this integral. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00279">279</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00273">273</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -721,7 +687,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>A field representing the vector-valued function we're integrating ( <picture><source srcset="form_16_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \vec{s} $" src="form_16.png" width="8" height="10"/></picture>) in a two-dimensional problem. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00285">285</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00279">279</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -749,7 +715,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>A field representing the vector-valued function we're integrating ( <picture><source srcset="form_16_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \vec{s} $" src="form_16.png" width="8" height="10"/></picture>) in a three-dimensional problem. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00292">292</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00286">286</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -778,7 +744,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 <p>The scalar multiplier out in front of the integral (  <picture><source srcset="form_13_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ M
 $" src="form_13.png" width="14" height="10"/></picture>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00298">298</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00292">292</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -806,7 +772,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>The (possibly empty) list of fields that are multipliers out in front of the integral ( <picture><source srcset="form_8_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ a(x) $" src="form_8.png" width="23" height="14"/></picture>, <picture><source srcset="form_9_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ b(x) $" src="form_9.png" width="21" height="14"/></picture>, etc.). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00305">305</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00299">299</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -834,63 +800,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>The <span class="tt">PHX::View</span> representation of the (possibly empty) list of fields that are multipliers out in front of the integral ( <picture><source srcset="form_8_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ a(x) $" src="form_8.png" width="23" height="14"/></picture>, <picture><source srcset="form_9_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ b(x) $" src="form_9.png" width="21" height="14"/></picture>, etc.). </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00312">312</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a206417cf25d4b2d25d350e5cff531a2f" name="a206417cf25d4b2d25d350e5cff531a2f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a206417cf25d4b2d25d350e5cff531a2f">&#9670;&#160;</a></span>basisName_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits.html">Traits</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string <a class="el" href="classpanzer_1_1_integrator___curl_basis_dot_vector.html">panzer::Integrator_CurlBasisDotVector</a>&lt; EvalT, <a class="el" href="structpanzer_1_1_traits.html">Traits</a> &gt;::basisName_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>The name of the basis we're using. </p>
-
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00317">317</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
-
-</div>
-</div>
-<a id="aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0" name="aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2cfe5e8ec7730ef3d9c9d2bb39f2dd0">&#9670;&#160;</a></span>basisIndex_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits.html">Traits</a>&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::size_t <a class="el" href="classpanzer_1_1_integrator___curl_basis_dot_vector.html">panzer::Integrator_CurlBasisDotVector</a>&lt; EvalT, <a class="el" href="structpanzer_1_1_traits.html">Traits</a> &gt;::basisIndex_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>The index in the <span class="tt"><a class="el" href="classpanzer_1_1_workset.html">Workset</a></span> bases for our particular <span class="tt"><a class="el" href="classpanzer_1_1_basis_i_r_layout.html">BasisIRLayout</a></span> name. </p>
-
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00323">323</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00306">306</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -918,7 +828,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>The spatial dimension of the vector-valued function we're integrating, either 2 or 3. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00329">329</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00313">313</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -946,7 +856,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>A field used to build up the result of this integral when working on a two-dimensional vector field. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00335">335</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00319">319</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>
@@ -974,7 +884,7 @@ template&lt;typename EvalT, typename <a class="el" href="structpanzer_1_1_traits
 
 <p>A field used to build up the result of this integral when working on a three-dimensional vector field. </p>
 
-<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00341">341</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html#l00325">325</a> of file <a class="el" href="_panzer___integrator___curl_basis_dot_vector_8hpp_source.html">Panzer_Integrator_CurlBasisDotVector.hpp</a>.</p>
 
 </div>
 </div>

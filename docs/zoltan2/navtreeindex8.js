@@ -1,14 +1,5 @@
 var NAVTREEINDEX8 =
 {
-"class_zoltan2_1_1_base_class_metrics.html":[19,0,2,131],
-"class_zoltan2_1_1_base_class_metrics.html#a15f973d80ccaebe351309b417f0f10b3":[18,0,4,133,3],
-"class_zoltan2_1_1_base_class_metrics.html#a15f973d80ccaebe351309b417f0f10b3":[19,0,2,131,3],
-"class_zoltan2_1_1_base_class_metrics.html#a2390f88e0c9e8117925ca12227745c55":[18,0,4,133,13],
-"class_zoltan2_1_1_base_class_metrics.html#a2390f88e0c9e8117925ca12227745c55":[19,0,2,131,13],
-"class_zoltan2_1_1_base_class_metrics.html#a28bbfbc5278281242b86c9043d76fb88":[18,0,4,133,11],
-"class_zoltan2_1_1_base_class_metrics.html#a28bbfbc5278281242b86c9043d76fb88":[19,0,2,131,11],
-"class_zoltan2_1_1_base_class_metrics.html#a32a8dddbb6fb580c3afb18b60cbb5719":[18,0,4,133,7],
-"class_zoltan2_1_1_base_class_metrics.html#a32a8dddbb6fb580c3afb18b60cbb5719":[19,0,2,131,7],
 "class_zoltan2_1_1_base_class_metrics.html#a35f0c33988fc5ca89a431a0760106843":[18,0,4,133,6],
 "class_zoltan2_1_1_base_class_metrics.html#a35f0c33988fc5ca89a431a0760106843":[19,0,2,131,6],
 "class_zoltan2_1_1_base_class_metrics.html#a368599002f707984f7f37417bd809970":[18,0,4,133,2],
@@ -249,5 +240,14 @@ var NAVTREEINDEX8 =
 "class_zoltan2_1_1_communication_model.html#ac7d19fd6b6678fe38b9096f1400519b1":[19,0,2,43,2],
 "class_zoltan2_1_1_communication_model.html#af70c6bde7112e5e0102ba5e77b651fa4":[18,0,4,45,4],
 "class_zoltan2_1_1_communication_model.html#af70c6bde7112e5e0102ba5e77b651fa4":[19,0,2,43,4],
-"class_zoltan2_1_1_coordinate_communication_model.html":[18,0,4,46]
+"class_zoltan2_1_1_coordinate_communication_model.html":[18,0,4,46],
+"class_zoltan2_1_1_coordinate_communication_model.html":[19,0,2,44],
+"class_zoltan2_1_1_coordinate_communication_model.html#a03d33fc1ec53de7b1d1e9771c0013c64":[18,0,4,46,11],
+"class_zoltan2_1_1_coordinate_communication_model.html#a03d33fc1ec53de7b1d1e9771c0013c64":[19,0,2,44,11],
+"class_zoltan2_1_1_coordinate_communication_model.html#a0b434dcd73011872ea129d9c8326458f":[18,0,4,46,8],
+"class_zoltan2_1_1_coordinate_communication_model.html#a0b434dcd73011872ea129d9c8326458f":[19,0,2,44,8],
+"class_zoltan2_1_1_coordinate_communication_model.html#a102fea04c80eac0aea3793bf9fe9cce1":[18,0,4,46,20],
+"class_zoltan2_1_1_coordinate_communication_model.html#a102fea04c80eac0aea3793bf9fe9cce1":[19,0,2,44,20],
+"class_zoltan2_1_1_coordinate_communication_model.html#a164d4dd1108018b9ebc97113c3c9d48a":[18,0,4,46,18],
+"class_zoltan2_1_1_coordinate_communication_model.html#a164d4dd1108018b9ebc97113c3c9d48a":[19,0,2,44,18]
 };

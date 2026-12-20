@@ -449,45 +449,7 @@ User-Defined Strategies Through Parameter Lists</h1>
 <p>Most strategy choices above have another available option that is not listed above for providing user-defined strategies. To use a user-defined strategy, one must implement the corresponding strategy abstract interface (e.g., <a class="el" href="class_l_o_c_a_1_1_multi_predictor_1_1_abstract_strategy.html" title="Abstract interface class for predictor strategies.">LOCA::MultiPredictor::AbstractStrategy</a>) and instantiate an object of the user-defined type. Then set the corrsponding "Method" (or similar) parameter of the relevant sublist to "User-Defined", set the parameter "User-Defined Name" to the parameter list name of the strategy (e.g., "My Predictor"), and set the parameter with that name to be a ref-count pointer to that object with the type of the abstract strategy interface (e.g., Teuchos::RCP&lt;LOCA::MultiPredictor::AbstractStrategy&gt;).</p>
 <h1 class="doxsection"><a class="anchor" id="user_defined_factory"></a>
 User-Defined Strategies Through Factories</h1>
-<p>Another option is available for providing user-defined strategies by implementing a factory to instantiate these strategies. This option is most appropriate when multiple user-defined strategies are available, and the user wishes to control which strategy is instantiated through parameter lists. This is often used when providing strategies that are specific to the underlying NOX group, for example the Epetra and LAPACK factories described below. In this case one imlements the <a class="el" href="class_l_o_c_a_1_1_abstract_1_1_factory.html" title="Abstract interface for providing a user-defined factory">LOCA::Abstract::Factory</a> by defining the relevant strategy creation methods and then passes a ref-count pointer to this factory in the LOCA::createGlobalData() call. Then the user can select these strategies just as if they were built in to LOCA.</p>
-<h2 class="doxsection"><a class="anchor" id="epetra_factory"></a>
-Epetra Factory</h2>
-<p>The <a class="el" href="class_l_o_c_a_1_1_epetra_1_1_factory.html" title="Implementation of the LOCA::Abstract::Factory for Epetra groups.">LOCA::Epetra::Factory</a> provides strategies specific to the NOX::Epetra::Group. It provides the following strategies: </p><ul>
-<li>
-Methods for solving bordered systems of equations (<a class="el" href="class_l_o_c_a_1_1_bordered_solver_1_1_factory.html" title="Factory for creating BorderedSolver strategy objects.">LOCA::BorderedSolver::Factory</a>) <ul>
-<li>
-<b>"Householder"</b> &ndash; Use the QR (a.k.a. Householder) method (<a class="el" href="class_l_o_c_a_1_1_bordered_solver_1_1_epetra_householder.html" title="Bordered system solver strategy based on Householder transformations.">LOCA::BorderedSolver::EpetraHouseholder</a>). <ul>
-<li>
-<b>"Include UV In Preconditioner"</b> &ndash; [bool] (default: false) Flag indicating whether to use the <picture><source srcset="form_343_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$U$" src="form_343.png" width="10" height="10"/></picture> and <picture><source srcset="form_344_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$V$" src="form_344.png" width="10" height="10"/></picture> terms in the preconditioner for <picture><source srcset="form_334_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P$" src="form_334.png" width="10" height="10"/></picture> </li>
-<li>
-<b>"Use P For Preconditioner"</b> &ndash; [bool] (default: false) Flag indicating whether to use the representation of <picture><source srcset="form_334_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P$" src="form_334.png" width="10" height="10"/></picture> as a <a class="el" href="class_l_o_c_a_1_1_epetra_1_1_low_rank_update_row_matrix.html" title="An Epetra row matrix for implementing the operator .">LOCA::Epetra::LowRankUpdateRowMatrix</a> for computing the preconditioner. This is valid only for preconditioners that accept an Epetra_RowMatrix interface. </li>
-<li>
-<b>"Transpose Solver Method"</b> &ndash; [string] (default: "Transpose Preconditioner") Method for preconditioning the transpose linear system (<a class="el" href="class_l_o_c_a_1_1_epetra_1_1_transpose_linear_system_1_1_factory.html" title="Factory for creating transpose linear system strategy objects.">LOCA::Epetra::TransposeLinearSystem::Factory</a>). Available choices are: <ul>
-<li>
-"Transpose Preconditioner" &ndash; Use the transpose of the preconditioner for the original system. </li>
-<li>
-"Left Preconditioning" &ndash; Use the transpose of the preconditioner, and apply using left preconditioning. </li>
-<li>
-"Explicit Transpose" &ndash; Form the transpose of the matrix and compute the preconditioner. This method is available only if Trilinos is configured with EpetraExt support (&ndash;enable-epetraext). </li>
-</ul>
-</li>
-<li>
-<b>"Preconditioner Method"</b> &ndash; [string] (default: "Jacobian") - Method for preconditioning the <picture><source srcset="form_334_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P$" src="form_334.png" width="10" height="10"/></picture> operator. Choices are: <ul>
-<li>
-"Jacobian" (default) &ndash; Use the preconditioner for <picture><source srcset="form_74_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_74.png" width="8" height="10"/></picture> </li>
-<li>
-"SMW" &ndash; Use the Sherman-Morrison-Woodbury formula for the inverse of <picture><source srcset="form_334_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$P$" src="form_334.png" width="10" height="10"/></picture>, replacing the inverse of <picture><source srcset="form_74_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_74.png" width="8" height="10"/></picture> with the preconditioner for <picture><source srcset="form_74_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_74.png" width="8" height="10"/></picture>. </li>
-</ul>
-</li>
-<li>
-<b>"Scale Augmented Rows"</b> &ndash; [bool] (default: true) - Scale augmented rows to unit 2-norm before computing QR factorization. </li>
-</ul>
-</li>
-<li>
-<b>"Augmented"</b> &ndash; Form an augmented linear problem implemented in a pseudo-matrix free mode (<a class="el" href="class_l_o_c_a_1_1_bordered_solver_1_1_epetra_augmented.html" title="Bordered system solver strategy based on augmenting the Jacobian operator.">LOCA::BorderedSolver::EpetraAugmented</a>). </li>
-</ul>
-</li>
-</ul>
+<p>Another option is available for providing user-defined strategies by implementing a factory to instantiate these strategies. This option is most appropriate when multiple user-defined strategies are available, and the user wishes to control which strategy is instantiated through parameter lists. This is often used when providing strategies that are specific to the underlying NOX group, for example the LAPACK factory described below. In this case one imlements the <a class="el" href="class_l_o_c_a_1_1_abstract_1_1_factory.html" title="Abstract interface for providing a user-defined factory">LOCA::Abstract::Factory</a> by defining the relevant strategy creation methods and then passes a ref-count pointer to this factory in the LOCA::createGlobalData() call. Then the user can select these strategies just as if they were built in to LOCA.  </p>
 <h2 class="doxsection"><a class="anchor" id="lapack_factory"></a>
 LAPACK Factory</h2>
 <p>The <a class="el" href="class_l_o_c_a_1_1_l_a_p_a_c_k_1_1_factory.html" title="Implementation of the LOCA::Abstract::Factory for LAPACK groups.">LOCA::LAPACK::Factory</a> provides strategies specific to the <a class="el" href="class_n_o_x_1_1_l_a_p_a_c_k_1_1_group.html" title="A simple example of a group structure, based on BLAS/LAPACK.">NOX::LAPACK::Group</a>. It provides the following strategies: </p><ul>

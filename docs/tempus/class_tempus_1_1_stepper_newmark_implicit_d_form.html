@@ -234,11 +234,11 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperNewmarkImplicitDForm&lt; Scalar &gt;</div><p>Newmark time stepper. </p>
 <p>Here, we implement the Newmark scheme in displacement predictor/corrector form; see equations (34)-(35) in: A. Mota, W. Klug, M. Ortiz, "Finite element simulation of firearm injury to the human cranium", Computational Mechanics 31(1) 115-121 (2003).</p>
-<p>Newmark has two parameters: <picture><source srcset="form_106_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_106.png" width="9" height="13"/></picture> and <picture><source srcset="form_107_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma$" src="form_107.png" width="9" height="9"/></picture>, both of which need to be in the range <picture><source srcset="form_108_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$[0,1]$" src="form_108.png" width="24" height="14"/></picture>. Newmark can be an explicit or implicit method, depending on the value of the <picture><source srcset="form_106_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_106.png" width="9" height="13"/></picture> parameter. If <picture><source srcset="form_224_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_224.png" width="31" height="13"/></picture>, the method is explicit; but note that the d-form of the Newmark scheme is not defined for the explicit case.</p>
-<p>Newmark is second order accurate if <picture><source srcset="form_263_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma =  0.5$" src="form_263.png" width="41" height="11"/></picture>; otherwise it is first order accurate. Some additional properties about the Newmark Beta scheme can be found <a href="http://opensees.berkeley.edu/wiki/index.php/Newmark_Method">here</a>.</p>
+<p>Newmark has two parameters: <picture><source srcset="form_168_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_168.png"/></picture> and <picture><source srcset="form_169_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma$" src="form_169.png"/></picture>, both of which need to be in the range <picture><source srcset="form_170_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$[0,1]$" src="form_170.png"/></picture>. Newmark can be an explicit or implicit method, depending on the value of the <picture><source srcset="form_168_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_168.png"/></picture> parameter. If <picture><source srcset="form_285_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_285.png"/></picture>, the method is explicit; but note that the d-form of the Newmark scheme is not defined for the explicit case.</p>
+<p>Newmark is second order accurate if <picture><source srcset="form_324_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma =  0.5$" src="form_324.png"/></picture>; otherwise it is first order accurate. Some additional properties about the Newmark Beta scheme can be found <a href="http://opensees.berkeley.edu/wiki/index.php/Newmark_Method">here</a>.</p>
 <p><b> Algorithm </b> The algorithm for the Newmark implicit D-form with predictors and correctors is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_267_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
+<picture><source srcset="form_328_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
    \rule{5in}{0.4pt} \\
    {\bf Algorithm} Newmark Implicit D-form \\
    \rule{5in}{0.4pt} \vspace{-15pt}
@@ -263,7 +263,7 @@ t^2)$ \item $\mathbf{v}^n = \mathbf{v}^{\ast} + \gamma \Delta t \mathbf{a}^n$
    \end{enumerate}
    \vspace{-10pt} \rule{5in}{0.4pt}
    }
-\end{center}" src="form_267.png" width="451" height="215"/></picture>
+\end{center}" src="form_328.png"/></picture>
 </p>
 <p>The First-Same-As-Last (FSAL) principle is not used with the Newmark implicit D-Form method. The default is to set useFSAL=false, however useFSAL=true will also work but have no affect (i.e., no-op). </p>
 

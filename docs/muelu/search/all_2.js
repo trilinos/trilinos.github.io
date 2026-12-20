@@ -168,7 +168,7 @@ var searchData=
   ['constraintkernel_165',['constraintKernel',['../struct_mue_lu_1_1constraint_kernel.html',1,'MueLu::constraintKernel&lt; local_matrix_type &gt;'],['../struct_mue_lu_1_1constraint_kernel.html#a65ae2407fd985f5a3a14b1228089aa49',1,'MueLu::constraintKernel::constraintKernel(LO nPDEs_, local_matrix_type localP_)']]],
   ['constraintviolationsum_166',['ConstraintViolationSum',['../struct_mue_lu_1_1constraint_kernel.html#a54646745a1c883cda1cc87269f54d2ac',1,'MueLu::constraintKernel']]],
   ['construct1dmap_167',['Construct1DMap',['../class_mue_lu_1_1_brick_aggregation_factory.html#ae7c331e332c31585bfac6a1aa3436cf7',1,'MueLu::BrickAggregationFactory']]],
-  ['constructgids_168',['ConstructGIDs',['../struct_mue_lu_1_1_repartition_utilities.html#abcf6723622e0fe4e1eb0151e9d768e30',1,'MueLu::RepartitionUtilities']]],
+  ['constructgids_168',['ConstructGIDs',['../class_mue_lu_1_1_repartition_utilities.html#abcf6723622e0fe4e1eb0151e9d768e30',1,'MueLu::RepartitionUtilities']]],
   ['constructionerrormsg_169',['constructionErrorMsg',['../class_mue_lu_1_1_smoother_base.html#a963e25989b17df37fcb1163e31258d63',1,'MueLu::SmootherBase']]],
   ['constructionerrormsg_5f_170',['constructionErrorMsg_',['../class_mue_lu_1_1_smoother_base.html#a77c5c8c8b758e0b98e320af03fafe9a3',1,'MueLu::SmootherBase']]],
   ['constructionsuccessful_171',['constructionSuccessful',['../class_mue_lu_1_1_smoother_base.html#a46b6bf8b4f84f6b42ecab2393a31b33c',1,'MueLu::SmootherBase']]],

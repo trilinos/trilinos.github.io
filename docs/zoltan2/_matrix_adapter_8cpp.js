@@ -1,7 +1,6 @@
 var _matrix_adapter_8cpp =
 [
     [ "simpleUser_t", "_matrix_adapter_8cpp.html#ae5b1e36742e9fd7b04ae45f83a9defed", null ],
-    [ "tcrsMatrix_t", "_matrix_adapter_8cpp.html#ad2271f9e4db6ff5f3b476d9cffd2189a", null ],
     [ "trowMatrix_t", "_matrix_adapter_8cpp.html#adb1912b42fb06dfa5883455bb9d5fba8", null ],
     [ "tmap_t", "_matrix_adapter_8cpp.html#ac2546e4b135694e6ea802a1dc0cf752a", null ],
     [ "simpleVAdapter_t", "_matrix_adapter_8cpp.html#a4a81addef86fa0ab1b2964e5cca0f242", null ],

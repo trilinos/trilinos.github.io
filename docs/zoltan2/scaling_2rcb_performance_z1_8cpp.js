@@ -1,7 +1,6 @@
 var scaling_2rcb_performance_z1_8cpp =
 [
     [ "dots", "structdots.html", "structdots" ],
-    [ "tMVector_t", "scaling_2rcb_performance_z1_8cpp.html#a316474c3f950c0852271fa46c768886e", null ],
     [ "tMap_t", "scaling_2rcb_performance_z1_8cpp.html#aebfd91b3d8ae34b1ec999e6c04ef65df", null ],
     [ "znode_t", "scaling_2rcb_performance_z1_8cpp.html#a06ebb0fa2460a818df9b9f54652f3262", null ],
     [ "DOTS", "scaling_2rcb_performance_z1_8cpp.html#a99cb8826547f31ee0216136fd624b6b0", null ],

@@ -240,7 +240,7 @@ $(function(){initNavTree('_zoltan2___test_helpers_8hpp_source.html','',''); });
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="_zoltan2___test_helpers_8hpp.html#a5ee9447f8253d8f9b5b43e88fe7d967c">  133</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="_zoltan2___test_helpers_8hpp.html#a5ee9447f8253d8f9b5b43e88fe7d967c">TestDeviceHostView</a>(<span class="keyword">const</span> DeviceType &amp;deviceView,</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                        <span class="keyword">const</span> HostType &amp;hostView) {</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  <span class="comment">// Should we test for more dimensions?</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> dim = 0; dim &lt;= 2; ++dim) {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> dim = 0; dim &lt; deviceView.rank(); ++dim) {</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <a class="code hl_define" href="_zoltan2___test_helpers_8hpp.html#a89aa84308f728175f8f6c14cb31bad5e">Z2_TEST_EQUALITY</a>(deviceView.extent(dim), hostView.extent(dim));</div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>  }</div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
@@ -256,7 +256,7 @@ $(function(){initNavTree('_zoltan2___test_helpers_8hpp_source.html','',''); });
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="_zoltan2___test_helpers_8hpp.html#a6b47a759451b8318c1856430e235f6c2">  147</a></span><span class="preprocessor">#define Z2_TEST_DEVICE_HOST_VIEWS(deviceView, hostView)                        \</span></div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="preprocessor">                                                                               \</span></div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="preprocessor">  {                                                                            \</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="preprocessor">    for (int dim = 0; dim &lt;= 2; ++dim) {                                       \</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="preprocessor">    for (size_t dim = 0; dim &lt; deviceView.rank(); ++dim) {                     \</span></div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="preprocessor">      Z2_TEST_EQUALITY(deviceView.extent(dim), hostView.extent(dim));          \</span></div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="preprocessor">    }                                                                          \</span></div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="preprocessor">                                                                               \</span></div>

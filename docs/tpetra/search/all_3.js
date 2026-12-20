@@ -140,7 +140,7 @@ var searchData=
   ['crsmatrixsumintovalues_5fsortedsortedlinear_137',['crsMatrixSumIntoValues_sortedSortedLinear',['../namespace_tpetra_1_1_details.html#abc6bd3bea93b83a05e8d9c638258b957',1,'Tpetra::Details']]],
   ['crspadding_138',['CrsPadding',['../class_tpetra_1_1_details_1_1_crs_padding.html',1,'Tpetra::Details']]],
   ['crspadding_3c_20local_5fordinal_5ftype_2c_20global_5fordinal_5ftype_20_3e_139',['CrsPadding&lt; local_ordinal_type, global_ordinal_type &gt;',['../class_tpetra_1_1_details_1_1_crs_padding.html',1,'Tpetra::Details']]],
-  ['crssingletonfilter_5flinearproblem_140',['CrsSingletonFilter_LinearProblem',['../class_tpetra_1_1_crs_singleton_filter___linear_problem.html',1,'Tpetra::CrsSingletonFilter_LinearProblem&lt; Scalar, LocalOrdinal, GlobalOrdinal, Node &gt;'],['../class_tpetra_1_1_crs_singleton_filter___linear_problem.html#ab85818835b2ab9d463936cc05627fb2e',1,'Tpetra::CrsSingletonFilter_LinearProblem::CrsSingletonFilter_LinearProblem()']]],
+  ['crssingletonfilter_5flinearproblem_140',['CrsSingletonFilter_LinearProblem',['../class_tpetra_1_1_crs_singleton_filter___linear_problem.html',1,'Tpetra::CrsSingletonFilter_LinearProblem&lt; Scalar, LocalOrdinal, GlobalOrdinal, Node &gt;'],['../class_tpetra_1_1_crs_singleton_filter___linear_problem.html#a604704788a440ff70bfb98db1b0a7c6e',1,'Tpetra::CrsSingletonFilter_LinearProblem::CrsSingletonFilter_LinearProblem()']]],
   ['cudalaunchblocking_141',['cudaLaunchBlocking',['../class_tpetra_1_1_details_1_1_behavior.html#a34d297003a58a4e545549be954d84ff7',1,'Tpetra::Details::Behavior']]],
   ['custom_20operator_142',['Tpetra Lesson 06: Custom Operator',['../_tpetra__lesson06.html',1,'']]]
 ];

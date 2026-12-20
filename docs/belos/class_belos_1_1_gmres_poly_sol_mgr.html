@@ -154,8 +154,8 @@ class Belos::GmresPolySolMgr&lt; ScalarType, MV, OP, DM &gt;</div><p>The GMRES p
 <p>Hybrid block GMRES iterative linear solver.</p>
 <p>Simply pass the preconditioner to the <a class="el" href="class_belos_1_1_linear_problem.html">LinearProblem</a> before calling the <a class="el" href="class_belos_1_1_gmres_poly_sol_mgr.html" title="The GMRES polynomial can be created in conjunction with any standard preconditioner.">GmresPolySolMgr</a> and your preconditioner will be combined with the polynomial automatically.</p>
 <p>Here is a list of all the parameters that this solver accepts:</p><ul>
-<li>"Polynomial Type" (<code>std::string</code>): The desired polynomial type: Roots, Arnoldi, or Gmres. Default: "Roots"</li>
-<li>"Polynomial Tolerance" (<code>MagnitudeType</code>): The level that residual norms must reach to decide convergence. Default: 1e-8.</li>
+<li>"Polynomial Type" (<code>std::string</code>): The desired polynomial type: Roots, Arnoldi, or Gmres. Default: "Arnoldi"</li>
+<li>"Polynomial Tolerance" (<code>MagnitudeType</code>): The level that residual norms must reach to decide convergence. Default: 1e-12.</li>
 <li>"Maximum Degree" (<code>int</code>): Requested maximum degree for the polynomial. The preconditioned problem Ap(A) will have this degree, while the polynomial p(A) will have degree deg-1. Default: 25</li>
 <li>"Random RHS" (<code>bool</code>): to generate the polynomial using a random vector. Default: true</li>
 <li>"Add Roots" (<code>bool</code>): to add roots to the polynomial as needed for stability. Default: true</li>

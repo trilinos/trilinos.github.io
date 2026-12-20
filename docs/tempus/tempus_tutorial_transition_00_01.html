@@ -108,7 +108,7 @@ What stays the same</h1>
 <li>The van der Pol equations are unchanged.</li>
 <li>The timestepper is still Forward Euler.</li>
 <li>The application still controls the time loop directly.</li>
-<li>The output table still reports the step index, time, <picture><source srcset="form_454_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_0$" src="form_454.png" width="13" height="9"/></picture>, and <picture><source srcset="form_455_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_1$" src="form_455.png" width="13" height="9"/></picture>.</li>
+<li>The output table still reports the step index, time, <picture><source srcset="form_435_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_0$" src="form_435.png"/></picture>, and <picture><source srcset="form_436_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_1$" src="form_436.png"/></picture>.</li>
 <li>The regression check follows the same role and uses the same gold values.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="tempus_tutorial_transition_00_01_snippets"></a>
@@ -160,7 +160,7 @@ Evaluate the right-hand side</h2>
 <hr  style="border:0; border-top:5px solid #ccc;" />
  <h2 class="doxsection"><a class="anchor" id="tempus_tutorial_transition_00_01_snippet4"></a>
 Perform Forward Euler</h2>
-<p><b>Use <a class="el" href="namespace_thyra.html">Thyra</a> vector algebra.</b> The Forward Euler update is expressed with <span class="tt">Thyra::V_VpStV</span>, which performs the vector operation <picture><source srcset="form_470_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x^{n+1} = x^n + dt\,\dot{x}^n$" src="form_470.png" width="100" height="13"/></picture>.</p>
+<p><b>Use <a class="el" href="namespace_thyra.html">Thyra</a> vector algebra.</b> The Forward Euler update is expressed with <span class="tt">Thyra::V_VpStV</span>, which performs the vector operation <picture><source srcset="form_550_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x^{n+1} = x^n + dt\,\dot{x}^n$" src="form_550.png"/></picture>.</p>
 <p><b>Before</b> </p><div class="fragment"><div class="line">x_np1[0] = x_n[0] + dt*xDot_n[0];</div>
 <div class="line">x_np1[1] = x_n[1] + dt*xDot_n[1];</div>
 </div><!-- fragment --><p><b>After</b> </p><div class="fragment"><div class="line">Thyra::V_VpStV(x_np1.ptr(), *x_n, dt, *xDot_n);</div>
