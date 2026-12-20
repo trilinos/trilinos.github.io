@@ -234,23 +234,23 @@ Additional Inherited Members</h2></td></tr>
 class Tempus::StepperNewmarkImplicitAForm&lt; Scalar &gt;</div><p>Newmark time stepper in acceleration form (a-form). </p>
 <p>Here, we implement the Newmark scheme in predictor/corrector form; see equations (34)-(35) in: A. Mota, W. Klug, M. Ortiz, "Finite element
   simulation of firearm injury to the human cranium", Computational Mechanics 31(1) 115-121 (2003).</p>
-<p>Newmark has two parameters: <picture><source srcset="form_106_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_106.png" width="9" height="13"/></picture> and <picture><source srcset="form_107_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma$" src="form_107.png" width="9" height="9"/></picture>, both of which need to be in the range <picture><source srcset="form_108_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$[0,1]$" src="form_108.png" width="24" height="14"/></picture>. Newmark can be an explicit or implicit method, depending on the value of the <picture><source srcset="form_106_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_106.png" width="9" height="13"/></picture> parameter. If <picture><source srcset="form_224_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_224.png" width="31" height="13"/></picture>, the method is explicit. Regardless of whether the method is implicit or explicit, a linear solve is required. This linear solve can be optimized, however, for the explicit case by lumping the mass matrix. This optimization can be invoked by running "Newmark Explicit d-Form" <a class="el" href="class_tempus_1_1_stepper.html" title="Thyra Base interface for time steppers.">Stepper</a> through the Piro::TempusSolver class.</p>
-<p>Newmark is second order accurate if <picture><source srcset="form_263_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma =  0.5$" src="form_263.png" width="41" height="11"/></picture>; otherwise it is first order accurate. Some additional properties about the Newmark scheme can be found <a href="http://opensees.berkeley.edu/wiki/index.php/Newmark_Method">here</a>.</p>
+<p>Newmark has two parameters: <picture><source srcset="form_168_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_168.png"/></picture> and <picture><source srcset="form_169_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma$" src="form_169.png"/></picture>, both of which need to be in the range <picture><source srcset="form_170_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$[0,1]$" src="form_170.png"/></picture>. Newmark can be an explicit or implicit method, depending on the value of the <picture><source srcset="form_168_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta$" src="form_168.png"/></picture> parameter. If <picture><source srcset="form_285_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_285.png"/></picture>, the method is explicit. Regardless of whether the method is implicit or explicit, a linear solve is required. This linear solve can be optimized, however, for the explicit case by lumping the mass matrix. This optimization can be invoked by running "Newmark Explicit d-Form" <a class="el" href="class_tempus_1_1_stepper.html" title="Thyra Base interface for time steppers.">Stepper</a> through the Piro::TempusSolver class.</p>
+<p>Newmark is second order accurate if <picture><source srcset="form_324_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma =  0.5$" src="form_324.png"/></picture>; otherwise it is first order accurate. Some additional properties about the Newmark scheme can be found <a href="http://opensees.berkeley.edu/wiki/index.php/Newmark_Method">here</a>.</p>
 <p>The governing equation solved by this stepper is    </p><p class="formulaDsp">
-<picture><source srcset="form_264_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[    \mathbf{M}\, \ddot{\mathbf{x}} + \mathbf{C}\, \dot{\mathbf{x}}
+<picture><source srcset="form_325_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[    \mathbf{M}\, \ddot{\mathbf{x}} + \mathbf{C}\, \dot{\mathbf{x}}
     + \mathbf{K}\, \mathbf{x} + \mathbf{F}(t) = 0
-\&zwj;]" src="form_264.png" width="156" height="14"/></picture>
+\&zwj;]" src="form_325.png"/></picture>
 </p>
-<p> For the A-form (i.e., solving for the acceleration, <picture><source srcset="form_257_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{a} = \ddot{\mathbf{x}}$" src="form_257.png" width="33" height="10"/></picture>), we have the following implicit ODE     </p><p class="formulaDsp">
-<picture><source srcset="form_265_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[       \mathbf{M}\, \mathbf{a} + \mathbf{C}\, \mathbf{v}
+<p> For the A-form (i.e., solving for the acceleration, <picture><source srcset="form_318_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{a} = \ddot{\mathbf{x}}$" src="form_318.png"/></picture>), we have the following implicit ODE     </p><p class="formulaDsp">
+<picture><source srcset="form_326_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[       \mathbf{M}\, \mathbf{a} + \mathbf{C}\, \mathbf{v}
      + \mathbf{K}\, \mathbf{d} + \mathbf{F}(t) =
        \mathbf{f}(\mathbf{d}, \mathbf{v}, \mathbf{a}, t) = 0
-\&zwj;]" src="form_265.png" width="231" height="14"/></picture>
+\&zwj;]" src="form_326.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_259_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{v} = \dot{\mathbf{x}}$" src="form_259.png" width="34" height="10"/></picture> and <picture><source srcset="form_260_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{d} = \mathbf{x}$" src="form_260.png" width="34" height="10"/></picture>.</p>
+<p> where <picture><source srcset="form_320_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{v} = \dot{\mathbf{x}}$" src="form_320.png"/></picture> and <picture><source srcset="form_321_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathbf{d} = \mathbf{x}$" src="form_321.png"/></picture>.</p>
 <p><b> Algorithm </b> The algorithm for the Newmark implicit A-form with predictors and correctors is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_266_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}    \parbox{5in}{
+<picture><source srcset="form_327_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}    \parbox{5in}{
     \rule{5in}{0.4pt} \\
     {\bf Algorithm} Newmark Implicit A-form \\
     \rule{5in}{0.4pt} \vspace{-15pt}
@@ -273,7 +273,7 @@ class Tempus::StepperNewmarkImplicitAForm&lt; Scalar &gt;</div><p>Newmark time s
     \end{enumerate}
     \vspace{-10pt} \rule{5in}{0.4pt}
     }
-\end{center}" src="form_266.png" width="451" height="215"/></picture>
+\end{center}" src="form_327.png"/></picture>
 </p>
 <p>The First-Same-As-Last (FSAL) principle is not needed with Newmark Implicit A-Form. The default is to set useFSAL=false, however useFSAL=true will also work but have no affect (i.e., no-op). </p>
 

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['newmark_5fimplicit_5faform_0',['NEWMARK_IMPLICIT_AFORM',['../class_tempus_1_1_wrapper_model_evaluator_second_order.html#a57c0456c2316dc3bde9b1ee13648979cae81b7396306ef8221807c6cb7374251f',1,'Tempus::WrapperModelEvaluatorSecondOrder']]],
-  ['newmark_5fimplicit_5fdform_1',['NEWMARK_IMPLICIT_DFORM',['../class_tempus_1_1_wrapper_model_evaluator_second_order.html#a57c0456c2316dc3bde9b1ee13648979caad954a453ab1dec70fc9bd8cd35105a1',1,'Tempus::WrapperModelEvaluatorSecondOrder']]]
+  ['jacobian_5fand_5fmass_0',['JACOBIAN_AND_MASS',['../namespace_tempus.html#a879a615b699d0cf3838b6b76eaad14a5a74ffba73f6dc7351ec4b6524f29da90c',1,'Tempus']]]
 ];

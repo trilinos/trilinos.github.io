@@ -1,14 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"_zoltan2___directory___impl_8hpp.html#a10589c2a02b39ea99bec6f9f3370dfe4":[20,0,1,0,1,3,4],
-"_zoltan2___directory___impl_8hpp.html#a1ba52f689b092582d477dbbf01b65661":[20,0,1,0,1,3,7],
-"_zoltan2___directory___impl_8hpp.html#a56bc1a844d62fb009a590f1247c4ed4f":[20,0,1,0,1,3,0],
-"_zoltan2___directory___impl_8hpp.html#a67662cf6b7094155ff9ee609a710a0d0":[20,0,1,0,1,3,5],
-"_zoltan2___directory___impl_8hpp.html#a79fa8135a9893bdd83214b7da7bd07bf":[20,0,1,0,1,3,1],
-"_zoltan2___directory___impl_8hpp.html#a818836bb5372a01187147f03f570c06d":[20,0,1,0,1,3,3],
-"_zoltan2___directory___impl_8hpp.html#ab731294cfa8bd1c343731e94e248674b":[20,0,1,0,1,3,6],
-"_zoltan2___directory___impl_8hpp.html#add645a73443cf3215974bcc992d129a0":[20,0,1,0,1,3,8],
-"_zoltan2___directory___impl_8hpp_source.html":[20,0,1,0,1,3],
 "_zoltan2___environment_8cpp.html":[20,0,1,0,2,1],
 "_zoltan2___environment_8cpp.html#a5808f03b52b44b2f150a6ff7477417d5":[20,0,1,0,2,1,0],
 "_zoltan2___environment_8cpp_source.html":[20,0,1,0,2,1],
@@ -249,5 +240,14 @@ var NAVTREEINDEX2 =
 "_zoltan2___tpetra_multi_vector_adapter_8hpp_source.html":[20,0,1,0,3,13],
 "_zoltan2___tpetra_row_graph_adapter_8hpp.html":[20,0,1,0,3,14],
 "_zoltan2___tpetra_row_graph_adapter_8hpp_source.html":[20,0,1,0,3,14],
-"_zoltan2___tpetra_row_matrix_adapter_8hpp.html":[20,0,1,0,3,15]
+"_zoltan2___tpetra_row_matrix_adapter_8hpp.html":[20,0,1,0,3,15],
+"_zoltan2___tpetra_row_matrix_adapter_8hpp_source.html":[20,0,1,0,3,15],
+"_zoltan2___typedefs_8hpp.html":[20,0,4,0,5,11],
+"_zoltan2___typedefs_8hpp.html#aa659651d9fb9ce11ae89521c42b3621c":[20,0,4,0,5,11,0],
+"_zoltan2___typedefs_8hpp.html#ae868d6db78969d79668cf2d93b0fe78f":[20,0,4,0,5,11,1],
+"_zoltan2___typedefs_8hpp_source.html":[20,0,4,0,5,11],
+"_zoltan2___util_8cpp.html":[20,0,1,0,7,18],
+"_zoltan2___util_8cpp_source.html":[20,0,1,0,7,18],
+"_zoltan2___util_8hpp.html":[20,0,1,0,7,19],
+"_zoltan2___util_8hpp_source.html":[20,0,1,0,7,19]
 };

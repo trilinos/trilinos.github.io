@@ -131,7 +131,7 @@ $(function() {
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="preprocessor">#else</span></div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> TEUCHOS_TEST_FOR_EXCEPTION(1 != 0,</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>     std::runtime_error,</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>     <span class="stringliteral">&quot;Amesos2_ShyLUBasker Exception: Do not have Kokkos enabled for ShyLUBasker&quot;</span>);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>     <span class="stringliteral">&quot;Amesos2::ShyLUBasker Exception: Do not have Kokkos enabled for ShyLUBasker&quot;</span>);</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>}</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
@@ -192,8 +192,8 @@ $(function() {
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        ShyLUbasker-&gt;Options.worker_threads = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>      }</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    ShyLUbasker-&gt;SetThreads(nthreads);</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    info = ShyLUbasker-&gt;SetThreads(nthreads);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    TEUCHOS_TEST_FOR_EXCEPTION(info != 0, std::runtime_error, <span class="stringliteral">&quot;Error in Amesos2::ShyLUBasker SetThreads&quot;</span>);</div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="comment">// NDE: Special case </span></div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="comment">// Rather than going through the Amesos2 machinery to convert the matrixA_ CRS pointer data to CCS and store in Teuchos::Arrays,</span></div>
@@ -241,7 +241,7 @@ $(function() {
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            <span class="keyword">true</span>); <span class="comment">// true = _crs_transpose_needed</span></div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>      }</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>      TEUCHOS_TEST_FOR_EXCEPTION(info != 0,</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>          std::runtime_error, <span class="stringliteral">&quot;Error in ShyLUBasker Symbolic&quot;</span>);</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>          std::runtime_error, <span class="stringliteral">&quot;Error in Amesos2::ShyLUBasker Symbolic&quot;</span>);</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    }</div>
 <div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keywordflow">else</span> </div>
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    { <span class="comment">//follow original code path if conditions not met</span></div>
@@ -266,7 +266,7 @@ $(function() {
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            sp_values);</div>
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      }</div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>      TEUCHOS_TEST_FOR_EXCEPTION(info != 0,</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>          std::runtime_error, <span class="stringliteral">&quot;Error in ShyLUBasker Symbolic&quot;</span>);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>          std::runtime_error, <span class="stringliteral">&quot;Error in Amesos2::ShyLUBasker Symbolic&quot;</span>);</div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    }</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>  } <span class="comment">// end if (this-&gt;root_)</span></div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>  <span class="comment">/*No symbolic factoriztion*/</span></div>
@@ -365,7 +365,7 @@ $(function() {
 <div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
 <div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>  <span class="comment">//global_size_type info_st = as&lt;global_size_type&gt;(info);</span></div>
 <div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>  TEUCHOS_TEST_FOR_EXCEPTION(info != 0,</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    std::runtime_error, <span class="stringliteral">&quot; ShyLUBasker::numericFactorization failed.&quot;</span>);</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    std::runtime_error, <span class="stringliteral">&quot; Amesos2::ShyLUBasker numericFactorization failed.&quot;</span>);</div>
 <div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span> </div>
 <div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>  <span class="keywordflow">return</span>(info);</div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>}</div>
@@ -452,10 +452,10 @@ $(function() {
 <div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span> </div>
 <div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>  TEUCHOS_TEST_FOR_EXCEPTION( ierr  &gt; 0,</div>
 <div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>      std::runtime_error,</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>      <span class="stringliteral">&quot;Encountered zero diag element at: &quot;</span> &lt;&lt; ierr);</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>      <span class="stringliteral">&quot;Amesos2::ShyLUBasker Solve encountered zero diag element at: &quot;</span> &lt;&lt; ierr);</div>
 <div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>  TEUCHOS_TEST_FOR_EXCEPTION( ierr == -1,</div>
 <div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>      std::runtime_error,</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>      <span class="stringliteral">&quot;Could not alloc needed working memory for solve&quot;</span> );</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>      <span class="stringliteral">&quot;Amesos2::ShyLUBasker Solve could not alloc needed working memory for solve&quot;</span> );</div>
 <div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>  {</div>
 <div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="preprocessor">#ifdef HAVE_AMESOS2_TIMERS</span></div>
 <div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    Teuchos::TimeMonitor redistTimer(this-&gt;<a class="code hl_variable" href="class_amesos2_1_1_solver_core.html#abaa9c227eaf73d536a2f2d88a68e3c51">timers_</a>.vecRedistTime_);</div>
@@ -806,7 +806,7 @@ $(function() {
 <div class="line"><a id="l00750" name="l00750"></a><span class="lineno">  750</span>    <span class="keywordflow">if</span> (use_gather || this-&gt;<a class="code hl_variable" href="class_amesos2_1_1_solver_core.html#a478e1ca58dc4467a815425e260069572">root_</a>) {</div>
 <div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span>      TEUCHOS_TEST_FOR_EXCEPTION( nnz_ret != as&lt;local_ordinal_type&gt;(this-&gt;<a class="code hl_variable" href="class_amesos2_1_1_solver_core.html#ac51085963777c197c8c8fb032bfd13da">globalNumNonZeros_</a>),</div>
 <div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>          std::runtime_error,</div>
-<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>          <span class="stringliteral">&quot;Amesos2_ShyLUBasker loadA_impl: Did not get the expected number of non-zero vals(&quot;</span></div>
+<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>          <span class="stringliteral">&quot;Amesos2::ShyLUBasker loadA_impl: Did not get the expected number of non-zero vals(&quot;</span></div>
 <div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>          +std::to_string(nnz_ret)+<span class="stringliteral">&quot; vs &quot;</span>+std::to_string(this-&gt;<a class="code hl_variable" href="class_amesos2_1_1_solver_core.html#ac51085963777c197c8c8fb032bfd13da">globalNumNonZeros_</a>)+<span class="stringliteral">&quot;)&quot;</span>);</div>
 <div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>    }</div>
 <div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>  } <span class="comment">//end alternative path </span></div>

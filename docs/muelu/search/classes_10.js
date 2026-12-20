@@ -22,7 +22,7 @@ var searchData=
   ['repartitionfactory_19',['RepartitionFactory',['../class_mue_lu_1_1_repartition_factory.html',1,'MueLu']]],
   ['repartitionheuristicfactory_20',['RepartitionHeuristicFactory',['../class_mue_lu_1_1_repartition_heuristic_factory.html',1,'MueLu']]],
   ['repartitioninterface_21',['RepartitionInterface',['../class_mue_lu_1_1_repartition_interface.html',1,'MueLu']]],
-  ['repartitionutilities_22',['RepartitionUtilities',['../struct_mue_lu_1_1_repartition_utilities.html',1,'MueLu']]],
+  ['repartitionutilities_22',['RepartitionUtilities',['../class_mue_lu_1_1_repartition_utilities.html',1,'MueLu']]],
   ['replicatepfactory_23',['ReplicatePFactory',['../class_mue_lu_1_1_replicate_p_factory.html',1,'MueLu']]],
   ['replicatepfactorytester_24',['ReplicatePFactoryTester',['../class_mue_lu_tests_1_1_replicate_p_factory_tester.html',1,'MueLuTests']]],
   ['rfromp_5for_5ftransp_25',['RfromP_Or_TransP',['../class_mue_lu_1_1_rfrom_p___or___trans_p.html',1,'MueLu']]],

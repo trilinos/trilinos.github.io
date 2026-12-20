@@ -245,7 +245,7 @@ Tangent (parameter sensitivity) </li>
 </div><!-- fragment --><p class="interli">However, Phalanx also implements the idea of a multidimensional array with optional compile time checking on rank accessors.</p>
 <div class="fragment"><div class="line">PHX::MDA::Layout&lt;Cell,QP,Dim,Dim&gt; layout(10,4,3,3);</div>
 <div class="line"><a class="code hl_class" href="class_p_h_x_1_1_m_d_field.html">PHX::MDField&lt;double,Cell,QP,Dim,Dim&gt;</a> stress(<span class="stringliteral">&quot;Stress&quot;</span>,layout);</div>
-<div class="ttc" id="aclass_p_h_x_1_1_m_d_field_html"><div class="ttname"><a href="class_p_h_x_1_1_m_d_field.html">PHX::MDField</a></div><div class="ttdef"><b>Definition</b> Phalanx_MDField.hpp:254</div></div>
+<div class="ttc" id="aclass_p_h_x_1_1_m_d_field_html"><div class="ttname"><a href="class_p_h_x_1_1_m_d_field.html">PHX::MDField</a></div><div class="ttdef"><b>Definition</b> Phalanx_MDField.hpp:247</div></div>
 </div><!-- fragment --><p class="interli">Here, the "Cell", "QP", and "Dim" objects are small structs that allow users to describe the ordinates associated with the multidimensional array.</p>
 <p class="interli">The benefits of using the multidimensional array are that (1) checking of the rank accessor at either compile time or runtime (runtime checking is only enabled for debug builds for efficiency) prevent coding errors and (2) the documentation of the ordinals is built into the code - no relying on comments that go out of date.</p>
 <p class="interli">The EnergyFlux example is reimplemented using the multidimensional array instead of the algebric types in the directory Trilinos/packages/phalanx/example/MultiDimensionalArray/.</p>
@@ -358,8 +358,8 @@ Step 3: Write the Traits Object</h1>
 <p>The basic class should derive from the <a class="el" href="struct_p_h_x_1_1_traits_base.html">PHX::TraitsBase</a> object.</p>
 <p><b> The Traits struct must define each of the following typedef members of the struct:</b></p>
 <ul>
-<li><b>EvalTypes</b> - an mpl::vector of user defined evaluation types. Each evaluation type must have a typedef member called ScalarT that provides the default scalar type. This is used to automate the building of evaluators for each evaluation type using the EvaluatorFactory.</li>
-<li><b>EvalToDataMap</b> - an mpl::map. The key is an evaluation type and the value is an mpl::vector of valid data types for that particular evaluation type.</li>
+<li><b>EvalTypes</b> - a <a class="el" href="struct_p_h_x_1_1mpl_1_1type__list.html">PHX::mpl::type_list</a> of user defined evaluation types. Each evaluation type must have a typedef member called ScalarT that provides the default scalar type. This is used to automate the building of evaluators for each evaluation type using the EvaluatorFactory.</li>
+<li><b>EvalToDataMap</b> - an mpl::map. The key is an evaluation type and the value is a <a class="el" href="struct_p_h_x_1_1mpl_1_1type__list.html">PHX::mpl::type_list</a> of valid data types for that particular evaluation type.</li>
 <li><b>Allocator</b> type - type that defines the allocator class to use to allocate the memory for data storage.</li>
 <li><b>SetupData</b> - A user defined type to be passed in to the postRegistrationSetup() call. Allows users to pass in arbitrary data to the evaluators during setup.</li>
 <li><b>EvalData</b> - A user defined type to be passed in to the evaluateFields() call. Allows users to pass in arbitrary data.</li>
@@ -373,7 +373,7 @@ A. Basic Class</h2>
 <div class="line">    .</div>
 <div class="line">    .</div>
 <div class="line">};</div>
-<div class="ttc" id="astruct_p_h_x_1_1_traits_base_html"><div class="ttname"><a href="struct_p_h_x_1_1_traits_base.html">PHX::TraitsBase</a></div><div class="ttdef"><b>Definition</b> Phalanx_Traits.hpp:25</div></div>
+<div class="ttc" id="astruct_p_h_x_1_1_traits_base_html"><div class="ttname"><a href="struct_p_h_x_1_1_traits_base.html">PHX::TraitsBase</a></div><div class="ttdef"><b>Definition</b> Phalanx_Traits.hpp:26</div></div>
 </div><!-- fragment --><p>Inside this struct we need to implement all the typedefs listed above. The example we will follow is in the file Traits.hpp in "phalanx/example/EnergyFlux" directory.</p>
 <h2 class="doxsection"><a class="anchor" id="td2"></a>
 B. EvalTypes</h2>
@@ -393,7 +393,7 @@ B. EvalTypes</h2>
 <div class="line">  <span class="comment">// ******************************************************************</span></div>
 <div class="line">  <span class="keyword">struct </span>Residual { <span class="keyword">typedef</span> RealType ScalarT; };</div>
 <div class="line">  <span class="keyword">struct </span>Jacobian { <span class="keyword">typedef</span> FadType ScalarT;  };</div>
-<div class="line">  <span class="keyword">typedef</span> Sacado::mpl::vector&lt;Residual, Jacobian&gt; EvalTypes;</div>
+<div class="line">  <span class="keyword">typedef</span> PHX::mpl::type_list&lt;Residual, Jacobian&gt; EvalTypes;</div>
 <div class="line"> </div>
 <div class="line">   .</div>
 <div class="line">   .</div>
@@ -406,19 +406,20 @@ C. EvaltoDataMap</h2>
 <div class="line"> .</div>
 <div class="line"> .</div>
 <div class="line"><span class="comment">// Residual (default scalar type is RealType)</span></div>
-<div class="line">typedef Sacado::mpl::vector&lt; RealType, </div>
-<div class="line">             MyVector&lt;RealType&gt;,</div>
-<div class="line">             MyTensor&lt;RealType&gt; </div>
+<div class="line">typedef <a class="code hl_struct" href="struct_p_h_x_1_1mpl_1_1type__list.html">PHX::mpl::type_list</a>&lt; RealType,</div>
+<div class="line">                MyVector&lt;RealType&gt;,</div>
+<div class="line">                MyTensor&lt;RealType&gt;</div>
 <div class="line">&gt; ResidualDataTypes;</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Jacobian (default scalar type is Fad&lt;double&gt;)</span></div>
-<div class="line"><span class="keyword">typedef</span> Sacado::mpl::vector&lt; FadType,</div>
-<div class="line">             MyVector&lt;FadType&gt;,</div>
-<div class="line">             MyTensor&lt;FadType&gt; </div>
+<div class="line"><span class="keyword">typedef</span> <a class="code hl_struct" href="struct_p_h_x_1_1mpl_1_1type__list.html">PHX::mpl::type_list</a>&lt; FadType,</div>
+<div class="line">                MyVector&lt;FadType&gt;,</div>
+<div class="line">                MyTensor&lt;FadType&gt;</div>
 <div class="line">&gt; JacobianDataTypes;</div>
 <div class="line"> .</div>
 <div class="line"> .</div>
 <div class="line"> .</div>
+<div class="ttc" id="astruct_p_h_x_1_1mpl_1_1type__list_html"><div class="ttname"><a href="struct_p_h_x_1_1mpl_1_1type__list.html">PHX::mpl::type_list</a></div><div class="ttdef"><b>Definition</b> Phalanx_TypeList.hpp:48</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="td4"></a>
 D. Allocator</h2>
 <p>Define the Allocator type to use. Phalanx comes with two allocators, but the user can write their own allocator class if these aren't sufficient. The Phalanx allocator classes are:</p><ul>
@@ -718,17 +719,17 @@ A.2 Using the Automated Factory</h3>
 <div class="line">  <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> id_feinterpolation = 3;</div>
 <div class="line">  <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">int</span> id_nonlinearsource = 4;</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">typedef</span> Sacado::mpl::vector&lt; Constant&lt;_,Traits&gt;,             <span class="comment">// 0</span></div>
-<div class="line">                   Density&lt;_,Traits&gt;,              <span class="comment">// 1</span></div>
-<div class="line">                   Fourier&lt;_,Traits&gt;,              <span class="comment">// 2</span></div>
-<div class="line">                   FEInterpolation&lt;_,Traits&gt;,      <span class="comment">// 3</span></div>
-<div class="line">                   NonlinearSource&lt;_,Traits&gt;       <span class="comment">// 4</span></div>
+<div class="line">  <span class="keyword">typedef</span> <a class="code hl_struct" href="struct_p_h_x_1_1mpl_1_1type__list.html">PHX::mpl::type_list&lt; Constant&lt;_,Traits&gt;</a>,             <span class="comment">// 0</span></div>
+<div class="line">                      Density&lt;_,Traits&gt;,              <span class="comment">// 1</span></div>
+<div class="line">                      Fourier&lt;_,Traits&gt;,              <span class="comment">// 2</span></div>
+<div class="line">                      FEInterpolation&lt;_,Traits&gt;,      <span class="comment">// 3</span></div>
+<div class="line">                      NonlinearSource&lt;_,Traits&gt;       <span class="comment">// 4</span></div>
 <div class="line">  &gt; EvaluatorTypes;</div>
 <div class="line"> </div>
 <div class="line">};</div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#endif</span></div>
-</div><!-- fragment --><p>Since the factory is built at compile time, we need to link a run-time choice to the compile-time list of object types. Thus the user must provide the static const int identifiers that are unique for each type that can be constructed. Users can ignore the "_" argument in the mpl vector. This is a placeholder argument that allows us to iterate over and instert each evaluation type into the factory traits.</p>
+</div><!-- fragment --><p>Since the factory is built at compile time, we need to link a run-time choice to the compile-time list of object types. Thus the user must provide the static const int identifiers that are unique for each type that can be constructed. Users can ignore the "_" argument in the type list. This is a placeholder argument that allows us to iterate over and instert each evaluation type into the factory traits.</p>
 <p>Now let's build the evaluators. The following code can be found in the Example.cpp file in the directory "phalanx/example/EnergyFlux". We create a ParameterList for each evaluator and call the factory constructor. Since we are using the factory, we need to specify the "Type" argument set to the integer of the corresponding Evaluator in the factory traits that we wish to build:</p>
 <div class="fragment"><div class="line">  RCP&lt;DataLayout&gt; qp = rcp(<span class="keyword">new</span> FlatLayout(<span class="stringliteral">&quot;QP&quot;</span>, 4));</div>
 <div class="line">  RCP&lt;DataLayout&gt; node = rcp(<span class="keyword">new</span> FlatLayout(<span class="stringliteral">&quot;NODE&quot;</span>, 4));</div>
@@ -807,7 +808,7 @@ A.2 Using the Automated Factory</h3>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// Register all Evaluators </span></div>
 <div class="line">  <a class="code hl_function" href="class_p_h_x_1_1_evaluator_factory.html#a5d65bdd33f120a3cbc9bf2aa82759daa">registerEvaluators</a>(evaluators, fm);</div>
-<div class="ttc" id="aclass_p_h_x_1_1_evaluator_factory_html_a5d65bdd33f120a3cbc9bf2aa82759daa"><div class="ttname"><a href="class_p_h_x_1_1_evaluator_factory.html#a5d65bdd33f120a3cbc9bf2aa82759daa">PHX::EvaluatorFactory::registerEvaluators</a></div><div class="ttdeci">void registerEvaluators(const Teuchos::RCP&lt; std::vector&lt; Teuchos::RCP&lt; PHX::Evaluator_TemplateManager&lt; Traits &gt; &gt; &gt; &gt; &amp;t, PHX::FieldManager&lt; Traits &gt; &amp;fm)</div><div class="ttdoc">Nonmember helper function for registering field evaluators for all scalar types that are built with t...</div><div class="ttdef"><b>Definition</b> Phalanx_Evaluator_Factory_Def.hpp:63</div></div>
+<div class="ttc" id="aclass_p_h_x_1_1_evaluator_factory_html_a5d65bdd33f120a3cbc9bf2aa82759daa"><div class="ttname"><a href="class_p_h_x_1_1_evaluator_factory.html#a5d65bdd33f120a3cbc9bf2aa82759daa">PHX::EvaluatorFactory::registerEvaluators</a></div><div class="ttdeci">void registerEvaluators(const Teuchos::RCP&lt; std::vector&lt; Teuchos::RCP&lt; PHX::Evaluator_TemplateManager&lt; Traits &gt; &gt; &gt; &gt; &amp;t, PHX::FieldManager&lt; Traits &gt; &amp;fm)</div><div class="ttdoc">Nonmember helper function for registering field evaluators for all scalar types that are built with t...</div><div class="ttdef"><b>Definition</b> Phalanx_Evaluator_Factory_Def.hpp:61</div></div>
 </div><!-- fragment --><p>The map "evaluators_to_build" has a key of type "std::string". This key is irrelevant to the execution of the code. It is an identifer that can help users debug code or search for a specific provider in the list. What you put in the key is for your own use.</p>
 <p>You are free to register evaluators until the time you call the method postRegistrationSetup() on the field manager. Once this is called, you can not register any more evaluators. You can make multiple registration calls to add more providers - there is no limit on the number of calls.</p>
 <h2 class="doxsection"><a class="anchor" id="fmd2"></a>

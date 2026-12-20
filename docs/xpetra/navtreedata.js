@@ -180,7 +180,7 @@ var NAVTREEINDEX =
 "class_teuchos_1_1_r_c_p.html#addd19618c28d1cbc6959f346cee07a7f",
 "class_teuchos_1_1_r_c_p.html#aec6708feb234d34aacc5b0626827058b",
 "class_teuchos_1_1_r_c_p.html#afd9ce82fd86820b298f9c3847d585708",
-"class_xpetra_1_1_blocked_crs_matrix.html#a3b352defffda899c0874c095acbb1449",
+"class_xpetra_1_1_blocked_crs_matrix.html#a3a240921334cb7c83a59769c6ff39f72",
 "class_xpetra_1_1_blocked_map.html#ab828c38fa230ce862dd38605324b48fd",
 "class_xpetra_1_1_blocked_vector.html#a6f42c43d8b24493d358431831801261f",
 "class_xpetra_1_1_crs_matrix.html#a072030112dad49c7e0515bcd141b1fb0",

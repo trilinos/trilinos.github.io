@@ -1,8 +1,6 @@
 var _graph_model_8cpp =
 [
     [ "simpleUser_t", "_graph_model_8cpp.html#abda88c010b2fd8d3fa6818191cde6c9a", null ],
-    [ "tcrsMatrix_t", "_graph_model_8cpp.html#a323b761863b2707aeb15be5fa5172a32", null ],
-    [ "tcrsGraph_t", "_graph_model_8cpp.html#ae35b05184d0002a479d8062db50992d1", null ],
     [ "tmap_t", "_graph_model_8cpp.html#ad6af8021484dbd6500e776fb09b6e2aa", null ],
     [ "simpleVAdapter_t", "_graph_model_8cpp.html#a4034da844aea678287dab4fa60be0dde", null ],
     [ "baseMAdapter_t", "_graph_model_8cpp.html#a4311c231bf009abcb13e75ffc7e736f3", null ],

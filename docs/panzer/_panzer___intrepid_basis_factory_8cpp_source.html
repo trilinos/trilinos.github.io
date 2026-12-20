@@ -323,62 +323,53 @@ $(function() {
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span><span class="preprocessor">      const std::string, int, const Teuchos::RCP&lt;const shards::CellTopology&gt; &amp;);</span></div>
 </div>
 <div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span><span class="preprocessor">#if defined(PHX_DEPRECATED_DEVICE_AS_EXECUTION_SPACE)</span></div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><span class="preprocessor">#define PANZER_INSTANTIATE_INTREPID2_BASIS(SPACE)                             \</span></div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span><span class="preprocessor">  PANZER_INSTANTIATE_INTREPID2_BASIS_FOR(SPACE::device_type)                  \</span></div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="preprocessor">  PANZER_INSTANTIATE_INTREPID2_BASIS_FOR(SPACE)</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="preprocessor">#else</span></div>
-<div class="foldopen" id="foldopen00272" data-start="" data-end="">
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno"><a class="line" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">  272</a></span><span class="preprocessor">#define PANZER_INSTANTIATE_INTREPID2_BASIS(SPACE)                             \</span></div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="preprocessor">  PANZER_INSTANTIATE_INTREPID2_BASIS_FOR(SPACE::device_type)</span></div>
+<div class="foldopen" id="foldopen00267" data-start="" data-end="">
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno"><a class="line" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">  267</a></span><span class="preprocessor">#define PANZER_INSTANTIATE_INTREPID2_BASIS(SPACE)                             \</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span><span class="preprocessor">  PANZER_INSTANTIATE_INTREPID2_BASIS_FOR(SPACE::device_type)</span></div>
 </div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_SERIAL)</span></div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::Serial)</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_SERIAL)</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::Serial)</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_OPENMP)</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::OpenMP)</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_THREADS)</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::Threads)</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_OPENMP)</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::OpenMP)</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_CUDA)</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::Cuda)</div>
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_THREADS)</span></div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::Threads)</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_HIP)</span></div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::HIP)</div>
 <div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_CUDA)</span></div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::Cuda)</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_SYCL)</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::SYCL)</div>
 <div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_HIP)</span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::HIP)</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="preprocessor">#if defined(KOKKOS_ENABLE_SYCL)</span></div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a>(Kokkos::SYCL)</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="comment">// The list above covers PHX::Device only while its memory space is its</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="comment">// execution space&#39;s own, which is what SPACE::device_type means.  A shared</span></div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="comment">// memory space breaks that: Kokkos::Device&lt;Cuda,CudaUVMSpace&gt; is not</span></div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="comment">// Kokkos::Device&lt;Cuda,CudaSpace&gt;, so PHX::Device needs its own instantiation.</span></div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="comment">//</span></div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="comment">// Phalanx computes PHX_MEMORY_SPACE_IS_NOT_EXECUTION_SPACE_MEMORY_SPACE for</span></div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span><span class="comment">// exactly this question, and because the memory space is always either the</span></div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><span class="comment">// execution space&#39;s own or Kokkos::SharedSpace, it is exact.  Not needed in</span></div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="comment">// the deprecated mode, where PHX::Device is an execution space and so already</span></div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span><span class="comment">// instantiated above.  The static_assert is a backstop: nothing should be able</span></div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="comment">// to reach it.</span></div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="preprocessor">#if defined(PHX_MEMORY_SPACE_IS_NOT_EXECUTION_SPACE_MEMORY_SPACE) &amp;&amp;          \</span></div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="preprocessor">    !defined(PHX_DEPRECATED_DEVICE_AS_EXECUTION_SPACE)</span></div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="keyword">static_assert</span>(!std::is_same&lt;PHX::MemorySpace,</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>                            PHX::ExecutionSpace::memory_space&gt;::value,</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>              <span class="stringliteral">&quot;panzer: PHX::Device would repeat one of the instantiations &quot;</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>              <span class="stringliteral">&quot;above.  Narrow the condition on this block -- the configured &quot;</span></div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>              <span class="stringliteral">&quot;memory space is the execution space&#39;s own, so PHX::Device is &quot;</span></div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>              <span class="stringliteral">&quot;already covered by its backend&#39;s SPACE::device_type.&quot;</span>);</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#a0ff92ccb2e9b442cd21e08e5b52f8316">PANZER_INSTANTIATE_INTREPID2_BASIS_FOR</a>(PHX::Device)</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="preprocessor">#undef PANZER_INSTANTIATE_INTREPID2_BASIS</span></div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="preprocessor">#undef PANZER_INSTANTIATE_INTREPID2_BASIS_FOR</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="comment">// The list above covers PHX::Device only while its memory space is its</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="comment">// execution space&#39;s own, which is what SPACE::device_type means.  A shared</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="comment">// memory space breaks that: Kokkos::Device&lt;Cuda,CudaUVMSpace&gt; is not</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="comment">// Kokkos::Device&lt;Cuda,CudaSpace&gt;, so PHX::Device needs its own instantiation.</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="comment">//</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="comment">// Phalanx computes PHX_MEMORY_SPACE_IS_NOT_EXECUTION_SPACE_MEMORY_SPACE for</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="comment">// exactly this question, and because the memory space is always either the</span></div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="comment">// execution space&#39;s own or Kokkos::SharedSpace, it is exact.  The</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="comment">// static_assert is a backstop: nothing should be able to reach it.</span></div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="preprocessor">#if defined(PHX_MEMORY_SPACE_IS_NOT_EXECUTION_SPACE_MEMORY_SPACE)</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="keyword">static_assert</span>(!std::is_same&lt;PHX::MemorySpace,</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>                            PHX::ExecutionSpace::memory_space&gt;::value,</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>              <span class="stringliteral">&quot;panzer: PHX::Device would repeat one of the instantiations &quot;</span></div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>              <span class="stringliteral">&quot;above.  Narrow the condition on this block -- the configured &quot;</span></div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>              <span class="stringliteral">&quot;memory space is the execution space&#39;s own, so PHX::Device is &quot;</span></div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>              <span class="stringliteral">&quot;already covered by its backend&#39;s SPACE::device_type.&quot;</span>);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><a class="code hl_define" href="_panzer___intrepid_basis_factory_8cpp.html#a0ff92ccb2e9b442cd21e08e5b52f8316">PANZER_INSTANTIATE_INTREPID2_BASIS_FOR</a>(PHX::Device)</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="preprocessor">#undef PANZER_INSTANTIATE_INTREPID2_BASIS</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#undef PANZER_INSTANTIATE_INTREPID2_BASIS_FOR</span></div>
 <div class="ttc" id="a_panzer___intrepid_basis_factory_8cpp_html_a0ff92ccb2e9b442cd21e08e5b52f8316"><div class="ttname"><a href="_panzer___intrepid_basis_factory_8cpp.html#a0ff92ccb2e9b442cd21e08e5b52f8316">PANZER_INSTANTIATE_INTREPID2_BASIS_FOR</a></div><div class="ttdeci">#define PANZER_INSTANTIATE_INTREPID2_BASIS_FOR(DEV)</div><div class="ttdef"><b>Definition</b> <a href="#l00259">Panzer_IntrepidBasisFactory.cpp:259</a></div></div>
-<div class="ttc" id="a_panzer___intrepid_basis_factory_8cpp_html_ab59818ed4839bb19d9c8337b3d674765"><div class="ttname"><a href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a></div><div class="ttdeci">#define PANZER_INSTANTIATE_INTREPID2_BASIS(SPACE)</div><div class="ttdef"><b>Definition</b> <a href="#l00272">Panzer_IntrepidBasisFactory.cpp:272</a></div></div>
+<div class="ttc" id="a_panzer___intrepid_basis_factory_8cpp_html_ab59818ed4839bb19d9c8337b3d674765"><div class="ttname"><a href="_panzer___intrepid_basis_factory_8cpp.html#ab59818ed4839bb19d9c8337b3d674765">PANZER_INSTANTIATE_INTREPID2_BASIS</a></div><div class="ttdeci">#define PANZER_INSTANTIATE_INTREPID2_BASIS(SPACE)</div><div class="ttdef"><b>Definition</b> <a href="#l00267">Panzer_IntrepidBasisFactory.cpp:267</a></div></div>
 <div class="ttc" id="a_panzer___intrepid_basis_factory_8hpp_html"><div class="ttname"><a href="_panzer___intrepid_basis_factory_8hpp.html">Panzer_IntrepidBasisFactory.hpp</a></div></div>
 <div class="ttc" id="anamespacepanzer_html"><div class="ttname"><a href="namespacepanzer.html">panzer</a></div><div class="ttdoc">Computes .</div><div class="ttdef"><b>Definition</b> <a href="_panzer___basis_values___evaluator__decl_8hpp_source.html#l00022">Panzer_BasisValues_Evaluator_decl.hpp:22</a></div></div>
 <div class="ttc" id="anamespacepanzer_html_ada7be0bd512626a5eab692c827ed385b"><div class="ttname"><a href="namespacepanzer.html#ada7be0bd512626a5eab692c827ed385b">panzer::createIntrepid2Basis</a></div><div class="ttdeci">Teuchos::RCP&lt; Intrepid2::Basis&lt; DeviceType, OutputValueType, PointValueType &gt; &gt; createIntrepid2Basis(const std::string basis_type, int basis_order, const shards::CellTopology &amp;cell_topology)</div><div class="ttdoc">Creates an Intrepid2::Basis object given the basis, order and cell topology.</div><div class="ttdef"><b>Definition</b> <a href="#l00071">Panzer_IntrepidBasisFactory.cpp:71</a></div></div>

@@ -7,5 +7,5 @@ var searchData=
   ['step_202_3a_20implement_20objective_20function_20interface_4',['Step 2: Implement objective function interface.',['../index.html#objective_qs_sec',1,'']]],
   ['step_203_3a_20choose_20optimization_20algorithm_5',['Step 3: Choose optimization algorithm.',['../index.html#step_qs_sec',1,'']]],
   ['step_204_3a_20run_20algorithm_6',['Step 4: Run algorithm.',['../index.html#run_qs_sec',1,'']]],
-  ['subscript_20i_7',['subscript i',['../classROL_1_1InteriorPoint_1_1PrimalDualResidual.html#autotoc_md153',1,'z - Lagrange multiplier for the inequality constraint (here subscript i)'],['../classROL_1_1InteriorPoint_1_1PrimalDualResidual.html#autotoc_md157',1,'z - Lagrange multiplier for the inequality constraint (here subscript i)']]]
+  ['subscript_20i_7',['z - Lagrange multiplier for the inequality constraint (here subscript i)',['../classROL_1_1InteriorPoint_1_1PrimalDualResidual.html#autotoc_md153',1,'']]]
 ];

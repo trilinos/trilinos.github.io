@@ -321,82 +321,81 @@ $(function(){initNavTree('_bug9500_8cpp_source.html','',''); });
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>  }</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>  <span class="comment">// Input matrix -- built in Constructor</span></div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  <span class="keywordtype">bool</span> symmetric;               <span class="comment">// User can specify whether matrix is symmetric</span></div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>  Teuchos::RCP&lt;matrix_t&gt; JBlock;   <span class="comment">// has Trilinos default domain and range maps</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>  Teuchos::RCP&lt;matrix_t&gt; JCyclic;  <span class="comment">// has cyclic domain and range maps</span></div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>};</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  Teuchos::RCP&lt;matrix_t&gt; JBlock;   <span class="comment">// has Trilinos default domain and range maps</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>  Teuchos::RCP&lt;matrix_t&gt; JCyclic;  <span class="comment">// has cyclic domain and range maps</span></div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>};</div>
 </div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span></div>
-<div class="foldopen" id="foldopen00236" data-start="{" data-end="}">
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">  236</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(<span class="keyword">const</span> Teuchos::RCP&lt;<span class="keyword">const</span> Teuchos::Comm&lt;int&gt; &gt; &amp;comm, <span class="keywordtype">int</span> multiple)</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>{</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>  <span class="keywordtype">bool</span> ok = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>  <span class="keywordtype">int</span> ierr = 0;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>  <a class="code hl_class" href="class_colorer_test.html">ColorerTest</a> testColorer(comm, multiple);</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>  <span class="comment">// Set parameters and compute coloring</span></div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  {</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    Teuchos::ParameterList coloring_params;</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    std::string matrixType = <span class="stringliteral">&quot;Jacobian&quot;</span>;</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordtype">bool</span> symmetrize = <span class="keyword">true</span>;  <span class="comment">// Zoltan&#39;s TRANSPOSE symmetrization, if needed</span></div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    coloring_params.set(<span class="stringliteral">&quot;MatrixType&quot;</span>, matrixType);</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    coloring_params.set(<span class="stringliteral">&quot;symmetrize&quot;</span>, symmetrize);</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    ok = testColorer.<a class="code hl_function" href="class_colorer_test.html#a74f0a1a9ab69ff1d06ffb2c24771cb77">run</a>(<span class="stringliteral">&quot;Test One&quot;</span>, coloring_params);</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    <span class="keywordflow">if</span> (!ok) ierr++;</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>  }</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span> </div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>  {</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    Teuchos::ParameterList coloring_params;</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    std::string matrixType = <span class="stringliteral">&quot;Jacobian&quot;</span>;</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordtype">bool</span> symmetrize = <span class="keyword">false</span>;  <span class="comment">// colorer&#39;s BIPARTITE symmetrization, if needed</span></div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    coloring_params.set(<span class="stringliteral">&quot;MatrixType&quot;</span>, matrixType);</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    coloring_params.set(<span class="stringliteral">&quot;symmetrize&quot;</span>, symmetrize);</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    ok = testColorer.<a class="code hl_function" href="class_colorer_test.html#a74f0a1a9ab69ff1d06ffb2c24771cb77">run</a>(<span class="stringliteral">&quot;Test Two&quot;</span>, coloring_params);</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keywordflow">if</span> (!ok) ierr++;</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>  }</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span> </div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>  {</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    Teuchos::ParameterList coloring_params;</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    std::string matrixType = <span class="stringliteral">&quot;Jacobian&quot;</span>;</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    coloring_params.set(<span class="stringliteral">&quot;MatrixType&quot;</span>, matrixType);</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    ok = testColorer.<a class="code hl_function" href="class_colorer_test.html#a74f0a1a9ab69ff1d06ffb2c24771cb77">run</a>(<span class="stringliteral">&quot;Test Three&quot;</span>, coloring_params);</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keywordflow">if</span> (!ok) ierr++;</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>  }</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>  <span class="keywordflow">return</span> ierr;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>}</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="foldopen" id="foldopen00235" data-start="{" data-end="}">
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">  235</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(<span class="keyword">const</span> Teuchos::RCP&lt;<span class="keyword">const</span> Teuchos::Comm&lt;int&gt; &gt; &amp;comm, <span class="keywordtype">int</span> multiple)</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>{</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>  <span class="keywordtype">bool</span> ok = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>  <span class="keywordtype">int</span> ierr = 0;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>  <a class="code hl_class" href="class_colorer_test.html">ColorerTest</a> testColorer(comm, multiple);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>  <span class="comment">// Set parameters and compute coloring</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>  {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    Teuchos::ParameterList coloring_params;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    std::string matrixType = <span class="stringliteral">&quot;Jacobian&quot;</span>;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordtype">bool</span> symmetrize = <span class="keyword">true</span>;  <span class="comment">// Zoltan&#39;s TRANSPOSE symmetrization, if needed</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    coloring_params.set(<span class="stringliteral">&quot;MatrixType&quot;</span>, matrixType);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    coloring_params.set(<span class="stringliteral">&quot;symmetrize&quot;</span>, symmetrize);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    ok = testColorer.<a class="code hl_function" href="class_colorer_test.html#a74f0a1a9ab69ff1d06ffb2c24771cb77">run</a>(<span class="stringliteral">&quot;Test One&quot;</span>, coloring_params);</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <span class="keywordflow">if</span> (!ok) ierr++;</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>  }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span> </div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>  {</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    Teuchos::ParameterList coloring_params;</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    std::string matrixType = <span class="stringliteral">&quot;Jacobian&quot;</span>;</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="keywordtype">bool</span> symmetrize = <span class="keyword">false</span>;  <span class="comment">// colorer&#39;s BIPARTITE symmetrization, if needed</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    coloring_params.set(<span class="stringliteral">&quot;MatrixType&quot;</span>, matrixType);</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    coloring_params.set(<span class="stringliteral">&quot;symmetrize&quot;</span>, symmetrize);</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    ok = testColorer.<a class="code hl_function" href="class_colorer_test.html#a74f0a1a9ab69ff1d06ffb2c24771cb77">run</a>(<span class="stringliteral">&quot;Test Two&quot;</span>, coloring_params);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordflow">if</span> (!ok) ierr++;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>  }</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>  {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    Teuchos::ParameterList coloring_params;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    std::string matrixType = <span class="stringliteral">&quot;Jacobian&quot;</span>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span> </div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    coloring_params.set(<span class="stringliteral">&quot;MatrixType&quot;</span>, matrixType);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    ok = testColorer.<a class="code hl_function" href="class_colorer_test.html#a74f0a1a9ab69ff1d06ffb2c24771cb77">run</a>(<span class="stringliteral">&quot;Test Three&quot;</span>, coloring_params);</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">if</span> (!ok) ierr++;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>  }</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>  <span class="keywordflow">return</span> ierr;</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>}</div>
 </div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span></div>
-<div class="foldopen" id="foldopen00281" data-start="{" data-end="}">
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="_bug9500_8cpp.html#ae4576b17f6e4cde8b8248276ee002915">  281</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="absdefinitiontest_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> narg, <span class="keywordtype">char</span> **arg)</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>{</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>  Tpetra::ScopeGuard scope(&amp;narg, &amp;arg);</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>  Teuchos::RCP&lt;const Teuchos::Comm&lt;int&gt; &gt; comm = Tpetra::getDefaultComm();</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>  <span class="keywordtype">int</span> ierr = 0;</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>  ierr += <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(comm, 1);  <span class="comment">// Contiguous row map</span></div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>  ierr += <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(comm, 2);  <span class="comment">// Non-contiguous row map -- </span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>                               <span class="comment">// only even-numbered indices</span></div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>  ierr += <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(comm, 5);  <span class="comment">// Indices spaced wider than rows/proc</span></div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  <span class="keywordtype">int</span> gerr;</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>  Teuchos::reduceAll&lt;int, int&gt;(*comm, Teuchos::REDUCE_SUM, 1, &amp;ierr, &amp;gerr);</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>  <span class="keywordflow">if</span> (comm-&gt;getRank() == 0) {</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordflow">if</span> (gerr == 0)</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>      std::cout &lt;&lt; <span class="stringliteral">&quot;TEST PASSED&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>      std::cout &lt;&lt; <span class="stringliteral">&quot;TEST FAILED&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>  }</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>}</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span></div>
+<div class="foldopen" id="foldopen00280" data-start="{" data-end="}">
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno"><a class="line" href="_bug9500_8cpp.html#ae4576b17f6e4cde8b8248276ee002915">  280</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="absdefinitiontest_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> narg, <span class="keywordtype">char</span> **arg)</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>{</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>  Tpetra::ScopeGuard scope(&amp;narg, &amp;arg);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>  Teuchos::RCP&lt;const Teuchos::Comm&lt;int&gt; &gt; comm = Tpetra::getDefaultComm();</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>  <span class="keywordtype">int</span> ierr = 0;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>  ierr += <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(comm, 1);  <span class="comment">// Contiguous row map</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>  ierr += <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(comm, 2);  <span class="comment">// Non-contiguous row map -- </span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>                               <span class="comment">// only even-numbered indices</span></div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>  ierr += <a class="code hl_function" href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a>(comm, 5);  <span class="comment">// Indices spaced wider than rows/proc</span></div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>  <span class="keywordtype">int</span> gerr;</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  Teuchos::reduceAll&lt;int, int&gt;(*comm, Teuchos::REDUCE_SUM, 1, &amp;ierr, &amp;gerr);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>  <span class="keywordflow">if</span> (comm-&gt;getRank() == 0) {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordflow">if</span> (gerr == 0)</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>      std::cout &lt;&lt; <span class="stringliteral">&quot;TEST PASSED&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>      std::cout &lt;&lt; <span class="stringliteral">&quot;TEST FAILED&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>  }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>}</div>
 </div>
-<div class="ttc" id="a_bug9500_8cpp_html_ae769e97c1f3bf702cbaf775f20a09d73"><div class="ttname"><a href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a></div><div class="ttdeci">int doTheTest(const Teuchos::RCP&lt; const Teuchos::Comm&lt; int &gt; &gt; &amp;comm, int multiple)</div><div class="ttdef"><b>Definition</b> <a href="#l00236">Bug9500.cpp:236</a></div></div>
+<div class="ttc" id="a_bug9500_8cpp_html_ae769e97c1f3bf702cbaf775f20a09d73"><div class="ttname"><a href="_bug9500_8cpp.html#ae769e97c1f3bf702cbaf775f20a09d73">doTheTest</a></div><div class="ttdeci">int doTheTest(const Teuchos::RCP&lt; const Teuchos::Comm&lt; int &gt; &gt; &amp;comm, int multiple)</div><div class="ttdef"><b>Definition</b> <a href="#l00235">Bug9500.cpp:235</a></div></div>
 <div class="ttc" id="a_zoltan2___test_helpers_8hpp_html"><div class="ttname"><a href="_zoltan2___test_helpers_8hpp.html">Zoltan2_TestHelpers.hpp</a></div><div class="ttdoc">common code used by tests</div></div>
 <div class="ttc" id="a_zoltan2___test_helpers_8hpp_html_a0a40fc8a2aa8ef5b756a59a2ad9be2e1"><div class="ttname"><a href="_zoltan2___test_helpers_8hpp.html#a0a40fc8a2aa8ef5b756a59a2ad9be2e1">zscalar_t</a></div><div class="ttdeci">float zscalar_t</div><div class="ttdef"><b>Definition</b> <a href="_zoltan2___test_helpers_8hpp_source.html#l00077">Zoltan2_TestHelpers.hpp:77</a></div></div>
 <div class="ttc" id="a_zoltan2___tpetra_crs_colorer_8hpp_html"><div class="ttname"><a href="_zoltan2___tpetra_crs_colorer_8hpp.html">Zoltan2_TpetraCrsColorer.hpp</a></div></div>

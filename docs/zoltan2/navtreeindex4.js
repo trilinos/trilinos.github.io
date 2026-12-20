@@ -1,14 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"class_geometric_gen_1_1_coordinate_grid_distribution.html#af84818026b020968519bbdd610054186":[19,0,0,14,14],
-"class_geometric_gen_1_1_coordinate_grid_distribution.html#af9da5dac1542f98b7a37a716edf736f2":[18,0,1,14,5],
-"class_geometric_gen_1_1_coordinate_grid_distribution.html#af9da5dac1542f98b7a37a716edf736f2":[19,0,0,14,5],
-"class_geometric_gen_1_1_coordinate_normal_distribution.html":[18,0,1,12],
-"class_geometric_gen_1_1_coordinate_normal_distribution.html":[19,0,0,12],
-"class_geometric_gen_1_1_coordinate_normal_distribution.html#a04268942fb552fa60011a1ec013a6c66":[18,0,1,12,6],
-"class_geometric_gen_1_1_coordinate_normal_distribution.html#a04268942fb552fa60011a1ec013a6c66":[19,0,0,12,6],
-"class_geometric_gen_1_1_coordinate_normal_distribution.html#a1ede326ca0bcbf8dfc49e132f4c2ff1e":[18,0,1,12,3],
-"class_geometric_gen_1_1_coordinate_normal_distribution.html#a1ede326ca0bcbf8dfc49e132f4c2ff1e":[19,0,0,12,3],
 "class_geometric_gen_1_1_coordinate_normal_distribution.html#a276d90357a5d21ea1086425cd9657a67":[18,0,1,12,8],
 "class_geometric_gen_1_1_coordinate_normal_distribution.html#a276d90357a5d21ea1086425cd9657a67":[19,0,0,12,8],
 "class_geometric_gen_1_1_coordinate_normal_distribution.html#a47717033353853c3c2cf4d76dfceab73":[18,0,1,12,5],
@@ -249,5 +240,14 @@ var NAVTREEINDEX4 =
 "class_old_school_vector_adapter_strided.html#ab6ab5d3330ed6cb978074bda19b0175c":[19,0,26,6],
 "class_old_school_vector_adapter_strided.html#abb229110035bf08859283d13909f41c6":[19,0,26,2],
 "class_old_school_vector_adapter_strided.html#acc9e100543a27910c50a3ea52daf3c2f":[19,0,26,0],
-"class_some_bad_type.html":[19,0,27]
+"class_some_bad_type.html":[19,0,27],
+"class_some_bad_type.html#ae7bb253e948cebfb384b237adf94c792":[19,0,27,0],
+"class_strided_data.html":[19,0,28],
+"class_strided_data.html#a06b33f79816e590949d389a607576f0d":[19,0,28,6],
+"class_strided_data.html#a09c9d3210fc9e8e4437ab3c55a76a129":[19,0,28,0],
+"class_strided_data.html#a13ab1ee35a4ffdc44bae5344dc2e9234":[19,0,28,7],
+"class_strided_data.html#a14586e65d4fee3fa3e12bbb1ac1419ff":[19,0,28,4],
+"class_strided_data.html#a83445b4c57f46362d6ea049378232f1a":[19,0,28,3],
+"class_strided_data.html#ab0741a2f623815a51e89e6a200649b06":[19,0,28,5],
+"class_strided_data.html#ac668ce2f97e3deb35153a6135567511f":[19,0,28,2]
 };

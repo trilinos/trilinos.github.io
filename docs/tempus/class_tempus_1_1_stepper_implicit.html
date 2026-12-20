@@ -216,25 +216,25 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperImplicit&lt; Scalar &gt;</div><p><a class="el" href="namespace_thyra.html">Thyra</a> Base interface for implicit time steppers. </p>
 <p>For first-order ODEs, we can write the implicit ODE as   </p><p class="formulaDsp">
-<picture><source srcset="form_207_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \mathcal{F}(\dot{x}_n,x_n,t_n) = 0
-\&zwj;]" src="form_207.png" width="94" height="14"/></picture>
+<picture><source srcset="form_269_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \mathcal{F}(\dot{x}_n,x_n,t_n) = 0
+\&zwj;]" src="form_269.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_29_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_29.png" width="14" height="9"/></picture> is the solution vector, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png" width="8" height="9"/></picture> is the time derivative, <picture><source srcset="form_27_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_n$" src="form_27.png" width="11" height="11"/></picture> is the time and <picture><source srcset="form_12_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$n$" src="form_12.png" width="9" height="6"/></picture> indicates the <picture><source srcset="form_208_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$n^{th}$" src="form_208.png" width="18" height="11"/></picture> time level. Note that <picture><source srcset="form_209_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_n$" src="form_209.png" width="14" height="11"/></picture> is different for each time stepper and is a function of other solution states, e.g., for Backward Euler,   </p><p class="formulaDsp">
-<picture><source srcset="form_210_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t}
-\&zwj;]" src="form_210.png" width="113" height="24"/></picture>
+<p> where <picture><source srcset="form_71_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_71.png"/></picture> is the solution vector, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png"/></picture> is the time derivative, <picture><source srcset="form_69_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_n$" src="form_69.png"/></picture> is the time and <picture><source srcset="form_55_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$n$" src="form_55.png"/></picture> indicates the <picture><source srcset="form_270_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$n^{th}$" src="form_270.png"/></picture> time level. Note that <picture><source srcset="form_271_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_n$" src="form_271.png"/></picture> is different for each time stepper and is a function of other solution states, e.g., for Backward Euler,   </p><p class="formulaDsp">
+<picture><source srcset="form_272_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t}
+\&zwj;]" src="form_272.png"/></picture>
 </p>
 <p><b> Defining the Iteration Matrix</b></p>
-<p>Often we use Newton's method or one of its variations to solve for <picture><source srcset="form_29_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_29.png" width="14" height="9"/></picture>, such as        </p><p class="formulaDsp">
-<picture><source srcset="form_211_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \left[
+<p>Often we use Newton's method or one of its variations to solve for <picture><source srcset="form_71_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_71.png"/></picture>, such as        </p><p class="formulaDsp">
+<picture><source srcset="form_273_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \left[
   \frac{\partial}{\partial x_n}
   \left(
     \mathcal{F}(\dot{x}_n,x_n,t_n)
   \right)
   \right] \Delta x_n^\nu = - \mathcal{F}(\dot{x}_n^\nu,x_n^\nu,t_n)
-\&zwj;]" src="form_211.png" width="239" height="31"/></picture>
+\&zwj;]" src="form_273.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_212_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta x_n^\nu = x_n^{\nu+1} - x_n^\nu$" src="form_212.png" width="95" height="15"/></picture> and <picture><source srcset="form_213_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\nu$" src="form_213.png" width="6" height="6"/></picture> is the iteration index. Using the chain rule for a function with multiple variables, we can write               </p><p class="formulaDsp">
-<picture><source srcset="form_214_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \left[
+<p> where <picture><source srcset="form_274_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta x_n^\nu = x_n^{\nu+1} - x_n^\nu$" src="form_274.png"/></picture> and <picture><source srcset="form_275_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\nu$" src="form_275.png"/></picture> is the iteration index. Using the chain rule for a function with multiple variables, we can write               </p><p class="formulaDsp">
+<picture><source srcset="form_276_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \left[
   \frac{\partial \dot{x}_n(x_n) }{\partial x_n}
   \frac{\partial}{\partial \dot{x}_n}
   \left(
@@ -247,107 +247,107 @@ class Tempus::StepperImplicit&lt; Scalar &gt;</div><p><a class="el" href="namesp
     \mathcal{F}(\dot{x}_n,x_n,t_n)
   \right)
   \right] \Delta x_n^\nu = - \mathcal{F}(\dot{x}_n^\nu,x_n^\nu,t_n)
-\&zwj;]" src="form_214.png" width="431" height="31"/></picture>
+\&zwj;]" src="form_276.png"/></picture>
 </p>
-<p> Defining the iteration matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>, we have   </p><p class="formulaDsp">
-<picture><source srcset="form_215_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W \Delta x_n^\nu = - \mathcal{F}(\dot{x}_n^\nu,x_n^\nu,t_n)
-\&zwj;]" src="form_215.png" width="134" height="14"/></picture>
+<p> Defining the iteration matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>, we have   </p><p class="formulaDsp">
+<picture><source srcset="form_277_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W \Delta x_n^\nu = - \mathcal{F}(\dot{x}_n^\nu,x_n^\nu,t_n)
+\&zwj;]" src="form_277.png"/></picture>
 </p>
-<p> using <picture><source srcset="form_216_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n = \mathcal{F}(\dot{x}_n,x_n,t_n)$" src="form_216.png" width="103" height="14"/></picture>, where    </p><p class="formulaDsp">
-<picture><source srcset="form_217_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
+<p> using <picture><source srcset="form_278_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n = \mathcal{F}(\dot{x}_n,x_n,t_n)$" src="form_278.png"/></picture>, where    </p><p class="formulaDsp">
+<picture><source srcset="form_279_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
     + \beta  \frac{\partial \mathcal{F}_n}{\partial x_n}
-\&zwj;]" src="form_217.png" width="113" height="29"/></picture>
+\&zwj;]" src="form_279.png"/></picture>
 </p>
 <p> and   </p><p class="formulaDsp">
-<picture><source srcset="form_218_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W = \alpha M + \beta J
-\&zwj;]" src="form_218.png" width="83" height="13"/></picture>
+<picture><source srcset="form_280_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W = \alpha M + \beta J
+\&zwj;]" src="form_280.png"/></picture>
 </p>
 <p> where         </p><p class="formulaDsp">
-<picture><source srcset="form_219_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n},
+<picture><source srcset="form_281_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n},
   \quad \quad
   \beta \equiv \frac{\partial x_n}{\partial x_n} = 1,
   \quad \quad
   M = \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n},
   \quad \quad
   J = \frac{\partial \mathcal{F}_n}{\partial x_n}
-\&zwj;]" src="form_219.png" width="341" height="30"/></picture>
+\&zwj;]" src="form_281.png"/></picture>
 </p>
-<p> and <picture><source srcset="form_14_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_14.png" width="14" height="10"/></picture> is the mass matrix and <picture><source srcset="form_220_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_220.png" width="8" height="10"/></picture> is the Jacobian.</p>
-<p>Note that sometimes it is helpful to set <picture><source srcset="form_221_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha=0$" src="form_221.png" width="30" height="9"/></picture> and <picture><source srcset="form_222_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 1$" src="form_222.png" width="31" height="13"/></picture> to obtain the Jacobian, <picture><source srcset="form_220_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_220.png" width="8" height="10"/></picture>, from the iteration matrix (i.e., ModelEvaluator), or set <picture><source srcset="form_223_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha=1$" src="form_223.png" width="30" height="9"/></picture> and <picture><source srcset="form_224_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_224.png" width="31" height="13"/></picture> to obtain the mass matrix, <picture><source srcset="form_14_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_14.png" width="14" height="10"/></picture>, from the iteration matrix (i.e., the ModelEvaluator).</p>
+<p> and <picture><source srcset="form_11_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_11.png"/></picture> is the mass matrix and <picture><source srcset="form_282_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_282.png"/></picture> is the Jacobian.</p>
+<p>Note that sometimes it is helpful to set <picture><source srcset="form_155_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha=0$" src="form_155.png"/></picture> and <picture><source srcset="form_283_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 1$" src="form_283.png"/></picture> to obtain the Jacobian, <picture><source srcset="form_282_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_282.png"/></picture>, from the iteration matrix (i.e., ModelEvaluator), or set <picture><source srcset="form_284_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha=1$" src="form_284.png"/></picture> and <picture><source srcset="form_285_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = 0$" src="form_285.png"/></picture> to obtain the mass matrix, <picture><source srcset="form_11_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_11.png"/></picture>, from the iteration matrix (i.e., the ModelEvaluator).</p>
 <p>As a concrete example, the time derivative for Backward Euler is   </p><p class="formulaDsp">
-<picture><source srcset="form_210_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t}
-\&zwj;]" src="form_210.png" width="113" height="24"/></picture>
+<picture><source srcset="form_272_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t}
+\&zwj;]" src="form_272.png"/></picture>
 </p>
 <p> thus      </p><p class="formulaDsp">
-<picture><source srcset="form_225_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}
+<picture><source srcset="form_286_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}
          = \frac{1}{\Delta t}
   \quad \quad
   \beta \equiv \frac{\partial x_n}{\partial x_n} = 1
-\&zwj;]" src="form_225.png" width="204" height="30"/></picture>
+\&zwj;]" src="form_286.png"/></picture>
 </p>
 <p> and the iteration matrix for Backward Euler is    </p><p class="formulaDsp">
-<picture><source srcset="form_226_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W = \frac{1}{\Delta t} \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
+<picture><source srcset="form_287_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W = \frac{1}{\Delta t} \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
     + \frac{\partial \mathcal{F}_n}{\partial x_n}
-\&zwj;]" src="form_226.png" width="114" height="29"/></picture>
+\&zwj;]" src="form_287.png"/></picture>
 </p>
-<p><b> Dangers of multiplying through by <picture><source srcset="form_54_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_54.png" width="15" height="10"/></picture>. </b> In some time-integration schemes, the application might want to multiply the governing equations by the time-step size, <picture><source srcset="form_54_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_54.png" width="15" height="10"/></picture>, for scaling or other reasons. Here we illustrate what that means and the complications that follow from it.</p>
-<p>Starting with a simple implicit ODE and multiplying through by <picture><source srcset="form_54_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_54.png" width="15" height="10"/></picture>, we have   </p><p class="formulaDsp">
-<picture><source srcset="form_227_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \mathcal{F}_n = \Delta t \dot{x}_n - \Delta t \bar{f}(x_n,t_n) = 0
-\&zwj;]" src="form_227.png" width="163" height="15"/></picture>
+<p><b> Dangers of multiplying through by <picture><source srcset="form_96_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_96.png"/></picture>. </b> In some time-integration schemes, the application might want to multiply the governing equations by the time-step size, <picture><source srcset="form_96_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_96.png"/></picture>, for scaling or other reasons. Here we illustrate what that means and the complications that follow from it.</p>
+<p>Starting with a simple implicit ODE and multiplying through by <picture><source srcset="form_96_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_96.png"/></picture>, we have   </p><p class="formulaDsp">
+<picture><source srcset="form_288_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \mathcal{F}_n = \Delta t \dot{x}_n - \Delta t \bar{f}(x_n,t_n) = 0
+\&zwj;]" src="form_288.png"/></picture>
 </p>
 <p> For the Backward Euler stepper, we recall from above that        </p><p class="formulaDsp">
-<picture><source srcset="form_228_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t}
+<picture><source srcset="form_289_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t}
   \quad\quad
   \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}
          = \frac{1}{\Delta t}
   \quad \quad
   \beta \equiv \frac{\partial x_n}{\partial x_n} = 1
-\&zwj;]" src="form_228.png" width="341" height="30"/></picture>
+\&zwj;]" src="form_289.png"/></picture>
 </p>
-<p> and we can find for our simple implicit ODE, <picture><source srcset="form_229_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n$" src="form_229.png" width="16" height="13"/></picture>,      </p><p class="formulaDsp">
-<picture><source srcset="form_230_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  M = \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n} = \Delta t,
+<p> and we can find for our simple implicit ODE, <picture><source srcset="form_290_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n$" src="form_290.png"/></picture>,      </p><p class="formulaDsp">
+<picture><source srcset="form_291_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  M = \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n} = \Delta t,
   \quad \quad
   J = \frac{\partial \mathcal{F}_n}{\partial x_n}
     = -\Delta t \frac{\partial \bar{f}_n}{\partial x_n}
-\&zwj;]" src="form_230.png" width="234" height="31"/></picture>
+\&zwj;]" src="form_291.png"/></picture>
 </p>
-<p> Thus this iteration matrix, <picture><source srcset="form_231_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W^\ast$" src="form_231.png" width="18" height="10"/></picture>, is       </p><p class="formulaDsp">
-<picture><source srcset="form_232_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^\ast = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
+<p> Thus this iteration matrix, <picture><source srcset="form_292_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W^\ast$" src="form_292.png"/></picture>, is       </p><p class="formulaDsp">
+<picture><source srcset="form_293_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^\ast = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
          + \beta  \frac{\partial \mathcal{F}_n}{\partial x_n}
          = \frac{1}{\Delta t} \Delta t
          + (1) \left( - \Delta t \frac{\partial \bar{f}_n}{\partial x_n}
                \right)
-\&zwj;]" src="form_232.png" width="266" height="33"/></picture>
+\&zwj;]" src="form_293.png"/></picture>
 </p>
 <p> or simply   </p><p class="formulaDsp">
-<picture><source srcset="form_233_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^\ast = 1 - \Delta t \frac{\partial \bar{f}_n}{\partial x_n}
-\&zwj;]" src="form_233.png" width="96" height="31"/></picture>
+<picture><source srcset="form_294_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^\ast = 1 - \Delta t \frac{\partial \bar{f}_n}{\partial x_n}
+\&zwj;]" src="form_294.png"/></picture>
 </p>
-<p> Note that <picture><source srcset="form_231_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W^\ast$" src="form_231.png" width="18" height="10"/></picture> is not the same as <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture> from above (i.e.,  <picture><source srcset="form_234_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W = \frac{1}{\Delta t} - \frac{\partial \bar{f}_n}{\partial
-x_n}$" src="form_234.png" width="80" height="20"/></picture>). But we should <b>not</b> infer from this is that <picture><source srcset="form_235_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha = 1$" src="form_235.png" width="30" height="9"/></picture> or <picture><source srcset="form_236_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = -\Delta t$" src="form_236.png" width="50" height="13"/></picture>, as those definitions are unchanged (i.e.,  <picture><source srcset="form_237_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha \equiv \frac{\partial \dot{x}_n(x_n)}
-{\partial x_n} = \frac{1}{\Delta t}$" src="form_237.png" width="95" height="20"/></picture> and  <picture><source srcset="form_238_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta \equiv
-\frac{\partial x_n}{\partial x_n} = 1 $" src="form_238.png" width="69" height="19"/></picture>). However, the mass matrix, <picture><source srcset="form_14_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_14.png" width="14" height="10"/></picture>, the Jacobian, <picture><source srcset="form_220_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_220.png" width="8" height="10"/></picture> and the residual, <picture><source srcset="form_239_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$-\mathcal{F}_n$" src="form_239.png" width="25" height="13"/></picture>, all need to include <picture><source srcset="form_54_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_54.png" width="15" height="10"/></picture> in their evaluations (i.e., be included in the ModelEvaluator return values for these terms).</p>
+<p> Note that <picture><source srcset="form_292_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W^\ast$" src="form_292.png"/></picture> is not the same as <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture> from above (i.e.,  <picture><source srcset="form_295_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W = \frac{1}{\Delta t} - \frac{\partial \bar{f}_n}{\partial
+x_n}$" src="form_295.png"/></picture>). But we should <b>not</b> infer from this is that <picture><source srcset="form_296_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha = 1$" src="form_296.png"/></picture> or <picture><source srcset="form_297_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = -\Delta t$" src="form_297.png"/></picture>, as those definitions are unchanged (i.e.,  <picture><source srcset="form_298_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha \equiv \frac{\partial \dot{x}_n(x_n)}
+{\partial x_n} = \frac{1}{\Delta t}$" src="form_298.png"/></picture> and  <picture><source srcset="form_299_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta \equiv
+\frac{\partial x_n}{\partial x_n} = 1 $" src="form_299.png"/></picture>). However, the mass matrix, <picture><source srcset="form_11_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_11.png"/></picture>, the Jacobian, <picture><source srcset="form_282_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_282.png"/></picture> and the residual, <picture><source srcset="form_300_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$-\mathcal{F}_n$" src="form_300.png"/></picture>, all need to include <picture><source srcset="form_96_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t$" src="form_96.png"/></picture> in their evaluations (i.e., be included in the ModelEvaluator return values for these terms).</p>
 <p><b> Dangers of explicitly including time-derivative definition.</b> If we explicitly include the time-derivative defintion for Backward Euler, we find for our simple implicit ODE,   </p><p class="formulaDsp">
-<picture><source srcset="form_240_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \mathcal{F}_n = \frac{x_n - x_{n-1}}{\Delta t} - \bar{f}(x_n,t_n) = 0
-\&zwj;]" src="form_240.png" width="178" height="24"/></picture>
+<picture><source srcset="form_301_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \mathcal{F}_n = \frac{x_n - x_{n-1}}{\Delta t} - \bar{f}(x_n,t_n) = 0
+\&zwj;]" src="form_301.png"/></picture>
 </p>
 <p> that the iteration matrix is         </p><p class="formulaDsp">
-<picture><source srcset="form_241_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^{\ast\ast} =
+<picture><source srcset="form_302_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^{\ast\ast} =
            \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
          + \beta  \frac{\partial \mathcal{F}_n}{\partial x_n}
          = \frac{1}{\Delta t} (0)
          + (1) \left(\frac{1}{\Delta t}
                      - \frac{\partial \bar{f}_n}{\partial x_n}
                \right)
-\&zwj;]" src="form_241.png" width="281" height="33"/></picture>
+\&zwj;]" src="form_302.png"/></picture>
 </p>
 <p> or simply    </p><p class="formulaDsp">
-<picture><source srcset="form_242_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^{\ast\ast} =
+<picture><source srcset="form_303_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W^{\ast\ast} =
     \frac{1}{\Delta t} - \frac{\partial \bar{f}_n}{\partial x_n}
-\&zwj;]" src="form_242.png" width="98" height="31"/></picture>
+\&zwj;]" src="form_303.png"/></picture>
 </p>
-<p> which is the same as <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture> from above for Backward Euler, but again we should <b>not</b> infer that  <picture><source srcset="form_243_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha = \frac{1}{\Delta
-t}$" src="form_243.png" width="39" height="16"/></picture> or <picture><source srcset="form_244_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = -1$" src="form_244.png" width="41" height="13"/></picture>. However the major drawback is the mass matrix, <picture><source srcset="form_14_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_14.png" width="14" height="10"/></picture>, the Jacobian, <picture><source srcset="form_220_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_220.png" width="8" height="10"/></picture>, and the residual, <picture><source srcset="form_239_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$-\mathcal{F}_n$" src="form_239.png" width="25" height="13"/></picture> (i.e., the ModelEvaluator) are explicitly written only for Backward Euler. The application would need to write separate ModelEvaluators for each stepper, thus destroying the ability to re-use the ModelEvaluator with any stepper. </p>
+<p> which is the same as <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture> from above for Backward Euler, but again we should <b>not</b> infer that  <picture><source srcset="form_304_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\alpha = \frac{1}{\Delta
+t}$" src="form_304.png"/></picture> or <picture><source srcset="form_305_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\beta = -1$" src="form_305.png"/></picture>. However the major drawback is the mass matrix, <picture><source srcset="form_11_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M$" src="form_11.png"/></picture>, the Jacobian, <picture><source srcset="form_282_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$J$" src="form_282.png"/></picture>, and the residual, <picture><source srcset="form_300_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$-\mathcal{F}_n$" src="form_300.png"/></picture> (i.e., the ModelEvaluator) are explicitly written only for Backward Euler. The application would need to write separate ModelEvaluators for each stepper, thus destroying the ability to re-use the ModelEvaluator with any stepper. </p>
 
 <p class="definition">Definition at line <a class="el" href="_tempus___stepper_implicit__decl_8hpp_source.html#l00197">197</a> of file <a class="el" href="_tempus___stepper_implicit__decl_8hpp_source.html">Tempus_StepperImplicit_decl.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>

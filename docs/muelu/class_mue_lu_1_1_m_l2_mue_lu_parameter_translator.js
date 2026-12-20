@@ -16,6 +16,10 @@ var class_mue_lu_1_1_m_l2_mue_lu_parameter_translator =
     [ "SetDefaultsRefMaxwell", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#a9ac5d433418fa54a655458c4be03e3a5", null ],
     [ "SetParameterList", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#a8e2a8e241a6990316727a6aea8533d14", null ],
     [ "GetSmootherFactory", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#ad2362fd582116b0eff2a2f638da3ec5f", null ],
+    [ "ParseLevelID", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#ac3feb6be0c38ec3503cd6defc46f4be7", null ],
+    [ "MapAggregationType", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#aea46ac40a3e7cf02dfe8c495597acf9f", null ],
+    [ "TranslateAuxAggregation", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#ac3986f5b85e03893620ab1eaa24c78ee", null ],
+    [ "TranslateAggregationList", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#a10de151b8ae4a10b7ab0c43fa2a96851", null ],
     [ "ltrim", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#a38b4936f1511abdb1d24eccc0373323e", null ],
     [ "rtrim", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#adb6b3c8517c547fe316d62ee6fbc289c", null ],
     [ "trim", "class_mue_lu_1_1_m_l2_mue_lu_parameter_translator.html#a29713815c683e0b4fb865c74773d2872", null ]

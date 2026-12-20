@@ -1,14 +1,5 @@
 var NAVTREEINDEX19 =
 {
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#abfec6d80ad4ec3aa7a3d08c9583ae0ea":[19,0,2,100,13],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ad26017f1de818a9a6a9da2e4de424388":[18,0,4,102,24],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ad26017f1de818a9a6a9da2e4de424388":[19,0,2,100,24],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ae0bc757bfb0da650cc9bdee75d34fdc5":[18,0,4,102,21],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#ae0bc757bfb0da650cc9bdee75d34fdc5":[19,0,2,100,21],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#aee02f5a2032c5aef8b995acd6ce9aa9b":[18,0,4,102,18],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#aee02f5a2032c5aef8b995acd6ce9aa9b":[19,0,2,100,18],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#af9483968d7a98183dbaf8b26bf51ddef":[18,0,4,102,10],
-"class_zoltan2_1_1_xpetra_crs_graph_adapter.html#af9483968d7a98183dbaf8b26bf51ddef":[19,0,2,100,10],
 "class_zoltan2_1_1_xpetra_crs_graph_adapter.html#afc2af797171b1b5f3801317d6d895c5a":[18,0,4,102,15],
 "class_zoltan2_1_1_xpetra_crs_graph_adapter.html#afc2af797171b1b5f3801317d6d895c5a":[19,0,2,100,15],
 "class_zoltan2_1_1_xpetra_crs_matrix_adapter.html":[18,0,4,103],
@@ -249,5 +240,14 @@ var NAVTREEINDEX19 =
 "class_zoltan2_1_1_zoltan2___directory___node.html#ae7182de6d0ccf551cb39b4afdac90a2d":[19,0,2,53,6],
 "class_zoltan2_1_1_zoltan2___directory___plan.html":[18,0,4,62],
 "class_zoltan2_1_1_zoltan2___directory___plan.html":[19,0,2,60],
-"class_zoltan2_1_1_zoltan2___directory___plan.html#a0908229601212b6bb52595ad2e7ee71b":[18,0,4,62,15]
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a0908229601212b6bb52595ad2e7ee71b":[18,0,4,62,15],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a0908229601212b6bb52595ad2e7ee71b":[19,0,2,60,15],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a0d684d0f2de4cd802a19946668e6462c":[18,0,4,62,26],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a0d684d0f2de4cd802a19946668e6462c":[19,0,2,60,26],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a10df6daecf42c009b0876d24269ffbb1":[18,0,4,62,21],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a10df6daecf42c009b0876d24269ffbb1":[19,0,2,60,21],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a17661134d76dc58b0bfe4095e62662b2":[18,0,4,62,13],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a17661134d76dc58b0bfe4095e62662b2":[19,0,2,60,13],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a21cac63637794e72e28d596eb4fa50a5":[18,0,4,62,32],
+"class_zoltan2_1_1_zoltan2___directory___plan.html#a21cac63637794e72e28d596eb4fa50a5":[19,0,2,60,32]
 };

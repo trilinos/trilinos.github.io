@@ -675,155 +675,171 @@ $(function(){initNavTree('_mue_lu___dropping_common_8hpp_source.html','',''); })
 <div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span> </div>
 <div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    <span class="keywordtype">bool</span> hadOffdiagKeep = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k = 0; k &lt; row.length; ++k) {</div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>      <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>        <span class="keyword">auto</span> clid = row.colidx(k);</div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>        <span class="comment">// record whether or not original row had a nonzero off-diagonal</span></div>
-<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>        <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (weakWins &amp;&amp; !offdiagNnzsCanBeReducedToZero) {</div>
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>          <span class="keywordflow">if</span> (!hadOffdiagKeep &amp;&amp; clid != rlid &amp;&amp; <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>            hadOffdiagKeep = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>          }</div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>        }</div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>        <span class="keywordflow">if</span> (clid &gt;= <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.numRows())</div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        <span class="keyword">auto</span> row2            = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.rowConst(clid);</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> offset2 = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.graph.row_map(clid);</div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>        <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k2 = 0; k2 &lt; row2.length; ++k2) {</div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>          <span class="keyword">auto</span> clid2 = row2.colidx(k2);</div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>          <span class="keywordflow">if</span> (clid2 == rlid) {</div>
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset2 + k2) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a49e6002b873efc347f57bea4aebb1422">DROP</a>) {</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>              <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (weakWins) {</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>      <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (weakWins) {</div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>          <span class="keyword">auto</span> clid = row.colidx(k);</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>          <span class="comment">// record whether or not original row had a nonzero off-diagonal</span></div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>          <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (weakWins &amp;&amp; !offdiagNnzsCanBeReducedToZero) {</div>
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>            <span class="keywordflow">if</span> (!hadOffdiagKeep &amp;&amp; clid != rlid &amp;&amp; <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>              hadOffdiagKeep = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>            }</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>          }</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>          <span class="keywordflow">if</span> (clid &gt;= <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.numRows())</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>          <span class="keyword">auto</span> row2            = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.rowConst(clid);</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>          <span class="keyword">const</span> <span class="keywordtype">size_t</span> offset2 = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.graph.row_map(clid);</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>          <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k2 = 0; k2 &lt; row2.length; ++k2) {</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>            <span class="keyword">auto</span> clid2 = row2.colidx(k2);</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>            <span class="keywordflow">if</span> (clid2 == rlid) {</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>              <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset2 + k2) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a49e6002b873efc347f57bea4aebb1422">DROP</a>) {</div>
 <div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>                <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (!offdiagNnzsCanBeReducedToZero) {</div>
 <div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>                  <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9">SYMDROP</a>;</div>
 <div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>                } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>                  <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a49e6002b873efc347f57bea4aebb1422">DROP</a>;</div>
 <div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>                }</div>
-<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>              } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>                <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset2 + k2) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>;</div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>              }</div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>            }</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>          }</div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>        }</div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>      }</div>
-<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    }</div>
-<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>    <span class="comment">// for weak wins, check that symmetrization did not create a Dirichlet row</span></div>
-<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (weakWins &amp;&amp; !offdiagNnzsCanBeReducedToZero) {</div>
-<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>      <span class="keywordflow">if</span> (hadOffdiagKeep) {</div>
-<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>        <span class="keywordtype">bool</span> hasOffdiagKeepNow                     = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>        <a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> rescueK                 = -1;  <span class="comment">// index within row</span></div>
-<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>        <span class="keyword">typename</span> impl_ATS::magnitudeType rescueVal = magATS::zero();</div>
-<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span> </div>
-<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>        <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k = 0; k &lt; row.length; ++k) {</div>
-<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>          <span class="keyword">const</span> <span class="keyword">auto</span> clid = row.colidx(k);</div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>          <span class="keywordflow">if</span> (clid == rlid) <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span> </div>
-<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>          <span class="keyword">const</span> <span class="keyword">auto</span> d = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k);</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>          <span class="keywordflow">if</span> (d == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>            hasOffdiagKeepNow = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>          }</div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span> </div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>          <span class="keywordflow">if</span> (d == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9">SYMDROP</a>) {</div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>            <span class="keyword">auto</span> temp = impl_ATS::magnitude(row.value(k));</div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>            <span class="keywordflow">if</span> (temp &gt;= rescueVal) {</div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>              rescueK   = k;</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>              rescueVal = temp;</div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>            }</div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>          }</div>
-<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>        }</div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span> </div>
-<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        <span class="comment">// If none left, flip one SYMDROP back to KEEP</span></div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        <span class="keywordflow">if</span> (!hasOffdiagKeepNow &amp;&amp; rescueK &gt;= 0) {</div>
-<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>          <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + rescueK) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>;</div>
-<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>        }</div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>      }</div>
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>      <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k = 0; k &lt; row.length; ++k) {</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9">SYMDROP</a>) <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a49e6002b873efc347f57bea4aebb1422">DROP</a>;</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>      }</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>    }</div>
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>  }</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>              }</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>              <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>            }</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>          }</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>        }</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>        <span class="comment">// strong wins</span></div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a49e6002b873efc347f57bea4aebb1422">DROP</a>) {</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>          <span class="keyword">auto</span> clid = row.colidx(k);</div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>          <span class="keywordflow">if</span> (clid &gt;= <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.numRows())</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>          <span class="keyword">auto</span> row2            = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.rowConst(clid);</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>          <span class="keyword">const</span> <span class="keywordtype">size_t</span> offset2 = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#a950b4f51c2d71b18168b0ac53e0111a7">A</a>.graph.row_map(clid);</div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>          <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k2 = 0; k2 &lt; row2.length; ++k2) {</div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>            <span class="keyword">auto</span> clid2 = row2.colidx(k2);</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>            <span class="keywordflow">if</span> (clid2 == rlid) {</div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>              <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset2 + k2) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>                <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>;</div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>              }</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>              <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>            }</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>          }</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>        }</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>      }</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>    }</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>    <span class="comment">// for weak wins, check that symmetrization did not create a Dirichlet row</span></div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span> (weakWins &amp;&amp; !offdiagNnzsCanBeReducedToZero) {</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>      <span class="keywordflow">if</span> (hadOffdiagKeep) {</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        <span class="keywordtype">bool</span> hasOffdiagKeepNow                     = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        <a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> rescueK                 = -1;  <span class="comment">// index within row</span></div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        <span class="keyword">typename</span> impl_ATS::magnitudeType rescueVal = magATS::zero();</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span> </div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k = 0; k &lt; row.length; ++k) {</div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>          <span class="keyword">const</span> <span class="keyword">auto</span> clid = row.colidx(k);</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>          <span class="keywordflow">if</span> (clid == rlid) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span> </div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>          <span class="keyword">const</span> <span class="keyword">auto</span> d = <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k);</div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>          <span class="keywordflow">if</span> (d == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>) {</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>            hasOffdiagKeepNow = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>          }</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span> </div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>          <span class="keywordflow">if</span> (d == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9">SYMDROP</a>) {</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>            <span class="keyword">auto</span> temp = impl_ATS::magnitude(row.value(k));</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>            <span class="keywordflow">if</span> (temp &gt;= rescueVal) {</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>              rescueK   = k;</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>              rescueVal = temp;</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>            }</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>          }</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>        }</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>        <span class="comment">// If none left, flip one SYMDROP back to KEEP</span></div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        <span class="keywordflow">if</span> (!hasOffdiagKeepNow &amp;&amp; rescueK &gt;= 0) {</div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>          <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + rescueK) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59ad7d908964a8c40518f58b80c4d2b3313">KEEP</a>;</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>        }</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>      }</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>      <span class="keywordflow">for</span> (<a class="code hl_typedef" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#acc6355ed78b00129703780ebb4a360be">local_ordinal_type</a> k = 0; k &lt; row.length; ++k) {</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) == <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9">SYMDROP</a>) <a class="code hl_variable" href="class_mue_lu_1_1_misc_1_1_symmetrize_functor.html#ab8e91ee6860d92dfc67d82c8027c3723">results</a>(offset + k) = <a class="code hl_enumvalue" href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a49e6002b873efc347f57bea4aebb1422">DROP</a>;</div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>      }</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>    }</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>  }</div>
 </div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>};</div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>};</div>
 </div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span> </div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> view_type, <span class="keyword">class</span> comparator_type&gt;</div>
-<div class="foldopen" id="foldopen00630" data-start="{" data-end="}">
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a14c48f734cf191a2d4b28af703762c56">  630</a></span>KOKKOS_INLINE_FUNCTION <span class="keywordtype">void</span> <a class="code hl_function" href="namespace_mue_lu_1_1_misc.html#a14c48f734cf191a2d4b28af703762c56">serialHeapSort</a>(view_type&amp; v, comparator_type comparator) {</div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>  <span class="keyword">auto</span> N       = v.extent(0);</div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>  <span class="keywordtype">size_t</span> start = N / 2;</div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>  <span class="keywordtype">size_t</span> end   = N;</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>  <span class="keywordflow">while</span> (end &gt; 1) {</div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>    <span class="keywordflow">if</span> (start &gt; 0)</div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>      start = start - 1;</div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>    <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>      end       = end - 1;</div>
-<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>      <span class="keyword">auto</span> temp = v(0);</div>
-<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>      v(0)      = v(end);</div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>      v(end)    = temp;</div>
-<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>    }</div>
-<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>    <span class="keywordtype">size_t</span> root = start;</div>
-<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>    <span class="keywordflow">while</span> (2 * root + 1 &lt; end) {</div>
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>      <span class="keywordtype">size_t</span> child = 2 * root + 1;</div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>      <span class="keywordflow">if</span> ((child + 1 &lt; end) and (comparator(v(child), v(child + 1))))</div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>        ++child;</div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span> </div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>      <span class="keywordflow">if</span> (comparator(v(root), v(child))) {</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        <span class="keyword">auto</span> temp = v(root);</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>        v(root)   = v(child);</div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>        v(child)  = temp;</div>
-<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>        root      = child;</div>
-<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>      } <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>    }</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>  }</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>}</div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span> </div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> view_type, <span class="keyword">class</span> comparator_type&gt;</div>
+<div class="foldopen" id="foldopen00646" data-start="{" data-end="}">
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a14c48f734cf191a2d4b28af703762c56">  646</a></span>KOKKOS_INLINE_FUNCTION <span class="keywordtype">void</span> <a class="code hl_function" href="namespace_mue_lu_1_1_misc.html#a14c48f734cf191a2d4b28af703762c56">serialHeapSort</a>(view_type&amp; v, comparator_type comparator) {</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>  <span class="keyword">auto</span> N       = v.extent(0);</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>  <span class="keywordtype">size_t</span> start = N / 2;</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>  <span class="keywordtype">size_t</span> end   = N;</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>  <span class="keywordflow">while</span> (end &gt; 1) {</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>    <span class="keywordflow">if</span> (start &gt; 0)</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>      start = start - 1;</div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>    <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>      end       = end - 1;</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>      <span class="keyword">auto</span> temp = v(0);</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>      v(0)      = v(end);</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>      v(end)    = temp;</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>    }</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>    <span class="keywordtype">size_t</span> root = start;</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    <span class="keywordflow">while</span> (2 * root + 1 &lt; end) {</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>      <span class="keywordtype">size_t</span> child = 2 * root + 1;</div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>      <span class="keywordflow">if</span> ((child + 1 &lt; end) and (comparator(v(child), v(child + 1))))</div>
+<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>        ++child;</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span> </div>
+<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>      <span class="keywordflow">if</span> (comparator(v(root), v(child))) {</div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>        <span class="keyword">auto</span> temp = v(root);</div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>        v(root)   = v(child);</div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>        v(child)  = temp;</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>        root      = child;</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>      } <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>    }</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>  }</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>}</div>
 </div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span></div>
-<div class="foldopen" id="foldopen00662" data-start="{" data-end="};">
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5">  662</a></span><span class="keyword">enum</span> <a class="code hl_enumeration" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5">StrengthMeasure</a> : <span class="keywordtype">int</span> {</div>
-<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>  <span class="comment">/*</span></div>
-<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span><span class="comment">  \f[</span></div>
-<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span><span class="comment">  \frac{|A_{ij}|^2}{|A_{ii}| |A_{jj}|} \le \theta^2</span></div>
-<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span><span class="comment">  \f]</span></div>
-<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span><span class="comment">   */</span></div>
-<div class="line"><a id="l00668" name="l00668"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6">  668</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6">SmoothedAggregationMeasure</a> = 0,</div>
-<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>  <span class="comment">/*</span></div>
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span><span class="comment">  \f[</span></div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span><span class="comment">  \frac{-\operatorname{Re}A_{ij}}{| max_j -A_{ij}|} \le \theta</span></div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span><span class="comment">  \f]</span></div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span><span class="comment">  */</span></div>
-<div class="line"><a id="l00674" name="l00674"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568">  674</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568">SignedRugeStuebenMeasure</a> = 1,</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span> </div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>  <span class="comment">/*</span></div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span><span class="comment">  \f[</span></div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span><span class="comment">  \frac{-\operatorname{sign}(A_{ij}) |A_{ij}|^2}{|A_{ii}| |A_{jj}|} \le \theta^2</span></div>
-<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span><span class="comment">  \f]</span></div>
-<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span><span class="comment">  */</span></div>
-<div class="line"><a id="l00681" name="l00681"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290">  681</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290">SignedSmoothedAggregationMeasure</a> = 2,</div>
-<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span> </div>
-<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>  <span class="comment">/*</span></div>
-<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span><span class="comment">  \f[</span></div>
-<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span><span class="comment">  |A_{ij}| \le \theta</span></div>
-<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span><span class="comment">  \f]</span></div>
-<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span><span class="comment">   */</span></div>
-<div class="line"><a id="l00688" name="l00688"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3">  688</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3">UnscaledMeasure</a> = 3</div>
-<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>};</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span></div>
+<div class="foldopen" id="foldopen00678" data-start="{" data-end="};">
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5">  678</a></span><span class="keyword">enum</span> <a class="code hl_enumeration" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5">StrengthMeasure</a> : <span class="keywordtype">int</span> {</div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span><span class="comment">  \f[</span></div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span><span class="comment">  \frac{|A_{ij}|^2}{|A_{ii}| |A_{jj}|} \le \theta^2</span></div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span><span class="comment">  \f]</span></div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span><span class="comment">   */</span></div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6">  684</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6">SmoothedAggregationMeasure</a> = 0,</div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span><span class="comment">  \f[</span></div>
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span><span class="comment">  \frac{-\operatorname{Re}A_{ij}}{| max_j -A_{ij}|} \le \theta</span></div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span><span class="comment">  \f]</span></div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568">  690</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568">SignedRugeStuebenMeasure</a> = 1,</div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span> </div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span><span class="comment">  \f[</span></div>
+<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span><span class="comment">  \frac{-\operatorname{sign}(A_{ij}) |A_{ij}|^2}{|A_{ii}| |A_{jj}|} \le \theta^2</span></div>
+<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span><span class="comment">  \f]</span></div>
+<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00697" name="l00697"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290">  697</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290">SignedSmoothedAggregationMeasure</a> = 2,</div>
+<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span> </div>
+<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span><span class="comment">  \f[</span></div>
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span><span class="comment">  |A_{ij}| \le \theta</span></div>
+<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span><span class="comment">  \f]</span></div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span><span class="comment">   */</span></div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno"><a class="line" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3">  704</a></span>  <a class="code hl_enumvalue" href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3">UnscaledMeasure</a> = 3</div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>};</div>
 </div>
-<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span> </div>
-<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>}  <span class="comment">// namespace Misc</span></div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span> </div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>}  <span class="comment">// namespace Misc</span></div>
 </div>
-<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span> </div>
-<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>}  <span class="comment">// namespace MueLu</span></div>
-<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span> </div>
-<div class="foldopen" id="foldopen00695" data-start="" data-end="">
-<div class="line"><a id="l00695" name="l00695"></a><span class="lineno"><a class="line" href="_mue_lu___dropping_common_8hpp.html#a03c68e3de8e601c273c0030c8bd50fdb">  695</a></span><span class="preprocessor">#define MUELU_ETI_SLGN_SoC(CLASSNAME, SC, LO, GO, NO)                                      \</span></div>
-<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::SmoothedAggregationMeasure&gt;;       \</span></div>
-<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::SignedRugeStuebenMeasure&gt;;         \</span></div>
-<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::SignedSmoothedAggregationMeasure&gt;; \</span></div>
-<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::UnscaledMeasure&gt;;</span></div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span> </div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>}  <span class="comment">// namespace MueLu</span></div>
+<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span> </div>
+<div class="foldopen" id="foldopen00711" data-start="" data-end="">
+<div class="line"><a id="l00711" name="l00711"></a><span class="lineno"><a class="line" href="_mue_lu___dropping_common_8hpp.html#a03c68e3de8e601c273c0030c8bd50fdb">  711</a></span><span class="preprocessor">#define MUELU_ETI_SLGN_SoC(CLASSNAME, SC, LO, GO, NO)                                      \</span></div>
+<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::SmoothedAggregationMeasure&gt;;       \</span></div>
+<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::SignedRugeStuebenMeasure&gt;;         \</span></div>
+<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::SignedSmoothedAggregationMeasure&gt;; \</span></div>
+<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span><span class="preprocessor">  template class CLASSNAME&lt;SC, LO, GO, NO, MueLu::Misc::UnscaledMeasure&gt;;</span></div>
 </div>
-<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span> </div>
-<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span> </div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclass_mue_lu_1_1_misc_1_1_block_diagonalize_functor_html_a04ce5a2eae580f8bbcea3b8bbcfeaaf4"><div class="ttname"><a href="class_mue_lu_1_1_misc_1_1_block_diagonalize_functor.html#a04ce5a2eae580f8bbcea3b8bbcfeaaf4">MueLu::Misc::BlockDiagonalizeFunctor::results</a></div><div class="ttdeci">results_view results</div><div class="ttdef"><b>Definition</b> <a href="#l00402">MueLu_DroppingCommon.hpp:402</a></div></div>
 <div class="ttc" id="aclass_mue_lu_1_1_misc_1_1_block_diagonalize_functor_html_a422e32feda0b85509922bc99146b4272"><div class="ttname"><a href="class_mue_lu_1_1_misc_1_1_block_diagonalize_functor.html#a422e32feda0b85509922bc99146b4272">MueLu::Misc::BlockDiagonalizeFunctor::ghosted_point_to_blockMV</a></div><div class="ttdeci">Teuchos::RCP&lt; block_indices_type &gt; ghosted_point_to_blockMV</div><div class="ttdef"><b>Definition</b> <a href="#l00400">MueLu_DroppingCommon.hpp:400</a></div></div>
 <div class="ttc" id="aclass_mue_lu_1_1_misc_1_1_block_diagonalize_functor_html_a4d1f60a1af0e770f4665b965ad730068"><div class="ttname"><a href="class_mue_lu_1_1_misc_1_1_block_diagonalize_functor.html#a4d1f60a1af0e770f4665b965ad730068">MueLu::Misc::BlockDiagonalizeFunctor::A</a></div><div class="ttdeci">local_matrix_type A</div><div class="ttdef"><b>Definition</b> <a href="#l00398">MueLu_DroppingCommon.hpp:398</a></div></div>
@@ -968,14 +984,14 @@ $(function(){initNavTree('_mue_lu___dropping_common_8hpp_source.html','',''); })
 <div class="ttc" id="aclass_mue_lu_1_1_misc_1_1_vector_symmetric_drop_boundary_functor_html_ac98610003e31fbf38b89e5bdf3ca8b32"><div class="ttname"><a href="class_mue_lu_1_1_misc_1_1_vector_symmetric_drop_boundary_functor.html#ac98610003e31fbf38b89e5bdf3ca8b32">MueLu::Misc::VectorSymmetricDropBoundaryFunctor::local_ordinal_type</a></div><div class="ttdeci">typename local_matrix_type::ordinal_type local_ordinal_type</div><div class="ttdef"><b>Definition</b> <a href="#l00180">MueLu_DroppingCommon.hpp:180</a></div></div>
 <div class="ttc" id="aclass_mue_lu_1_1_misc_1_1_vector_symmetric_drop_boundary_functor_html_ae51ede8dc3746b6b4cc936f0b94dd5a8"><div class="ttname"><a href="class_mue_lu_1_1_misc_1_1_vector_symmetric_drop_boundary_functor.html#ae51ede8dc3746b6b4cc936f0b94dd5a8">MueLu::Misc::VectorSymmetricDropBoundaryFunctor::ghosted_point_to_block</a></div><div class="ttdeci">block_indices_view_type ghosted_point_to_block</div><div class="ttdef"><b>Definition</b> <a href="#l00188">MueLu_DroppingCommon.hpp:188</a></div></div>
 <div class="ttc" id="aclass_mue_lu_1_1_misc_1_1_vector_symmetric_drop_boundary_functor_html_ae5252fd86c402d63b0aafc9782311ee9"><div class="ttname"><a href="class_mue_lu_1_1_misc_1_1_vector_symmetric_drop_boundary_functor.html#ae5252fd86c402d63b0aafc9782311ee9">MueLu::Misc::VectorSymmetricDropBoundaryFunctor::results</a></div><div class="ttdeci">results_view results</div><div class="ttdef"><b>Definition</b> <a href="#l00191">MueLu_DroppingCommon.hpp:191</a></div></div>
-<div class="ttc" id="aclass_mue_lu_1_1_utilities_base_html_ae658fc8a7e70c215e1bff80efdd76e95"><div class="ttname"><a href="class_mue_lu_1_1_utilities_base.html#ae658fc8a7e70c215e1bff80efdd76e95">MueLu::UtilitiesBase&lt; Scalar, DefaultLocalOrdinal, DefaultGlobalOrdinal, DefaultNode &gt;::DetectDirichletColsAndDomains</a></div><div class="ttdeci">static void DetectDirichletColsAndDomains(const Xpetra::Matrix&lt; Scalar, DefaultLocalOrdinal, DefaultGlobalOrdinal, DefaultNode &gt; &amp;A, const Teuchos::ArrayRCP&lt; bool &gt; &amp;dirichletRows, Teuchos::ArrayRCP&lt; bool &gt; dirichletCols, Teuchos::ArrayRCP&lt; bool &gt; dirichletDomain)</div><div class="ttdef"><b>Definition</b> <a href="_mue_lu___utilities_base__def_8hpp_source.html#l00318">MueLu_UtilitiesBase_def.hpp:1321</a></div></div>
+<div class="ttc" id="aclass_mue_lu_1_1_utilities_base_html_ae658fc8a7e70c215e1bff80efdd76e95"><div class="ttname"><a href="class_mue_lu_1_1_utilities_base.html#ae658fc8a7e70c215e1bff80efdd76e95">MueLu::UtilitiesBase&lt; Scalar, DefaultLocalOrdinal, DefaultGlobalOrdinal, DefaultNode &gt;::DetectDirichletColsAndDomains</a></div><div class="ttdeci">static void DetectDirichletColsAndDomains(const Xpetra::Matrix&lt; Scalar, DefaultLocalOrdinal, DefaultGlobalOrdinal, DefaultNode &gt; &amp;A, const Teuchos::ArrayRCP&lt; bool &gt; &amp;dirichletRows, Teuchos::ArrayRCP&lt; bool &gt; dirichletCols, Teuchos::ArrayRCP&lt; bool &gt; dirichletDomain)</div><div class="ttdef"><b>Definition</b> <a href="_mue_lu___utilities_base__def_8hpp_source.html#l00318">MueLu_UtilitiesBase_def.hpp:1328</a></div></div>
 <div class="ttc" id="anamespace_mue_lu_1_1_misc_html"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html">MueLu::Misc</a></div><div class="ttdef"><b>Definition</b> <a href="#l00036">MueLu_DroppingCommon.hpp:36</a></div></div>
-<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a14c48f734cf191a2d4b28af703762c56"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a14c48f734cf191a2d4b28af703762c56">MueLu::Misc::serialHeapSort</a></div><div class="ttdeci">KOKKOS_INLINE_FUNCTION void serialHeapSort(view_type &amp;v, comparator_type comparator)</div><div class="ttdef"><b>Definition</b> <a href="#l00630">MueLu_DroppingCommon.hpp:630</a></div></div>
-<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5">MueLu::Misc::StrengthMeasure</a></div><div class="ttdeci">StrengthMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00662">MueLu_DroppingCommon.hpp:662</a></div></div>
-<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290">MueLu::Misc::SignedSmoothedAggregationMeasure</a></div><div class="ttdeci">@ SignedSmoothedAggregationMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00681">MueLu_DroppingCommon.hpp:681</a></div></div>
-<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568">MueLu::Misc::SignedRugeStuebenMeasure</a></div><div class="ttdeci">@ SignedRugeStuebenMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00674">MueLu_DroppingCommon.hpp:674</a></div></div>
-<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6">MueLu::Misc::SmoothedAggregationMeasure</a></div><div class="ttdeci">@ SmoothedAggregationMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00668">MueLu_DroppingCommon.hpp:668</a></div></div>
-<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3">MueLu::Misc::UnscaledMeasure</a></div><div class="ttdeci">@ UnscaledMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00688">MueLu_DroppingCommon.hpp:688</a></div></div>
+<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a14c48f734cf191a2d4b28af703762c56"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a14c48f734cf191a2d4b28af703762c56">MueLu::Misc::serialHeapSort</a></div><div class="ttdeci">KOKKOS_INLINE_FUNCTION void serialHeapSort(view_type &amp;v, comparator_type comparator)</div><div class="ttdef"><b>Definition</b> <a href="#l00646">MueLu_DroppingCommon.hpp:646</a></div></div>
+<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5">MueLu::Misc::StrengthMeasure</a></div><div class="ttdeci">StrengthMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00678">MueLu_DroppingCommon.hpp:678</a></div></div>
+<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a1fb7bdf5d35ae5adb9b481f3c12fe290">MueLu::Misc::SignedSmoothedAggregationMeasure</a></div><div class="ttdeci">@ SignedSmoothedAggregationMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00697">MueLu_DroppingCommon.hpp:697</a></div></div>
+<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5a800d1875b071134e44cab2293ac01568">MueLu::Misc::SignedRugeStuebenMeasure</a></div><div class="ttdeci">@ SignedRugeStuebenMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00690">MueLu_DroppingCommon.hpp:690</a></div></div>
+<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ab4508b354ec60893aa484b277c5f1ed6">MueLu::Misc::SmoothedAggregationMeasure</a></div><div class="ttdeci">@ SmoothedAggregationMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00684">MueLu_DroppingCommon.hpp:684</a></div></div>
+<div class="ttc" id="anamespace_mue_lu_1_1_misc_html_a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3"><div class="ttname"><a href="namespace_mue_lu_1_1_misc.html#a50d23566733a68433eeb5eb474fbf7e5ae758e1cb7a9125a0779422e533d613d3">MueLu::Misc::UnscaledMeasure</a></div><div class="ttdeci">@ UnscaledMeasure</div><div class="ttdef"><b>Definition</b> <a href="#l00704">MueLu_DroppingCommon.hpp:704</a></div></div>
 <div class="ttc" id="anamespace_mue_lu_html"><div class="ttname"><a href="namespace_mue_lu.html">MueLu</a></div><div class="ttdoc">Namespace for MueLu classes and methods.</div><div class="ttdef"><b>Definition</b> <a href="_mue_lu___brick_aggregation_factory__decl_8hpp_source.html#l00041">MueLu_BrickAggregationFactory_decl.hpp:41</a></div></div>
 <div class="ttc" id="anamespace_mue_lu_html_a68ae14477561647a8c38a292b7fb6c59"><div class="ttname"><a href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59">MueLu::DecisionType</a></div><div class="ttdeci">DecisionType</div><div class="ttdef"><b>Definition</b> <a href="#l00028">MueLu_DroppingCommon.hpp:28</a></div></div>
 <div class="ttc" id="anamespace_mue_lu_html_a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9"><div class="ttname"><a href="namespace_mue_lu.html#a68ae14477561647a8c38a292b7fb6c59a0641ed410a3ed0624dc14ec318f22cd9">MueLu::SYMDROP</a></div><div class="ttdeci">@ SYMDROP</div><div class="ttdef"><b>Definition</b> <a href="#l00032">MueLu_DroppingCommon.hpp:32</a></div></div>

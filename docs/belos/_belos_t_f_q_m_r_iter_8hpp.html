@@ -85,6 +85,7 @@ $(function() {
 <p><a class="el" href="namespace_belos.html">Belos</a> concrete class for generating iterations with the preconditioned tranpose-free QMR (TFQMR) method.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_belos_config_defs_8hpp_source.html">BelosConfigDefs.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_belos_current_solution_provider_8hpp_source.html">BelosCurrentSolutionProvider.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_belos_iteration_8hpp_source.html">BelosIteration.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_belos_types_8hpp_source.html">BelosTypes.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_belos_linear_problem_8hpp_source.html">BelosLinearProblem.hpp</a>&quot;</code><br />
@@ -100,89 +101,96 @@ Include dependency graph for BelosTFQMRIter.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="_belos_t_f_q_m_r_iter_8hpp__incl.gif" border="0" usemap="#a_belos_t_f_q_m_r_iter_8hpp" loading="lazy" alt=""/></div>
 <map name="a_belos_t_f_q_m_r_iter_8hpp" id="a_belos_t_f_q_m_r_iter_8hpp">
-<area shape="rect" title="Belos concrete class for generating iterations with the preconditioned tranpose&#45;free QMR (TFQMR) meth..." alt="" coords="1258,5,1411,33"/>
-<area shape="rect" href="_belos_config_defs_8hpp.html" title="Belos header file which uses auto&#45;configuration information to include necessary C++ headers." alt="" coords="1857,316,2014,344"/>
-<area shape="poly" title=" " alt="" coords="1411,19,1598,27,1713,36,1832,48,1947,66,2051,89,2136,118,2169,135,2195,155,2216,180,2229,206,2229,233,2215,262,2203,273,2186,282,2140,299,2085,311,2030,321,2029,315,2084,306,2139,293,2183,277,2200,268,2211,258,2224,232,2224,207,2212,183,2191,159,2166,140,2134,123,2050,94,1946,71,1831,54,1712,41,1598,33,1412,24"/>
-<area shape="rect" href="_belos_iteration_8hpp.html" title="Pure virtual base class which describes the basic interface to the linear solver iteration." alt="" coords="1264,157,1404,184"/>
-<area shape="poly" title=" " alt="" coords="1336,31,1336,142,1332,139,1332,35"/>
-<area shape="rect" href="_belos_types_8hpp.html" title="Collection of types and exceptions used within the Belos solvers." alt="" coords="1589,232,1711,260"/>
-<area shape="poly" title=" " alt="" coords="1342,31,1391,103,1427,145,1470,182,1521,209,1577,230,1571,229,1519,214,1467,187,1423,149,1386,106,1340,36"/>
-<area shape="rect" title=" " alt="" coords="1100,232,1299,260"/>
-<area shape="poly" title=" " alt="" coords="1254,28,1133,49,1080,64,1059,73,1045,83,1026,107,1016,131,1017,156,1030,183,1055,207,1088,227,1083,226,1052,212,1025,186,1011,157,1010,130,1021,104,1042,79,1057,68,1078,59,1132,43,1260,26"/>
-<area shape="rect" title=" " alt="" coords="602,316,786,344"/>
-<area shape="poly" title=" " alt="" coords="1255,25,1090,44,993,60,898,84,851,100,816,117,738,159,691,176,651,185,617,200,602,214,587,234,583,245,583,255,595,275,617,293,646,310,641,309,614,297,591,278,578,256,577,244,583,231,598,210,614,196,649,180,689,171,736,154,814,112,849,95,896,78,992,55,1090,38,1260,23"/>
-<area shape="rect" href="_belos_linear_problem_8hpp.html" title="Class which describes the linear problem to be solved by the iterative solver." alt="" coords="1055,81,1234,109"/>
-<area shape="poly" title=" " alt="" coords="1303,33,1193,78,1192,73,1298,34"/>
-<area shape="rect" href="_belos_multi_vec_traits_8hpp.html" title="Declaration of basic traits for the multivector type." alt="" coords="749,157,925,184"/>
-<area shape="poly" title=" " alt="" coords="1254,21,1188,27,1108,37,1025,55,945,83,897,113,860,148,857,143,894,109,942,79,1023,50,1107,32,1188,22,1260,20"/>
-<area shape="rect" href="_belos_operator_traits_8hpp.html" title="Class which defines basic traits for the operator type." alt="" coords="1480,157,1658,184"/>
-<area shape="poly" title=" " alt="" coords="1367,31,1414,52,1462,79,1508,111,1546,146,1541,145,1504,116,1459,83,1411,57,1367,36"/>
-<area shape="rect" title=" " alt="" coords="1050,157,1240,184"/>
-<area shape="poly" title=" " alt="" coords="1325,32,1292,71,1248,111,1185,151,1183,146,1245,107,1288,67,1321,35"/>
-<area shape="rect" href="_belos_output_manager_8hpp.html" title="Class which manages the output and verbosity of the Belos solvers." alt="" coords="1995,157,2180,184"/>
-<area shape="poly" title=" " alt="" coords="1411,25,1583,45,1684,60,1784,78,1921,113,2037,151,2032,151,1919,118,1783,84,1683,65,1582,50,1412,30"/>
-<area shape="rect" href="_belos_status_test_8hpp.html" title="Pure virtual base class for defining the status testing capabilities of Belos." alt="" coords="1619,81,1772,109"/>
-<area shape="poly" title=" " alt="" coords="1399,31,1618,77,1613,78,1399,36"/>
-<area shape="rect" title=" " alt="" coords="1971,409,2086,437"/>
-<area shape="poly" title=" " alt="" coords="1950,342,2007,399,2002,398,1948,347"/>
-<area shape="rect" title=" " alt="" coords="2111,409,2290,437"/>
-<area shape="poly" title=" " alt="" coords="1975,342,2150,404,2145,403,1974,347"/>
-<area shape="rect" title=" " alt="" coords="1528,409,1711,437"/>
-<area shape="poly" title=" " alt="" coords="1892,344,1680,407,1679,402,1887,345"/>
-<area shape="rect" title=" " alt="" coords="1734,401,1948,445"/>
-<area shape="poly" title=" " alt="" coords="1924,344,1875,392,1873,387,1919,346"/>
-<area shape="poly" title=" " alt="" coords="1385,182,1454,203,1527,230,1553,244,1578,258,1626,271,1694,286,1844,314,1839,314,1693,291,1625,276,1576,262,1550,249,1525,235,1452,208,1385,188"/>
-<area shape="poly" title=" " alt="" coords="1391,182,1581,228,1576,228,1391,188"/>
-<area shape="rect" title=" " alt="" coords="1373,232,1514,260"/>
-<area shape="poly" title=" " alt="" coords="1354,182,1414,224,1409,223,1353,187"/>
-<area shape="poly" title=" " alt="" coords="1313,184,1237,227,1235,222,1308,186"/>
-<area shape="rect" title=" " alt="" coords="1004,409,1136,437"/>
-<area shape="poly" title=" " alt="" coords="1335,183,1330,221,1323,242,1312,262,1269,310,1217,350,1165,382,1118,405,1116,400,1162,377,1214,346,1265,306,1308,258,1318,240,1325,220,1332,186"/>
-<area shape="poly" title=" " alt="" coords="1261,183,1252,187,1187,193,1131,195,1035,195,990,196,942,202,889,214,829,235,779,265,722,309,720,304,776,261,826,230,888,209,941,197,990,191,1035,189,1131,190,1186,188,1251,182,1266,182"/>
-<area shape="poly" title=" " alt="" coords="1696,258,1878,312,1873,312,1696,263"/>
-<area shape="rect" title=" " alt="" coords="1377,316,1526,344"/>
-<area shape="poly" title=" " alt="" coords="1621,260,1498,313,1497,308,1616,261"/>
-<area shape="rect" title=" " alt="" coords="1551,316,1779,344"/>
-<area shape="poly" title=" " alt="" coords="1654,258,1662,303,1658,300,1651,263"/>
-<area shape="poly" title=" " alt="" coords="1108,108,1077,125,1051,142,1036,162,1036,172,1040,183,1065,207,1099,227,1093,226,1062,212,1036,186,1030,173,1031,160,1047,138,1074,121,1103,110"/>
-<area shape="poly" title=" " alt="" coords="1087,110,908,155,906,150,1092,109"/>
-<area shape="poly" title=" " alt="" coords="1221,107,1480,153,1475,154,1221,112"/>
-<area shape="poly" title=" " alt="" coords="1146,107,1147,143,1143,139,1143,111"/>
-<area shape="poly" title=" " alt="" coords="926,177,1526,230,1576,237,1570,237,1526,235,926,182"/>
-<area shape="poly" title=" " alt="" coords="925,175,957,182,987,193,1016,209,1040,231,1054,249,1064,270,1075,314,1078,358,1076,395,1072,392,1073,358,1070,315,1059,272,1049,252,1036,234,1013,213,985,198,955,187,925,180"/>
-<area shape="rect" href="_belos_stub_tsqr_adapter_8hpp.html" title="&quot;Stub&quot; TSQR adapter for unsupported multivector types." alt="" coords="332,232,523,260"/>
-<area shape="poly" title=" " alt="" coords="761,186,517,232,515,226,766,184"/>
-<area shape="rect" title=" " alt="" coords="597,232,764,260"/>
-<area shape="poly" title=" " alt="" coords="811,184,723,228,721,223,806,186"/>
-<area shape="rect" href="_belos_dense_mat_traits_8hpp.html" title=" " alt="" coords="840,232,1026,260"/>
-<area shape="poly" title=" " alt="" coords="855,182,906,223,901,222,853,187"/>
-<area shape="poly" title=" " alt="" coords="523,253,585,257,924,271,1189,275,1453,281,1608,290,1792,305,1844,314,1839,314,1791,311,1608,296,1453,287,1189,280,924,277,585,263,523,258"/>
-<area shape="poly" title=" " alt="" coords="471,258,640,311,635,312,470,263"/>
-<area shape="rect" title=" " alt="" coords="351,308,578,353"/>
-<area shape="poly" title=" " alt="" coords="435,258,451,294,446,293,432,263"/>
-<area shape="rect" title=" " alt="" coords="5,316,218,344"/>
-<area shape="poly" title=" " alt="" coords="375,263,178,315,176,310,378,258"/>
-<area shape="rect" title=" " alt="" coords="242,316,328,344"/>
-<area shape="poly" title=" " alt="" coords="407,259,322,311,320,306,402,262"/>
-<area shape="poly" title=" " alt="" coords="946,258,990,306,1056,397,1050,396,985,310,944,263"/>
-<area shape="poly" title=" " alt="" coords="897,260,748,314,746,308,892,261"/>
-<area shape="rect" href="_belos_dense_solver_8hpp.html" title="Virtual base class which defines solvers for dense matrix type." alt="" coords="810,316,976,344"/>
-<area shape="poly" title=" " alt="" coords="929,259,907,305,904,301,924,262"/>
-<area shape="poly" title=" " alt="" coords="919,342,1033,402,1028,401,918,347"/>
-<area shape="rect" title=" " alt="" coords="795,409,980,437"/>
-<area shape="poly" title=" " alt="" coords="894,343,891,396,887,392,890,346"/>
-<area shape="poly" title=" " alt="" coords="1604,182,1725,230,1897,310,1892,309,1722,235,1604,188"/>
-<area shape="poly" title=" " alt="" coords="1584,182,1627,223,1622,221,1583,187"/>
-<area shape="poly" title=" " alt="" coords="2042,184,2000,206,1982,219,1966,234,1948,267,1939,303,1936,299,1943,265,1961,231,1978,214,1998,201,2037,186"/>
-<area shape="poly" title=" " alt="" coords="2011,185,1727,235,1726,229,2006,185"/>
-<area shape="poly" title=" " alt="" coords="2052,184,1999,208,1945,235,1894,270,1847,310,1822,335,1810,346,1793,355,1739,372,1667,385,1491,405,1305,417,1152,423,1152,417,1305,412,1490,400,1666,380,1737,366,1790,350,1807,341,1818,331,1843,306,1891,265,1942,230,1997,203,2046,186"/>
-<area shape="rect" title=" " alt="" coords="1975,232,2200,260"/>
-<area shape="poly" title=" " alt="" coords="2089,183,2090,218,2085,215,2086,187"/>
-<area shape="poly" title=" " alt="" coords="1763,107,1869,130,1911,143,1934,155,1943,182,1946,221,1941,303,1937,299,1941,221,1938,183,1929,158,1909,148,1867,136,1763,112"/>
-<area shape="poly" title=" " alt="" coords="1628,110,1415,156,1413,150,1633,109"/>
-<area shape="poly" title=" " alt="" coords="1694,107,1673,185,1661,220,1658,216,1668,184,1690,110"/>
-<area shape="rect" title=" " alt="" coords="1734,157,1919,184"/>
-<area shape="poly" title=" " alt="" coords="1719,107,1792,149,1787,148,1718,112"/>
+<area shape="rect" title="Belos concrete class for generating iterations with the preconditioned tranpose&#45;free QMR (TFQMR) meth..." alt="" coords="941,5,1094,33"/>
+<area shape="rect" href="_belos_config_defs_8hpp.html" title="Belos header file which uses auto&#45;configuration information to include necessary C++ headers." alt="" coords="264,392,421,420"/>
+<area shape="poly" title=" " alt="" coords="938,25,694,40,384,68,239,87,119,111,72,124,37,139,15,154,8,170,8,247,14,284,31,314,58,338,91,358,129,373,169,384,251,399,247,401,168,390,127,378,89,363,55,343,27,317,9,286,3,248,3,169,11,150,35,134,70,119,117,106,238,82,384,62,694,35,942,23"/>
+<area shape="rect" href="_belos_current_solution_provider_8hpp.html" title="Optional interface for iterations that can provide a current solution estimate." alt="" coords="819,81,1058,109"/>
+<area shape="poly" title=" " alt="" coords="1005,32,965,72,962,68,1001,35"/>
+<area shape="rect" href="_belos_iteration_8hpp.html" title="Pure virtual base class which describes the basic interface to the linear solver iteration." alt="" coords="970,232,1110,260"/>
+<area shape="poly" title=" " alt="" coords="1034,31,1056,52,1073,80,1076,107,1070,144,1051,219,1047,215,1065,143,1070,107,1068,82,1052,56,1033,36"/>
+<area shape="rect" href="_belos_types_8hpp.html" title="Collection of types and exceptions used within the Belos solvers." alt="" coords="666,308,788,336"/>
+<area shape="poly" title=" " alt="" coords="938,34,860,55,828,68,809,83,797,105,794,126,797,146,804,167,816,211,816,235,808,261,791,284,769,302,766,297,787,280,803,259,811,234,811,211,799,168,792,147,788,126,792,103,805,79,826,63,859,50,943,32"/>
+<area shape="rect" title=" " alt="" coords="1177,308,1375,336"/>
+<area shape="poly" title=" " alt="" coords="1092,31,1159,50,1225,79,1281,110,1324,139,1359,176,1389,231,1392,243,1391,255,1379,275,1359,291,1333,304,1332,299,1356,287,1375,272,1386,254,1387,244,1384,233,1355,179,1321,143,1279,115,1223,83,1157,55,1092,36"/>
+<area shape="rect" title=" " alt="" coords="1827,392,2010,420"/>
+<area shape="poly" title=" " alt="" coords="1094,22,1316,39,1589,69,1716,88,1821,111,1862,124,1894,137,1914,152,1921,169,1921,248,1921,378,1917,375,1916,248,1916,170,1910,156,1891,142,1860,129,1820,116,1715,93,1588,74,1315,45,1095,28"/>
+<area shape="rect" href="_belos_linear_problem_8hpp.html" title="Class which describes the linear problem to be solved by the iterative solver." alt="" coords="1077,157,1256,184"/>
+<area shape="poly" title=" " alt="" coords="1046,31,1082,51,1117,79,1140,110,1158,144,1153,142,1136,113,1113,83,1079,56,1046,36"/>
+<area shape="rect" href="_belos_multi_vec_traits_8hpp.html" title="Declaration of basic traits for the multivector type." alt="" coords="1449,232,1626,260"/>
+<area shape="poly" title=" " alt="" coords="1094,22,1183,28,1281,39,1370,56,1406,66,1432,79,1467,109,1495,146,1516,184,1530,219,1526,217,1511,186,1491,149,1463,113,1429,83,1404,71,1369,61,1281,45,1183,34,1095,27"/>
+<area shape="rect" href="_belos_operator_traits_8hpp.html" title="Class which defines basic traits for the operator type." alt="" coords="615,232,793,260"/>
+<area shape="poly" title=" " alt="" coords="938,32,837,53,793,67,764,83,740,113,724,149,714,186,708,218,704,215,709,184,719,147,736,111,761,79,791,62,836,48,943,30"/>
+<area shape="rect" title=" " alt="" coords="1185,232,1375,260"/>
+<area shape="poly" title=" " alt="" coords="1072,31,1122,48,1177,74,1228,109,1251,131,1270,155,1282,186,1284,218,1280,215,1277,187,1266,158,1247,134,1225,113,1174,78,1120,53,1072,36"/>
+<area shape="rect" href="_belos_output_manager_8hpp.html" title="Class which manages the output and verbosity of the Belos solvers." alt="" coords="145,232,330,260"/>
+<area shape="poly" title=" " alt="" coords="938,29,804,50,726,65,650,84,543,118,439,157,279,228,277,223,437,152,541,113,649,78,725,60,803,45,943,27"/>
+<area shape="rect" href="_belos_status_test_8hpp.html" title="Pure virtual base class for defining the status testing capabilities of Belos." alt="" coords="501,157,654,184"/>
+<area shape="poly" title=" " alt="" coords="938,27,826,47,764,62,704,83,649,114,604,149,601,144,646,110,702,79,762,57,825,41,943,25"/>
+<area shape="rect" title=" " alt="" coords="10,485,126,512"/>
+<area shape="poly" title=" " alt="" coords="304,423,123,482,122,477,302,418"/>
+<area shape="rect" title=" " alt="" coords="150,485,330,512"/>
+<area shape="poly" title=" " alt="" coords="330,419,268,477,265,472,325,421"/>
+<area shape="rect" title=" " alt="" coords="354,485,536,512"/>
+<area shape="poly" title=" " alt="" coords="358,418,422,475,416,474,356,423"/>
+<area shape="rect" title=" " alt="" coords="560,476,773,521"/>
+<area shape="poly" title=" " alt="" coords="390,418,577,471,572,472,389,423"/>
+<area shape="poly" title=" " alt="" coords="816,98,632,108,526,117,419,129,318,146,229,169,158,198,131,215,111,234,103,250,98,275,100,305,114,334,142,360,175,379,212,392,252,401,246,402,211,397,173,384,138,365,110,337,95,306,92,275,98,248,107,231,128,211,155,194,227,164,317,141,418,124,526,111,632,103,821,96"/>
+<area shape="poly" title=" " alt="" coords="948,106,1025,220,1020,219,946,111"/>
+<area shape="poly" title=" " alt="" coords="935,108,897,190,873,233,851,262,818,286,783,304,781,299,816,282,847,258,868,230,892,188,931,111"/>
+<area shape="rect" title=" " alt="" coords="1100,485,1233,512"/>
+<area shape="poly" title=" " alt="" coords="937,107,931,150,927,208,931,273,939,304,952,334,967,359,986,382,1031,422,1078,453,1123,479,1118,477,1076,457,1028,426,983,386,963,362,947,337,934,306,926,273,921,208,926,149,934,111"/>
+<area shape="poly" title=" " alt="" coords="979,107,1114,151,1109,152,979,112"/>
+<area shape="poly" title=" " alt="" coords="1013,260,918,300,801,338,437,393,436,388,799,333,917,295,1008,261"/>
+<area shape="poly" title=" " alt="" coords="981,261,799,306,797,301,986,260"/>
+<area shape="rect" title=" " alt="" coords="961,308,1103,336"/>
+<area shape="poly" title=" " alt="" coords="1040,259,1037,294,1033,291,1037,263"/>
+<area shape="poly" title=" " alt="" coords="1082,258,1222,303,1217,303,1082,263"/>
+<area shape="poly" title=" " alt="" coords="1063,258,1092,279,1117,306,1138,348,1153,392,1167,471,1162,468,1148,394,1133,350,1112,310,1088,283,1062,263"/>
+<area shape="poly" title=" " alt="" coords="1111,251,1651,305,1678,319,1702,333,1781,362,1856,388,1851,387,1779,368,1700,338,1675,323,1650,311,1111,257"/>
+<area shape="poly" title=" " alt="" coords="662,337,420,391,418,386,667,335"/>
+<area shape="rect" title=" " alt="" coords="496,392,645,420"/>
+<area shape="poly" title=" " alt="" coords="704,335,610,387,608,382,699,337"/>
+<area shape="rect" title=" " alt="" coords="670,392,898,420"/>
+<area shape="poly" title=" " alt="" coords="737,334,769,380,764,379,735,339"/>
+<area shape="poly" title=" " alt="" coords="1166,183,1165,221,1168,240,1176,259,1197,282,1225,302,1220,301,1194,286,1171,261,1163,242,1160,221,1162,187"/>
+<area shape="poly" title=" " alt="" coords="1233,182,1459,229,1453,229,1233,188"/>
+<area shape="poly" title=" " alt="" coords="1081,186,803,232,801,227,1086,184"/>
+<area shape="poly" title=" " alt="" coords="1187,182,1250,224,1245,223,1186,188"/>
+<area shape="poly" title=" " alt="" coords="1446,257,804,316,803,311,1451,254"/>
+<area shape="poly" title=" " alt="" coords="1518,260,1388,338,1339,352,1298,355,1259,361,1240,370,1219,386,1202,404,1190,426,1174,472,1170,468,1185,424,1198,401,1216,382,1237,366,1258,356,1297,349,1338,346,1386,333,1513,261"/>
+<area shape="rect" href="_belos_stub_tsqr_adapter_8hpp.html" title="&quot;Stub&quot; TSQR adapter for unsupported multivector types." alt="" coords="1449,308,1639,336"/>
+<area shape="poly" title=" " alt="" coords="1540,258,1544,294,1539,291,1537,263"/>
+<area shape="rect" title=" " alt="" coords="1714,308,1881,336"/>
+<area shape="poly" title=" " alt="" coords="1584,258,1739,303,1734,303,1584,263"/>
+<area shape="rect" href="_belos_dense_mat_traits_8hpp.html" title=" " alt="" coords="1956,308,2142,336"/>
+<area shape="poly" title=" " alt="" coords="1626,257,1945,305,1940,305,1626,263"/>
+<area shape="poly" title=" " alt="" coords="1446,331,1387,338,1133,351,935,357,737,366,484,386,437,392,436,387,484,381,737,360,935,352,1133,346,1387,333,1451,331"/>
+<area shape="poly" title=" " alt="" coords="1604,334,1846,388,1841,388,1604,339"/>
+<area shape="rect" title=" " alt="" coords="1576,384,1803,428"/>
+<area shape="poly" title=" " alt="" coords="1568,334,1640,376,1635,375,1567,339"/>
+<area shape="rect" title=" " alt="" coords="1230,392,1442,420"/>
+<area shape="poly" title=" " alt="" coords="1513,336,1384,389,1383,384,1508,337"/>
+<area shape="rect" title=" " alt="" coords="1467,392,1552,420"/>
+<area shape="poly" title=" " alt="" coords="1541,335,1522,380,1519,376,1536,338"/>
+<area shape="poly" title=" " alt="" coords="2052,334,2050,383,2041,409,2024,430,2008,440,1982,448,1906,462,1806,473,1690,482,1447,493,1248,499,1248,493,1447,488,1689,477,1805,468,1905,457,1980,443,2006,435,2021,426,2036,406,2045,382,2048,338"/>
+<area shape="poly" title=" " alt="" coords="2031,335,1953,386,1952,381,2026,337"/>
+<area shape="rect" href="_belos_dense_solver_8hpp.html" title="Virtual base class which defines solvers for dense matrix type." alt="" coords="2085,392,2251,420"/>
+<area shape="poly" title=" " alt="" coords="2069,334,2139,384,2134,382,2068,339"/>
+<area shape="poly" title=" " alt="" coords="2114,420,2067,431,1835,458,1605,478,1248,497,1248,492,1604,472,1834,453,2066,426,2109,421"/>
+<area shape="rect" title=" " alt="" coords="2075,485,2261,512"/>
+<area shape="poly" title=" " alt="" coords="2170,418,2170,471,2166,468,2166,422"/>
+<area shape="poly" title=" " alt="" coords="676,260,387,388,385,383,671,261"/>
+<area shape="poly" title=" " alt="" coords="709,258,721,294,716,292,707,263"/>
+<area shape="poly" title=" " alt="" coords="310,258,351,276,369,290,384,307,390,326,387,346,378,365,366,383,363,379,374,363,382,344,385,326,379,309,365,294,349,281,311,263"/>
+<area shape="poly" title=" " alt="" coords="325,258,652,307,648,311,325,263"/>
+<area shape="poly" title=" " alt="" coords="300,258,354,277,404,306,421,322,431,338,444,370,457,400,469,413,485,426,518,437,576,447,740,466,1087,493,1082,493,739,471,575,452,517,442,483,431,465,417,453,403,439,372,427,340,416,325,401,310,352,281,301,263"/>
+<area shape="rect" title=" " alt="" coords="145,308,370,336"/>
+<area shape="poly" title=" " alt="" coords="242,258,252,294,247,293,240,263"/>
+<area shape="poly" title=" " alt="" coords="498,172,402,175,291,184,240,192,194,203,158,217,134,234,118,259,113,283,119,308,134,334,157,358,186,375,217,388,252,398,247,399,216,393,183,380,154,362,130,337,114,310,108,283,113,257,130,231,155,212,193,197,239,187,291,179,401,170,503,170"/>
+<area shape="poly" title=" " alt="" coords="654,181,957,230,952,232,654,187"/>
+<area shape="poly" title=" " alt="" coords="579,182,587,220,595,240,606,258,634,282,668,302,663,302,631,287,602,262,590,243,582,222,577,187"/>
+<area shape="rect" title=" " alt="" coords="354,232,539,260"/>
+<area shape="poly" title=" " alt="" coords="552,186,484,227,482,222,556,184"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -210,7 +218,7 @@ Classes</h2></td></tr>
 <tr class="memitem:Belos_3A_3ATFQMRIterState_3C_20ScalarType_2C_20MV_20_3E" id="r_Belos_3A_3ATFQMRIterState_3C_20ScalarType_2C_20MV_20_3E"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_belos_1_1_t_f_q_m_r_iter_state.html">Belos::TFQMRIterState&lt; ScalarType, MV &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure to contain pointers to <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html" title="This class implements the preconditioned transpose-free QMR algorithm for solving non-Hermitian linea...">TFQMRIter</a> state variables.  <a href="struct_belos_1_1_t_f_q_m_r_iter_state.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Belos_3A_3ATFQMRIterateFailure" id="r_Belos_3A_3ATFQMRIterateFailure"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_belos_1_1_t_f_q_m_r_iterate_failure.html">Belos::TFQMRIterateFailure</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_belos_1_1_t_f_q_m_r_iterate_failure.html" title="TFQMRIterateFailure is thrown when the TFQMRIter object is unable to compute the next iterate in the ...">TFQMRIterateFailure</a> is thrown when the <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html" title="This class implements the preconditioned transpose-free QMR algorithm for solving non-Hermitian linea...">TFQMRIter</a> object is unable to compute the next iterate in the <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html#a1f6a8c5907eee6eb257f5712526935f6" title="This method performs TFQMR iterations until the status test indicates the need to stop or an error oc...">TFQMRIter::iterate()</a> routine.  <a href="class_belos_1_1_t_f_q_m_r_iterate_failure.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_belos_1_1_t_f_q_m_r_iterate_failure.html" title="TFQMRIterateFailure is thrown when the TFQMRIter object is unable to compute the next iterate in the ...">TFQMRIterateFailure</a> is thrown when the <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html" title="This class implements the preconditioned transpose-free QMR algorithm for solving non-Hermitian linea...">TFQMRIter</a> object is unable to compute the next iterate in the <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html#a82781ed7a7f9685e503381cbd2aee41b" title="This method performs TFQMR iterations until the status test indicates the need to stop or an error oc...">TFQMRIter::iterate()</a> routine.  <a href="class_belos_1_1_t_f_q_m_r_iterate_failure.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Belos_3A_3ATFQMRIter_3C_20ScalarType_2C_20MV_2C_20OP_2C_20DM_20_3E" id="r_Belos_3A_3ATFQMRIter_3C_20ScalarType_2C_20MV_2C_20OP_2C_20DM_20_3E"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html">Belos::TFQMRIter&lt; ScalarType, MV, OP, DM &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">This class implements the preconditioned transpose-free QMR algorithm for solving non-Hermitian linear systems of equations Ax = b, where b is the right-hand side vector and x is the corresponding solution.  <a href="class_belos_1_1_t_f_q_m_r_iter.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">

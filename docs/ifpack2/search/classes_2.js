@@ -25,6 +25,8 @@ var searchData=
   ['containerfactory_22',['ContainerFactory',['../struct_ifpack2_1_1_container_factory.html',1,'Ifpack2']]],
   ['containerimpl_23',['ContainerImpl',['../class_ifpack2_1_1_container_impl.html',1,'Ifpack2']]],
   ['containerimpl_3c_20matrixtype_2c_20inversetype_3a_3ascalar_5ftype_20_3e_24',['ContainerImpl&lt; MatrixType, InverseType::scalar_type &gt;',['../class_ifpack2_1_1_container_impl.html',1,'Ifpack2']]],
-  ['customsolverfactory_25',['CustomSolverFactory',['../../../../belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]],
-  ['customsolverfactory_3c_20scalar_2c_20mv_2c_20op_2c_20dm_20_3e_26',['CustomSolverFactory&lt; Scalar, MV, OP, DM &gt;',['../../../../belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]]
+  ['currentsolutionprovider_25',['CurrentSolutionProvider',['../../../../belos/doc/html/class_belos_1_1_current_solution_provider.html',1,'Belos']]],
+  ['currentsolutionprovider_3c_20scalartype_2c_20mv_2c_20op_2c_20dm_20_3e_26',['CurrentSolutionProvider&lt; ScalarType, MV, OP, DM &gt;',['../../../../belos/doc/html/class_belos_1_1_current_solution_provider.html',1,'Belos']]],
+  ['customsolverfactory_27',['CustomSolverFactory',['../../../../belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]],
+  ['customsolverfactory_3c_20scalar_2c_20mv_2c_20op_2c_20dm_20_3e_28',['CustomSolverFactory&lt; Scalar, MV, OP, DM &gt;',['../../../../belos/doc/html/class_belos_1_1_custom_solver_factory.html',1,'Belos']]]
 ];

@@ -91,6 +91,6 @@ var searchData=
   ['crsmatrixmultiplyop_88',['CrsMatrixMultiplyOp',['../class_tpetra_1_1_crs_matrix_multiply_op.html#ab490fdab5284f8c6c4f0bac2a1e75c14',1,'Tpetra::CrsMatrixMultiplyOp']]],
   ['crsmatrixreplacevalues_5fsortedsortedlinear_89',['crsMatrixReplaceValues_sortedSortedLinear',['../namespace_tpetra_1_1_details.html#a07fe7341b30fdc3ebd65e34380257881',1,'Tpetra::Details']]],
   ['crsmatrixsumintovalues_5fsortedsortedlinear_90',['crsMatrixSumIntoValues_sortedSortedLinear',['../namespace_tpetra_1_1_details.html#abc6bd3bea93b83a05e8d9c638258b957',1,'Tpetra::Details']]],
-  ['crssingletonfilter_5flinearproblem_91',['CrsSingletonFilter_LinearProblem',['../class_tpetra_1_1_crs_singleton_filter___linear_problem.html#ab85818835b2ab9d463936cc05627fb2e',1,'Tpetra::CrsSingletonFilter_LinearProblem']]],
+  ['crssingletonfilter_5flinearproblem_91',['CrsSingletonFilter_LinearProblem',['../class_tpetra_1_1_crs_singleton_filter___linear_problem.html#a604704788a440ff70bfb98db1b0a7c6e',1,'Tpetra::CrsSingletonFilter_LinearProblem']]],
   ['cudalaunchblocking_92',['cudaLaunchBlocking',['../class_tpetra_1_1_details_1_1_behavior.html#a34d297003a58a4e545549be954d84ff7',1,'Tpetra::Details::Behavior']]]
 ];

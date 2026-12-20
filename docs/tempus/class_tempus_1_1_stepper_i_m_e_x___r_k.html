@@ -271,20 +271,20 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperIMEX_RK&lt; Scalar &gt;</div><p>Implicit-Explicit Runge-Kutta (IMEX-RK) time stepper. </p>
-<p>For the implicit ODE system, <picture><source srcset="form_110_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \mathcal{F}(\dot{x},x,t) = 0 $" src="form_110.png" width="74" height="14"/></picture>, we need to specialize this in order to separate the explicit, implicit, and temporal terms for the IMEX-RK time stepper,   </p><p class="formulaDsp">
-<picture><source srcset="form_111_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   M(x,t)\, \dot{x}(x,t) + G(x,t) + F(x,t) = 0
-\&zwj;]" src="form_111.png" width="204" height="14"/></picture>
+<p>For the implicit ODE system, <picture><source srcset="form_172_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \mathcal{F}(\dot{x},x,t) = 0 $" src="form_172.png"/></picture>, we need to specialize this in order to separate the explicit, implicit, and temporal terms for the IMEX-RK time stepper,   </p><p class="formulaDsp">
+<picture><source srcset="form_173_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   M(x,t)\, \dot{x}(x,t) + G(x,t) + F(x,t) = 0
+\&zwj;]" src="form_173.png"/></picture>
 </p>
 <p> or   </p><p class="formulaDsp">
-<picture><source srcset="form_112_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{G}(\dot{x},x,t) + F(x,t) = 0,
-\&zwj;]" src="form_112.png" width="126" height="14"/></picture>
+<picture><source srcset="form_174_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{G}(\dot{x},x,t) + F(x,t) = 0,
+\&zwj;]" src="form_174.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_113_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{G}(\dot{x},x,t) = M(x,t)\, \dot{x} + G(x,t)$" src="form_113.png" width="165" height="14"/></picture>, <picture><source srcset="form_114_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M(x,t)$" src="form_114.png" width="39" height="14"/></picture> is the mass matrix, <picture><source srcset="form_115_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$F(x,t)$" src="form_115.png" width="35" height="14"/></picture> is the operator representing the "slow" physics (and is evolved explicitly), and <picture><source srcset="form_116_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$G(x,t)$" src="form_116.png" width="35" height="14"/></picture> is the operator representing the "fast" physics (and is evolved implicitly). Additionally, we assume that the mass matrix is invertible, so that   </p><p class="formulaDsp">
-<picture><source srcset="form_117_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x}(x,t) + g(x,t) + f(x,t) = 0
-\&zwj;]" src="form_117.png" width="156" height="14"/></picture>
+<p> where <picture><source srcset="form_175_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{G}(\dot{x},x,t) = M(x,t)\, \dot{x} + G(x,t)$" src="form_175.png"/></picture>, <picture><source srcset="form_176_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$M(x,t)$" src="form_176.png"/></picture> is the mass matrix, <picture><source srcset="form_177_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$F(x,t)$" src="form_177.png"/></picture> is the operator representing the "slow" physics (and is evolved explicitly), and <picture><source srcset="form_178_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$G(x,t)$" src="form_178.png"/></picture> is the operator representing the "fast" physics (and is evolved implicitly). Additionally, we assume that the mass matrix is invertible, so that   </p><p class="formulaDsp">
+<picture><source srcset="form_179_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x}(x,t) + g(x,t) + f(x,t) = 0
+\&zwj;]" src="form_179.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_118_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(x,t) = M(x,t)^{-1}\, F(x,t)$" src="form_118.png" width="143" height="15"/></picture>, and <picture><source srcset="form_119_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$g(x,t) = M(x,t)^{-1}\, G(x,t)$" src="form_119.png" width="143" height="15"/></picture>. Using Butcher tableaus for the explicit and implicit terms,         </p><p class="formulaDsp">
-<picture><source srcset="form_120_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|c}
+<p> where <picture><source srcset="form_180_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(x,t) = M(x,t)^{-1}\, F(x,t)$" src="form_180.png"/></picture>, and <picture><source srcset="form_181_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$g(x,t) = M(x,t)^{-1}\, G(x,t)$" src="form_181.png"/></picture>. Using Butcher tableaus for the explicit and implicit terms,         </p><p class="formulaDsp">
+<picture><source srcset="form_182_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|c}
    \hat{c} &amp; \hat{a} \\ \hline
            &amp; \hat{b}^T
  \end{array}
@@ -292,10 +292,10 @@ class Tempus::StepperIMEX_RK&lt; Scalar &gt;</div><p>Implicit-Explicit Runge-Kut
  \begin{array}{c|c}
    c &amp; a \\ \hline
      &amp; b^T
- \end{array}, \&zwj;]" src="form_120.png" width="146" height="34"/></picture>
+ \end{array}, \&zwj;]" src="form_182.png"/></picture>
 </p>
-<p> respectively, the basic IMEX-RK method for <picture><source srcset="form_63_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$s$" src="form_63.png" width="5" height="6"/></picture>-stages can be written as         </p><p class="formulaDsp">
-<picture><source srcset="form_121_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{rcll}
+<p> respectively, the basic IMEX-RK method for <picture><source srcset="form_105_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$s$" src="form_105.png"/></picture>-stages can be written as         </p><p class="formulaDsp">
+<picture><source srcset="form_183_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{rcll}
    X_i &amp; = &amp; x_{n-1}
     - \Delta t \sum_{j=1}^{i-1} \hat{a}_{ij}\, f(X_j,\hat{t}_j)
     - \Delta t \sum_{j=1}^i           a_{ij}\, g(X_j,t_j)
@@ -303,70 +303,70 @@ class Tempus::StepperIMEX_RK&lt; Scalar &gt;</div><p>Implicit-Explicit Runge-Kut
    x_n &amp; = &amp; x_{n-1}
     - \Delta t \sum_{i=1}^s \hat{b}_{i}\, f(X_i,\hat{t}_i)
     - \Delta t \sum_{i=1}^s       b_{i}\, g(X_i,t_i) &amp;
- \end{array} \&zwj;]" src="form_121.png" width="424" height="35"/></picture>
+ \end{array} \&zwj;]" src="form_183.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_122_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\hat{t}_i = t_{n-1}+\hat{c}_i\Delta t$" src="form_122.png" width="90" height="14"/></picture> and <picture><source srcset="form_123_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i = t_{n-1}+c_i\Delta t$" src="form_123.png" width="90" height="13"/></picture>. Note that the "slow" explicit physics, <picture><source srcset="form_124_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(X_j,\hat{t}_j)$" src="form_124.png" width="48" height="15"/></picture>, is evaluated at the explicit stage time, <picture><source srcset="form_125_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\hat{t}_j$" src="form_125.png" width="10" height="15"/></picture>, and the "fast" implicit physics, <picture><source srcset="form_126_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$g(X_j,t_j)$" src="form_126.png" width="48" height="14"/></picture>, is evaluated at the implicit stage time, <picture><source srcset="form_127_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_j$" src="form_127.png" width="10" height="13"/></picture>. We can write the stage solution, <picture><source srcset="form_87_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$X_i$" src="form_87.png" width="15" height="13"/></picture>, as   </p><p class="formulaDsp">
-<picture><source srcset="form_128_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   X_i = \tilde{X} - a_{ii} \Delta t\, g(X_i,t_i)
-\&zwj;]" src="form_128.png" width="134" height="16"/></picture>
+<p> where <picture><source srcset="form_184_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\hat{t}_i = t_{n-1}+\hat{c}_i\Delta t$" src="form_184.png"/></picture> and <picture><source srcset="form_185_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i = t_{n-1}+c_i\Delta t$" src="form_185.png"/></picture>. Note that the "slow" explicit physics, <picture><source srcset="form_186_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(X_j,\hat{t}_j)$" src="form_186.png"/></picture>, is evaluated at the explicit stage time, <picture><source srcset="form_187_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\hat{t}_j$" src="form_187.png"/></picture>, and the "fast" implicit physics, <picture><source srcset="form_188_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$g(X_j,t_j)$" src="form_188.png"/></picture>, is evaluated at the implicit stage time, <picture><source srcset="form_189_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_j$" src="form_189.png"/></picture>. We can write the stage solution, <picture><source srcset="form_129_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$X_i$" src="form_129.png"/></picture>, as   </p><p class="formulaDsp">
+<picture><source srcset="form_190_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   X_i = \tilde{X} - a_{ii} \Delta t\, g(X_i,t_i)
+\&zwj;]" src="form_190.png"/></picture>
 </p>
 <p> where    </p><p class="formulaDsp">
-<picture><source srcset="form_129_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{X} = x_{n-1} - \Delta t \sum_{j=1}^{i-1}
+<picture><source srcset="form_191_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{X} = x_{n-1} - \Delta t \sum_{j=1}^{i-1}
        \left(\hat{a}_{ij}\, f(X_j,\hat{t}_j) + a_{ij}\, g(X_j,t_j)\right)
-\&zwj;]" src="form_129.png" width="263" height="39"/></picture>
+\&zwj;]" src="form_191.png"/></picture>
 </p>
 <p> Rewriting this in a form for Newton-type solvers, the implicit ODE is   </p><p class="formulaDsp">
-<picture><source srcset="form_130_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{G}(\tilde{\dot{X}},X_i,t_i) = \tilde{\dot{X}} + g(X_i,t_i) = 0
-\&zwj;]" src="form_130.png" width="174" height="19"/></picture>
+<picture><source srcset="form_192_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{G}(\tilde{\dot{X}},X_i,t_i) = \tilde{\dot{X}} + g(X_i,t_i) = 0
+\&zwj;]" src="form_192.png"/></picture>
 </p>
-<p> where we have defined a pseudo time derivative, <picture><source srcset="form_131_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\tilde{\dot{X}}$" src="form_131.png" width="13" height="16"/></picture>,    </p><p class="formulaDsp">
-<picture><source srcset="form_132_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{\dot{X}} \equiv \frac{X_i - \tilde{X}}{a_{ii} \Delta t}
+<p> where we have defined a pseudo time derivative, <picture><source srcset="form_193_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\tilde{\dot{X}}$" src="form_193.png"/></picture>,    </p><p class="formulaDsp">
+<picture><source srcset="form_194_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{\dot{X}} \equiv \frac{X_i - \tilde{X}}{a_{ii} \Delta t}
    \quad \quad \left[ = -g(X_i,t_i)\right]
-\&zwj;]" src="form_132.png" width="173" height="31"/></picture>
+\&zwj;]" src="form_194.png"/></picture>
 </p>
-<p> that can be used with the implicit solve but is <b>not</b> the stage time derivative, <picture><source srcset="form_133_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}_i$" src="form_133.png" width="15" height="15"/></picture>. (Note that <picture><source srcset="form_131_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\tilde{\dot{X}}$" src="form_131.png" width="13" height="16"/></picture> can be interpreted as the rate of change of the solution due to the implicit "fast" physics, and the "mass" version of the implicit ODE,  <picture><source srcset="form_134_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{G}(\tilde{\dot{X}},X_i,t) = M(X_i,t_i)\, \tilde{\dot{X}}
- + G(X_i,t_i) = 0$" src="form_134.png" width="228" height="19"/></picture>, can also be used to solve for <picture><source srcset="form_131_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\tilde{\dot{X}}$" src="form_131.png" width="13" height="16"/></picture>).</p>
-<p>To obtain the stage time derivative, <picture><source srcset="form_133_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}_i$" src="form_133.png" width="15" height="15"/></picture>, we can evaluate the governing equation at the implicit stage time, <picture><source srcset="form_135_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i$" src="form_135.png" width="9" height="11"/></picture>,   </p><p class="formulaDsp">
-<picture><source srcset="form_136_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_i(X_i,t_i) + g(X_i,t_i) + f(X_i,t_i) = 0
-\&zwj;]" src="form_136.png" width="196" height="16"/></picture>
+<p> that can be used with the implicit solve but is <b>not</b> the stage time derivative, <picture><source srcset="form_195_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}_i$" src="form_195.png"/></picture>. (Note that <picture><source srcset="form_193_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\tilde{\dot{X}}$" src="form_193.png"/></picture> can be interpreted as the rate of change of the solution due to the implicit "fast" physics, and the "mass" version of the implicit ODE,  <picture><source srcset="form_196_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{G}(\tilde{\dot{X}},X_i,t) = M(X_i,t_i)\, \tilde{\dot{X}}
+ + G(X_i,t_i) = 0$" src="form_196.png"/></picture>, can also be used to solve for <picture><source srcset="form_193_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\tilde{\dot{X}}$" src="form_193.png"/></picture>).</p>
+<p>To obtain the stage time derivative, <picture><source srcset="form_195_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}_i$" src="form_195.png"/></picture>, we can evaluate the governing equation at the implicit stage time, <picture><source srcset="form_197_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i$" src="form_197.png"/></picture>,   </p><p class="formulaDsp">
+<picture><source srcset="form_198_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_i(X_i,t_i) + g(X_i,t_i) + f(X_i,t_i) = 0
+\&zwj;]" src="form_198.png"/></picture>
 </p>
-<p> Note that even the explicit term, <picture><source srcset="form_137_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(X_i,t_i)$" src="form_137.png" width="45" height="14"/></picture>, is evaluated at the implicit stage time, <picture><source srcset="form_135_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i$" src="form_135.png" width="9" height="11"/></picture>. Solving for <picture><source srcset="form_133_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}_i$" src="form_133.png" width="15" height="15"/></picture>, we find    </p><p class="formulaDsp">
-<picture><source srcset="form_138_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{X}(X_i,t_i) &amp; = &amp; - g(X_i,t_i) - f(X_i,t_i) \\
+<p> Note that even the explicit term, <picture><source srcset="form_199_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(X_i,t_i)$" src="form_199.png"/></picture>, is evaluated at the implicit stage time, <picture><source srcset="form_197_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i$" src="form_197.png"/></picture>. Solving for <picture><source srcset="form_195_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}_i$" src="form_195.png"/></picture>, we find    </p><p class="formulaDsp">
+<picture><source srcset="form_200_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{X}(X_i,t_i) &amp; = &amp; - g(X_i,t_i) - f(X_i,t_i) \\
    \dot{X}(X_i,t_i) &amp; = &amp; \tilde{\dot{X}} - f(X_i,t_i)
-\end{eqnarray*}" src="form_138.png" width="199" height="39"/></picture>
+\end{eqnarray*}" src="form_200.png"/></picture>
 </p>
-<p><b> Iteration Matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>.</b> Recalling that the definition of the iteration matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>, is    </p><p class="formulaDsp">
-<picture><source srcset="form_45_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
+<p><b> Iteration Matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>.</b> Recalling that the definition of the iteration matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>, is    </p><p class="formulaDsp">
+<picture><source srcset="form_87_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
      + \beta  \frac{\partial \mathcal{F}_n}{\partial x_n},
-\&zwj;]" src="form_45.png" width="116" height="29"/></picture>
+\&zwj;]" src="form_87.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_46_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}, $" src="form_46.png" width="68" height="20"/></picture> and <picture><source srcset="form_47_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta \equiv \frac{\partial x_n}{\partial x_n} = 1$" src="form_47.png" width="69" height="19"/></picture>. For the stage solutions, we are solving   </p><p class="formulaDsp">
-<picture><source srcset="form_139_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{G} = \tilde{\dot{X}} + g(X_i,t_i) = 0.
-\&zwj;]" src="form_139.png" width="121" height="19"/></picture>
+<p> where <picture><source srcset="form_88_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}, $" src="form_88.png"/></picture> and <picture><source srcset="form_89_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta \equiv \frac{\partial x_n}{\partial x_n} = 1$" src="form_89.png"/></picture>. For the stage solutions, we are solving   </p><p class="formulaDsp">
+<picture><source srcset="form_201_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{G} = \tilde{\dot{X}} + g(X_i,t_i) = 0.
+\&zwj;]" src="form_201.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_140_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n \rightarrow \mathcal{G}$" src="form_140.png" width="44" height="13"/></picture>, <picture><source srcset="form_82_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n \rightarrow X_{i}$" src="form_82.png" width="49" height="13"/></picture>, and <picture><source srcset="form_141_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_n(x_n) \rightarrow \tilde{\dot{X}}(X_{i})$" src="form_141.png" width="93" height="19"/></picture>. The time derivative for the implicit solves is   </p><p class="formulaDsp">
-<picture><source srcset="form_142_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{\dot{X}} \equiv \frac{X_i - \tilde{X}}{a_{ii} \Delta t}
-\&zwj;]" src="form_142.png" width="71" height="31"/></picture>
+<p> where <picture><source srcset="form_202_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n \rightarrow \mathcal{G}$" src="form_202.png"/></picture>, <picture><source srcset="form_124_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n \rightarrow X_{i}$" src="form_124.png"/></picture>, and <picture><source srcset="form_203_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_n(x_n) \rightarrow \tilde{\dot{X}}(X_{i})$" src="form_203.png"/></picture>. The time derivative for the implicit solves is   </p><p class="formulaDsp">
+<picture><source srcset="form_204_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{\dot{X}} \equiv \frac{X_i - \tilde{X}}{a_{ii} \Delta t}
+\&zwj;]" src="form_204.png"/></picture>
 </p>
-<p> and we can determine that <picture><source srcset="form_85_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha = \frac{1}{a_{ii} \Delta t} $" src="form_85.png" width="51" height="18"/></picture> and <picture><source srcset="form_50_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta = 1 $" src="form_50.png" width="31" height="13"/></picture>, and therefore write     </p><p class="formulaDsp">
-<picture><source srcset="form_143_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \frac{1}{a_{ii} \Delta t}
+<p> and we can determine that <picture><source srcset="form_127_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha = \frac{1}{a_{ii} \Delta t} $" src="form_127.png"/></picture> and <picture><source srcset="form_92_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta = 1 $" src="form_92.png"/></picture>, and therefore write     </p><p class="formulaDsp">
+<picture><source srcset="form_205_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \frac{1}{a_{ii} \Delta t}
        \frac{\partial \mathcal{G}}{\partial \tilde{\dot{X}}}
      + \frac{\partial \mathcal{G}}{\partial X_i}.
-\&zwj;]" src="form_143.png" width="126" height="33"/></picture>
+\&zwj;]" src="form_205.png"/></picture>
 </p>
-<p><b>Explicit Stage in the Implicit Tableau.</b> For the special case of an explicit stage in the implicit tableau, <picture><source srcset="form_144_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii}=0$" src="form_144.png" width="36" height="11"/></picture>, we find that the stage solution, <picture><source srcset="form_87_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$X_i$" src="form_87.png" width="15" height="13"/></picture>, is    </p><p class="formulaDsp">
-<picture><source srcset="form_145_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[    X_i = x_{n-1} - \Delta t\,\sum_{j=1}^{i-1} \left(
+<p><b>Explicit Stage in the Implicit Tableau.</b> For the special case of an explicit stage in the implicit tableau, <picture><source srcset="form_206_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii}=0$" src="form_206.png"/></picture>, we find that the stage solution, <picture><source srcset="form_129_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$X_i$" src="form_129.png"/></picture>, is    </p><p class="formulaDsp">
+<picture><source srcset="form_207_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[    X_i = x_{n-1} - \Delta t\,\sum_{j=1}^{i-1} \left(
       \hat{a}_{ij}\,f(X_j,\hat{t}_j) + a_{ij}\,g(X_j,t_j) \right) = \tilde{X}
-\&zwj;]" src="form_145.png" width="296" height="39"/></picture>
+\&zwj;]" src="form_207.png"/></picture>
 </p>
-<p> and the time derivative of the stage solution, <picture><source srcset="form_146_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}(X_i,t_i)$" src="form_146.png" width="50" height="16"/></picture>, is   </p><p class="formulaDsp">
-<picture><source srcset="form_147_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_i(X_i,t_i) = - g(X_i,t_i) - f(X_i,t_i)
-\&zwj;]" src="form_147.png" width="185" height="16"/></picture>
+<p> and the time derivative of the stage solution, <picture><source srcset="form_208_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{X}(X_i,t_i)$" src="form_208.png"/></picture>, is   </p><p class="formulaDsp">
+<picture><source srcset="form_209_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_i(X_i,t_i) = - g(X_i,t_i) - f(X_i,t_i)
+\&zwj;]" src="form_209.png"/></picture>
 </p>
-<p> and again note that the explicit term, <picture><source srcset="form_137_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(X_i,t_i)$" src="form_137.png" width="45" height="14"/></picture>, is evaluated at the implicit stage time, <picture><source srcset="form_135_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i$" src="form_135.png" width="9" height="11"/></picture>.</p>
+<p> and again note that the explicit term, <picture><source srcset="form_199_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$f(X_i,t_i)$" src="form_199.png"/></picture>, is evaluated at the implicit stage time, <picture><source srcset="form_197_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_i$" src="form_197.png"/></picture>.</p>
 <p><b> IMEX-RK Algorithm </b></p>
 <p>The single-timestep algorithm for IMEX-RK is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_148_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
+<picture><source srcset="form_210_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
    \rule{5in}{0.4pt} \\
    {\bf Algorithm} IMEX-RK \\
    \rule{5in}{0.4pt} \vspace{-15pt}
@@ -407,7 +407,7 @@ appAction.execute(solutionHistory, stepper, END\_STAGE)} \item {\bf end for}
    \end{enumerate}
    \vspace{-10pt} \rule{5in}{0.4pt}
    }
-\end{center}" src="form_148.png" width="451" height="528"/></picture>
+\end{center}" src="form_210.png"/></picture>
 </p>
 <p>The following table contains the pre-coded IMEX-RK tableaus. </p><a class="anchor" id="multi_row"></a>
 <table class="doxtable">
@@ -416,106 +416,106 @@ appAction.execute(solutionHistory, stepper, END\_STAGE)} \item {\bf end for}
 <th>Name </th><th>Order </th><th>Implicit Tableau </th><th>Explicit Tableau </th></tr>
 <tr>
 <td>IMEX RK 1st order </td><td>1st </td><td><p class="formulaDsp">
-<picture><source srcset="form_149_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
+<picture><source srcset="form_211_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
             0 &amp; 0 &amp; 0 \\
             1 &amp; 0 &amp; 1 \\ \hline
               &amp; 0 &amp; 1
-          \end{array} \&zwj;]" src="form_149.png" width="58" height="48"/></picture>
+          \end{array} \&zwj;]" src="form_211.png"/></picture>
 </p>
  </td><td><p class="formulaDsp">
-<picture><source srcset="form_150_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
+<picture><source srcset="form_212_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
             0 &amp; 0 &amp; 0 \\
             1 &amp; 1 &amp; 0 \\ \hline
               &amp; 1 &amp; 0
-          \end{array} \&zwj;]" src="form_150.png" width="58" height="48"/></picture>
+          \end{array} \&zwj;]" src="form_212.png"/></picture>
 </p>
  </td></tr>
 <tr>
 <td>SSP1_111 </td><td>1st </td><td><p class="formulaDsp">
-<picture><source srcset="form_151_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|c}
+<picture><source srcset="form_213_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|c}
             1 &amp; 1 \\ \hline
               &amp; 1
-          \end{array} \&zwj;]" src="form_151.png" width="39" height="33"/></picture>
+          \end{array} \&zwj;]" src="form_213.png"/></picture>
 </p>
  </td><td><p class="formulaDsp">
-<picture><source srcset="form_152_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|c}
+<picture><source srcset="form_214_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|c}
             0 &amp; 0 \\ \hline
               &amp; 1
-          \end{array} \&zwj;]" src="form_152.png" width="39" height="33"/></picture>
+          \end{array} \&zwj;]" src="form_214.png"/></picture>
 </p>
  </td></tr>
 <tr>
 <td>IMEX RK SSP2<br  />
  SSP2_222_L<br  />
- <picture><source srcset="form_153_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = 1-1/\sqrt{2}$" src="form_153.png" width="76" height="15"/></picture> </td><td>2nd </td><td><p class="formulaDsp">
-<picture><source srcset="form_154_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
+ <picture><source srcset="form_215_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = 1-1/\sqrt{2}$" src="form_215.png"/></picture> </td><td>2nd </td><td><p class="formulaDsp">
+<picture><source srcset="form_216_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
             \gamma   &amp; \gamma &amp; 0 \\
             1-\gamma &amp; 1-2\gamma &amp; \gamma \\ \hline
                      &amp; 1/2       &amp; 1/2
-          \end{array} \&zwj;]" src="form_154.png" width="121" height="48"/></picture>
+          \end{array} \&zwj;]" src="form_216.png"/></picture>
 </p>
  </td><td><p class="formulaDsp">
-<picture><source srcset="form_155_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
+<picture><source srcset="form_217_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
             0 &amp; 0   &amp; 0 \\
             1 &amp; 1   &amp; 0 \\ \hline
               &amp; 1/2 &amp; 1/2
-          \end{array} \&zwj;]" src="form_155.png" width="83" height="48"/></picture>
+          \end{array} \&zwj;]" src="form_217.png"/></picture>
 </p>
  </td></tr>
 <tr>
 <td>SSP2_222<br  />
  SSP2_222_A<br  />
- <picture><source srcset="form_156_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = 1/2$" src="form_156.png" width="44" height="14"/></picture> </td><td>2nd </td><td><p class="formulaDsp">
-<picture><source srcset="form_154_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
+ <picture><source srcset="form_218_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = 1/2$" src="form_218.png"/></picture> </td><td>2nd </td><td><p class="formulaDsp">
+<picture><source srcset="form_216_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
             \gamma   &amp; \gamma &amp; 0 \\
             1-\gamma &amp; 1-2\gamma &amp; \gamma \\ \hline
                      &amp; 1/2       &amp; 1/2
-          \end{array} \&zwj;]" src="form_154.png" width="121" height="48"/></picture>
+          \end{array} \&zwj;]" src="form_216.png"/></picture>
 </p>
  </td><td><p class="formulaDsp">
-<picture><source srcset="form_155_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
+<picture><source srcset="form_217_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|cc}
             0 &amp; 0   &amp; 0 \\
             1 &amp; 1   &amp; 0 \\ \hline
               &amp; 1/2 &amp; 1/2
-          \end{array} \&zwj;]" src="form_155.png" width="83" height="48"/></picture>
+          \end{array} \&zwj;]" src="form_217.png"/></picture>
 </p>
  </td></tr>
 <tr>
 <td>IMEX RK SSP3<br  />
  SSP3_332<br  />
- <picture><source srcset="form_157_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = 1/ (2 + \sqrt{2})$" src="form_157.png" width="84" height="15"/></picture> </td><td>3rd </td><td><p class="formulaDsp">
-<picture><source srcset="form_158_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
+ <picture><source srcset="form_219_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = 1/ (2 + \sqrt{2})$" src="form_219.png"/></picture> </td><td>3rd </td><td><p class="formulaDsp">
+<picture><source srcset="form_220_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
             0  &amp;  0  &amp;     &amp;     \\
             1  &amp;  1  &amp;  0  &amp;     \\
            1/2 &amp; 1/4 &amp; 1/4 &amp;  0  \\ \hline
-               &amp; 1/6 &amp; 1/6 &amp; 4/6  \end{array} \&zwj;]" src="form_158.png" width="126" height="61"/></picture>
+               &amp; 1/6 &amp; 1/6 &amp; 4/6  \end{array} \&zwj;]" src="form_220.png"/></picture>
 </p>
  </td><td><p class="formulaDsp">
-<picture><source srcset="form_159_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
+<picture><source srcset="form_221_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
              \gamma  &amp; \gamma      &amp;         &amp;        \\
             1-\gamma &amp; 1-2\gamma   &amp; \gamma  &amp;        \\
             1-2      &amp; 1/2 -\gamma &amp; 0       &amp; \gamma \\ \hline
-                     &amp; 1/6         &amp; 1/6     &amp; 2/3    \end{array} \&zwj;]" src="form_159.png" width="159" height="61"/></picture>
+                     &amp; 1/6         &amp; 1/6     &amp; 2/3    \end{array} \&zwj;]" src="form_221.png"/></picture>
 </p>
  </td></tr>
 <tr>
 <td>IMEX RK ARS 233<br  />
  ARS 233<br  />
- <picture><source srcset="form_160_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = (3+\sqrt{3})/6$" src="form_160.png" width="85" height="15"/></picture> </td><td>3rd </td><td><p class="formulaDsp">
-<picture><source srcset="form_161_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
+ <picture><source srcset="form_222_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\gamma = (3+\sqrt{3})/6$" src="form_222.png"/></picture> </td><td>3rd </td><td><p class="formulaDsp">
+<picture><source srcset="form_223_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
             0        &amp; 0      &amp; 0         &amp; 0      \\
             \gamma   &amp; 0      &amp; \gamma    &amp; 0      \\
             1-\gamma &amp; 0      &amp; 1-2\gamma &amp; \gamma \\ \hline
                      &amp; 0      &amp; 1/2       &amp; 1/2
-          \end{array} \&zwj;]" src="form_161.png" width="139" height="61"/></picture>
+          \end{array} \&zwj;]" src="form_223.png"/></picture>
 </p>
  </td><td><p class="formulaDsp">
-<picture><source srcset="form_162_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
+<picture><source srcset="form_224_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[ \begin{array}{c|ccc}
             0        &amp; 0        &amp; 0         &amp; 0 \\
             \gamma   &amp; \gamma   &amp; 0         &amp; 0 \\
             1-\gamma &amp; \gamma-1 &amp; 2-2\gamma &amp; 0 \\ \hline
                      &amp; 0        &amp; 1/2       &amp; 1/2
-          \end{array} \&zwj;]" src="form_162.png" width="161" height="61"/></picture>
+          \end{array} \&zwj;]" src="form_224.png"/></picture>
 </p>
  </td></tr>
 </table>

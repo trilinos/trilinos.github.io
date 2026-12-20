@@ -85,7 +85,7 @@ Capabilities</h1>
 <p><a class="el" href="namespace_tempus.html">Tempus</a> provides time-integration methods for first and second-order ODEs in their explicit and implicit forms,    </p><p class="formulaDsp">
 <picture><source srcset="form_0_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mbox{Explicit:} &amp; \dot{x} = \mathbf{f}(x,t)    &amp; \ddot{x} = \mathbf{f}(\dot{x},x,t) \\
   \mbox{Implicit:} &amp; \mathcal{F}(\dot{x},x,t) = 0 &amp; \mathcal{F}(\ddot{x},\dot{x},x,t) = 0
-\end{eqnarray*}" src="form_0.png" width="229" height="33"/></picture>
+\end{eqnarray*}" src="form_0.png"/></picture>
 </p>
 <h2 class="doxsection"><a class="anchor" id="integrators"></a>
 Integrators</h2>
@@ -101,7 +101,7 @@ Time Steppers</h2>
 <li>Timesteppers take a single timestep (PASS/FAIL) and operate on the supplied solution.</li>
 <li>Steppers are stateless (i.e., do not hold on to data related to the solution), which indicates if the same solution is given to the Stepper multiple times, the same result would be obtained.</li>
 <li>Steppers hold the governing equations/physics (e.g., ModelEvaulator).</li>
-<li>Timesteppers can make the initial conditions "consistent" (i.e., ensure that <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png" width="8" height="6"/></picture> and <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png" width="8" height="9"/></picture> (and optionally <picture><source srcset="form_3_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}$" src="form_3.png" width="8" height="9"/></picture> satisfy the governing equation at the beginning of the time integration, e.g., <picture><source srcset="form_4_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}(\ddot{x},\dot{x},x,t) = 0$" src="form_4.png" width="86" height="14"/></picture>.</li>
+<li>Timesteppers can make the initial conditions "consistent" (i.e., ensure that <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png"/></picture> and <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png"/></picture> (and optionally <picture><source srcset="form_3_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}$" src="form_3.png"/></picture> satisfy the governing equation at the beginning of the time integration, e.g., <picture><source srcset="form_4_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}(\ddot{x},\dot{x},x,t) = 0$" src="form_4.png"/></picture>.</li>
 <li>Many Steppers take advantage of the First-Same-As-Last (FSAL) property, when possible, to reduce computational costs.</li>
 <li>Applications can insert application-specific functionality into the <a class="el" href="class_tempus_1_1_stepper.html">Tempus::Stepper</a> through application actions, e.g., <a class="el" href="class_tempus_1_1_stepper_r_k_app_action.html">Tempus::StepperRKAppAction</a>.</li>
 <li>Applications can create their own steppers, derived from Stepper, that can be used with other <a class="el" href="namespace_tempus.html">Tempus</a> capabilities, e.g., <a class="el" href="class_tempus_1_1_integrator_basic.html">Tempus::IntegratorBasic</a> and <a class="el" href="class_tempus_1_1_solution_history.html">Solution History</a>.</li>
@@ -186,11 +186,17 @@ Time Steppers</h2>
 <li><a class="el" href="class_tempus_1_1_stepper_subcycling.html">Subcycling</a></li>
 </ul>
 </li>
+<li><a class="el" href="class_tempus_1_1_stepper_exponential.html">Exponential Integration Methods</a><ul>
+<li><a class="el" href="class_tempus_1_1_stepper_exponential_euler.html">Exponential Euler</a></li>
+<li><a class="el" href="class_tempus_1_1_stepper_exponential___e_p_i2.html">EPI2 Exponential Propagation Iterative 2nd order</a></li>
+<li><a class="el" href="class_tempus_1_1_stepper_exponential___e_p_i3.html">EPI3 Exponential Propagation Iterative 3rd order</a></li>
+</ul>
+</li>
 </ul>
 <h2 class="doxsection"><a class="anchor" id="solutions"></a>
 Solution State and Solution History</h2>
 <p>Solutions in <a class="el" href="namespace_tempus.html">Tempus</a> are maintained in <a class="el" href="class_tempus_1_1_solution_state.html">Tempus::SolutionState</a> and incapsulate the complete state of the solution for a particular time. The primary requirement for SolutionState is that it contains all the information needed to restart the solution from scratch, e.g., check-pointing and recover from a failed timestep. The four primary components of the <a class="el" href="class_tempus_1_1_solution_state.html">Tempus::SolutionState</a> are</p><ul>
-<li>The state - <picture><source srcset="form_5_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x(t)$" src="form_5.png" width="21" height="14"/></picture>, <picture><source srcset="form_6_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}(t)$" src="form_6.png" width="21" height="14"/></picture> (optional), and <picture><source srcset="form_7_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}(t)$" src="form_7.png" width="21" height="14"/></picture> (optional)</li>
+<li>The state - <picture><source srcset="form_5_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x(t)$" src="form_5.png"/></picture>, <picture><source srcset="form_6_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}(t)$" src="form_6.png"/></picture> (optional), and <picture><source srcset="form_7_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\ddot{x}(t)$" src="form_7.png"/></picture> (optional)</li>
 <li>The metastate - timestep, time, order, error, etc.</li>
 <li>The StepperState - any data needed by the stepper</li>
 <li>The PhysicsState - any application-specific data</li>

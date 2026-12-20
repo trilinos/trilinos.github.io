@@ -1,14 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a759e7da1ec5bf9a35bb380a3f589863e":[19,0,2,1,8],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a7affb03d2fe684667d744c9c09f9c766":[18,0,4,3,1],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a7affb03d2fe684667d744c9c09f9c766":[19,0,2,1,1],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a9b1382e018917189f582d216b82f0b9b":[18,0,4,3,0],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#a9b1382e018917189f582d216b82f0b9b":[19,0,2,1,0],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#aaad85996e4e5a5d324772ea9b2a3afd2":[18,0,4,3,11],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#aaad85996e4e5a5d324772ea9b2a3afd2":[19,0,2,1,11],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#abad4df760af0a1f84f810f8f1ae93a32":[18,0,4,3,13],
-"class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#abad4df760af0a1f84f810f8f1ae93a32":[19,0,2,1,13],
 "class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#abc9be924e0f3b183836a9fb71d4701d8":[18,0,4,3,2],
 "class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#abc9be924e0f3b183836a9fb71d4701d8":[19,0,2,1,2],
 "class_zoltan2_1_1_alg_distance1_two_ghost_layer.html#ad2fdae86e16dfb00b5f769dae70cbebd":[18,0,4,3,5],
@@ -249,5 +240,14 @@ var NAVTREEINDEX6 =
 "class_zoltan2_1_1_alg_r_c_m.html#ac2eb791c3a4b2c4cb993c009e3e32439":[19,0,2,14,4],
 "class_zoltan2_1_1_alg_random.html":[18,0,4,15],
 "class_zoltan2_1_1_alg_random.html":[19,0,2,13],
-"class_zoltan2_1_1_alg_random.html#a64f8d1b802febb5f45ab6d330084ed53":[18,0,4,15,2]
+"class_zoltan2_1_1_alg_random.html#a64f8d1b802febb5f45ab6d330084ed53":[18,0,4,15,2],
+"class_zoltan2_1_1_alg_random.html#a64f8d1b802febb5f45ab6d330084ed53":[19,0,2,13,2],
+"class_zoltan2_1_1_alg_random.html#aaaa2a9894cfe0114ee793c668ebddddd":[18,0,4,15,4],
+"class_zoltan2_1_1_alg_random.html#aaaa2a9894cfe0114ee793c668ebddddd":[19,0,2,13,4],
+"class_zoltan2_1_1_alg_random.html#aabac1d3351793dc7736989a5a385e501":[18,0,4,15,1],
+"class_zoltan2_1_1_alg_random.html#aabac1d3351793dc7736989a5a385e501":[19,0,2,13,1],
+"class_zoltan2_1_1_alg_random.html#ac93d3f219e515f89b25cf9023e4fcc0f":[18,0,4,15,0],
+"class_zoltan2_1_1_alg_random.html#ac93d3f219e515f89b25cf9023e4fcc0f":[19,0,2,13,0],
+"class_zoltan2_1_1_alg_random.html#ae645b038cb73101c97243b2b2317c9f5":[18,0,4,15,3],
+"class_zoltan2_1_1_alg_random.html#ae645b038cb73101c97243b2b2317c9f5":[19,0,2,13,3]
 };

@@ -1,14 +1,5 @@
 var NAVTREEINDEX12 =
 {
-"class_zoltan2_1_1_imbalance_metrics.html#abc29a65ccf489b6ccc2983ac6e9034d4":[19,0,2,141,21],
-"class_zoltan2_1_1_imbalance_metrics.html#abcf21dff3b7f654b907836afd3729a4e":[18,0,4,143,12],
-"class_zoltan2_1_1_imbalance_metrics.html#abcf21dff3b7f654b907836afd3729a4e":[19,0,2,141,12],
-"class_zoltan2_1_1_imbalance_metrics.html#abef2aff924624e5fcbd8f326abf9312f":[18,0,4,143,13],
-"class_zoltan2_1_1_imbalance_metrics.html#abef2aff924624e5fcbd8f326abf9312f":[19,0,2,141,13],
-"class_zoltan2_1_1_imbalance_metrics.html#ac25c92494451cec1008dd31b5d0c14b4":[18,0,4,143,3],
-"class_zoltan2_1_1_imbalance_metrics.html#ac25c92494451cec1008dd31b5d0c14b4":[19,0,2,141,3],
-"class_zoltan2_1_1_imbalance_metrics.html#adc9919c2c818a342888e0158455ea49a":[18,0,4,143,4],
-"class_zoltan2_1_1_imbalance_metrics.html#adc9919c2c818a342888e0158455ea49a":[19,0,2,141,4],
 "class_zoltan2_1_1_imbalance_metrics.html#ae873855972245d22927e0238e6bc5570":[18,0,4,143,15],
 "class_zoltan2_1_1_imbalance_metrics.html#ae873855972245d22927e0238e6bc5570":[19,0,2,141,15],
 "class_zoltan2_1_1_imbalance_metrics.html#aeeb43f7f9763dc4423cd48c2d6360423":[18,0,4,143,1],
@@ -249,5 +240,14 @@ var NAVTREEINDEX12 =
 "class_zoltan2_1_1_machine_representation.html#a5dc30cd3a76457906055c6c409d678d5":[19,0,2,71,16],
 "class_zoltan2_1_1_machine_representation.html#a7bf8f699bba88a054aa573133e34a42e":[18,0,4,73,17],
 "class_zoltan2_1_1_machine_representation.html#a7bf8f699bba88a054aa573133e34a42e":[19,0,2,71,17],
-"class_zoltan2_1_1_machine_representation.html#a9c2002f2c5d3b1d9f293849396111c75":[18,0,4,73,4]
+"class_zoltan2_1_1_machine_representation.html#a9c2002f2c5d3b1d9f293849396111c75":[18,0,4,73,4],
+"class_zoltan2_1_1_machine_representation.html#a9c2002f2c5d3b1d9f293849396111c75":[19,0,2,71,4],
+"class_zoltan2_1_1_machine_representation.html#a9e17906586da5b67f061a247170b4349":[18,0,4,73,8],
+"class_zoltan2_1_1_machine_representation.html#a9e17906586da5b67f061a247170b4349":[19,0,2,71,8],
+"class_zoltan2_1_1_machine_representation.html#aaa6668fe2b3891b9713019ff2a6888bb":[18,0,4,73,9],
+"class_zoltan2_1_1_machine_representation.html#aaa6668fe2b3891b9713019ff2a6888bb":[19,0,2,71,9],
+"class_zoltan2_1_1_machine_representation.html#ab3c89ecb4147a44a9a5bf8243b26c1f7":[18,0,4,73,2],
+"class_zoltan2_1_1_machine_representation.html#ab3c89ecb4147a44a9a5bf8243b26c1f7":[19,0,2,71,2],
+"class_zoltan2_1_1_machine_representation.html#ab55ef6ce517f298c4eb2b3d8f9f95fb2":[18,0,4,73,15],
+"class_zoltan2_1_1_machine_representation.html#ab55ef6ce517f298c4eb2b3d8f9f95fb2":[19,0,2,71,15]
 };

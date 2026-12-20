@@ -170,7 +170,7 @@ var namespace_mue_lu =
     [ "Triplet", "struct_mue_lu_1_1_triplet.html", "struct_mue_lu_1_1_triplet" ],
     [ "RepartitionHeuristicFactory", "class_mue_lu_1_1_repartition_heuristic_factory.html", "class_mue_lu_1_1_repartition_heuristic_factory" ],
     [ "RepartitionInterface", "class_mue_lu_1_1_repartition_interface.html", "class_mue_lu_1_1_repartition_interface" ],
-    [ "RepartitionUtilities", "struct_mue_lu_1_1_repartition_utilities.html", "struct_mue_lu_1_1_repartition_utilities" ],
+    [ "RepartitionUtilities", "class_mue_lu_1_1_repartition_utilities.html", "class_mue_lu_1_1_repartition_utilities" ],
     [ "Zoltan2Interface", "class_mue_lu_1_1_zoltan2_interface.html", "class_mue_lu_1_1_zoltan2_interface" ],
     [ "Zoltan2Utilities", "struct_mue_lu_1_1_zoltan2_utilities.html", "struct_mue_lu_1_1_zoltan2_utilities" ],
     [ "ZoltanInterface", "class_mue_lu_1_1_zoltan_interface.html", "class_mue_lu_1_1_zoltan_interface" ],

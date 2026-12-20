@@ -159,59 +159,59 @@ Public functions overridden from ParameterListAcceptor.</h2></td></tr>
 class Tempus_Test::VanDerPolModel&lt; Scalar &gt;</div><p>van der Pol model problem for nonlinear electrical circuit. </p>
 <h1 class="doxsection"><a class="anchor" id="tempus_vanderpol_model"></a>
 van der Pol Model</h1>
-<p>This is a canonical equation of a nonlinear oscillator (Hairer, Norsett, and Wanner, pp. 111-115, and Hairer and Wanner, pp. 4-5) for an electrical circuit. In implicit ODE form, <picture><source srcset="form_110_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \mathcal{F}(\dot{x},x,t) = 0 $" src="form_110.png" width="74" height="14"/></picture>, the scaled problem can be written as    </p><p class="formulaDsp">
-<picture><source srcset="form_425_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mathcal{F}_0 &amp; = &amp; \dot{x}_0(t) - x_1(t) = 0 \\
+<p>This is a canonical equation of a nonlinear oscillator (Hairer, Norsett, and Wanner, pp. 111-115, and Hairer and Wanner, pp. 4-5) for an electrical circuit. In implicit ODE form, <picture><source srcset="form_172_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \mathcal{F}(\dot{x},x,t) = 0 $" src="form_172.png"/></picture>, the scaled problem can be written as    </p><p class="formulaDsp">
+<picture><source srcset="form_507_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \mathcal{F}_0 &amp; = &amp; \dot{x}_0(t) - x_1(t) = 0 \\
   \mathcal{F}_1 &amp; = &amp; \dot{x}_1(t) - [(1-x_0^2)x_1-x_0]/\epsilon = 0
-\end{eqnarray*}" src="form_425.png" width="218" height="33"/></picture>
+\end{eqnarray*}" src="form_507.png"/></picture>
 </p>
 <p> where the initial conditions are    </p><p class="formulaDsp">
-<picture><source srcset="form_401_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  x_0(t_0=0) &amp; = &amp; 2 \\
+<picture><source srcset="form_483_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  x_0(t_0=0) &amp; = &amp; 2 \\
   x_1(t_0=0) &amp; = &amp; 0
-\end{eqnarray*}" src="form_401.png" width="96" height="33"/></picture>
+\end{eqnarray*}" src="form_483.png"/></picture>
 </p>
 <p> and the initial time derivatives are    </p><p class="formulaDsp">
-<picture><source srcset="form_402_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \dot{x}_0(t_0=0) &amp; = &amp; x_1(t_0=0) = 0 \\
+<picture><source srcset="form_484_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \dot{x}_0(t_0=0) &amp; = &amp; x_1(t_0=0) = 0 \\
   \dot{x}_1(t_0=0) &amp; = &amp; [(1-x_0^2)x_1-x_0]/\epsilon = -2/\epsilon
-\end{eqnarray*}" src="form_402.png" width="236" height="33"/></picture>
+\end{eqnarray*}" src="form_484.png"/></picture>
 </p>
-<p> Hairer and Wanner suggest the output times of <picture><source srcset="form_426_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t = 1,2,3,4,...,11$" src="form_426.png" width="98" height="11"/></picture>, and <picture><source srcset="form_427_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\epsilon = 10^{-6}$" src="form_427.png" width="46" height="11"/></picture> to make the problem very stiff. For <picture><source srcset="form_428_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\epsilon = 0$" src="form_428.png" width="28" height="9"/></picture>, the solution becomes    </p><p class="formulaDsp">
-<picture><source srcset="form_429_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \ln \left|x_0\right| - \frac{x_0^2}{2} &amp; = &amp; t + C \\
+<p> Hairer and Wanner suggest the output times of <picture><source srcset="form_508_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t = 1,2,3,4,...,11$" src="form_508.png"/></picture>, and <picture><source srcset="form_509_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\epsilon = 10^{-6}$" src="form_509.png"/></picture> to make the problem very stiff. For <picture><source srcset="form_510_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\epsilon = 0$" src="form_510.png"/></picture>, the solution becomes    </p><p class="formulaDsp">
+<picture><source srcset="form_511_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  \ln \left|x_0\right| - \frac{x_0^2}{2} &amp; = &amp; t + C \\
   x_1 &amp; = &amp; \frac{x_0}{1-x_0^2}
-\end{eqnarray*}" src="form_429.png" width="134" height="60"/></picture>
+\end{eqnarray*}" src="form_511.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_430_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$C =\ln \left|x_0(t=0)\right| - \frac{x_0^2(t=0)}{2} =-1.306853.$" src="form_430.png" width="225" height="20"/></picture></p>
-<p>The components of iteration matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>, are defined to be    </p><p class="formulaDsp">
-<picture><source srcset="form_431_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W_{ij} \equiv \frac{d\mathcal{F}_i}{dx_j} = \frac{d}{dx_j}
+<p> where <picture><source srcset="form_512_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$C =\ln \left|x_0(t=0)\right| - \frac{x_0^2(t=0)}{2} =-1.306853.$" src="form_512.png"/></picture></p>
+<p>The components of iteration matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>, are defined to be    </p><p class="formulaDsp">
+<picture><source srcset="form_513_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  W_{ij} \equiv \frac{d\mathcal{F}_i}{dx_j} = \frac{d}{dx_j}
          \mathcal{F}_i (\dot{x}_i, x_0, \ldots, x_k, \ldots, x_K, t)
-\&zwj;]" src="form_431.png" width="245" height="31"/></picture>
+\&zwj;]" src="form_513.png"/></picture>
 </p>
 <p> (not using Einstein summation). Using the chain rule, we can write         </p><p class="formulaDsp">
-<picture><source srcset="form_432_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \frac{d\mathcal{F}_i}{dx_j} =
+<picture><source srcset="form_514_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \frac{d\mathcal{F}_i}{dx_j} =
    \frac{\partial\dot{x}_i}{\partial x_j}
    \frac{\partial\mathcal{F}_i}{\partial \dot{x}_i}
    + \sum_{k=0}^K \frac{\partial x_k}{\partial x_j}
      \frac{\partial\mathcal{F}_i}{\partial x_k}
    + \frac{\partial t}{\partial x_j}
    \frac{\partial\mathcal{F}_i}{\partial t}
-\&zwj;]" src="form_432.png" width="228" height="39"/></picture>
+\&zwj;]" src="form_514.png"/></picture>
 </p>
-<p> but noting that <picture><source srcset="form_433_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\partial t/\partial x_j = 0$" src="form_433.png" width="60" height="14"/></picture> and        </p><p class="formulaDsp">
-<picture><source srcset="form_434_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \frac{\partial x_k}{\partial x_j} = \left\{
+<p> but noting that <picture><source srcset="form_515_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\partial t/\partial x_j = 0$" src="form_515.png"/></picture> and        </p><p class="formulaDsp">
+<picture><source srcset="form_516_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \frac{\partial x_k}{\partial x_j} = \left\{
      \begin{array}{c}
        1 \mbox{ if } j = k \\
        0 \mbox{ if } j \neq k
      \end{array}
    \right.
-\&zwj;]" src="form_434.png" width="106" height="31"/></picture>
+\&zwj;]" src="form_516.png"/></picture>
 </p>
 <p> we can write     </p><p class="formulaDsp">
-<picture><source srcset="form_435_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \frac{d\mathcal{F}_i}{dx_j} =
+<picture><source srcset="form_517_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \frac{d\mathcal{F}_i}{dx_j} =
     \alpha \frac{\partial\mathcal{F}_i}{\partial \dot{x}_j}
   + \beta \frac{\partial\mathcal{F}_i}{\partial x_j}
-\&zwj;]" src="form_435.png" width="115" height="31"/></picture>
+\&zwj;]" src="form_517.png"/></picture>
 </p>
 <p> where             </p><p class="formulaDsp">
-<picture><source srcset="form_436_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha = \left\{
+<picture><source srcset="form_518_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  \alpha = \left\{
     \begin{array}{cl}
       \frac{\partial\dot{x}_i}{\partial x_j} &amp; \mbox{ if } i = j \\
       0 &amp; \mbox{ if } i \neq j
@@ -222,10 +222,10 @@ van der Pol Model</h1>
     \frac{\partial x_k}{\partial x_j} = 1 &amp; \mbox{ if } j = k \\
     0 &amp; \mbox{ if } j \neq k
   \end{array} \right.
-\&zwj;]" src="form_436.png" width="321" height="33"/></picture>
+\&zwj;]" src="form_518.png"/></picture>
 </p>
 <p> Thus for the van der Pol problem, we have              </p><p class="formulaDsp">
-<picture><source srcset="form_437_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  W_{00} = \alpha \frac{\partial\mathcal{F}_0}{\partial \dot{x}_0}
+<picture><source srcset="form_519_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}  W_{00} = \alpha \frac{\partial\mathcal{F}_0}{\partial \dot{x}_0}
           + \beta \frac{\partial\mathcal{F}_0}{\partial x_0}
        &amp; = &amp; \alpha \\
   W_{01} = \alpha \frac{\partial\mathcal{F}_0}{\partial \dot{x}_1}
@@ -237,7 +237,7 @@ van der Pol Model</h1>
   W_{11} = \alpha \frac{\partial\mathcal{F}_1}{\partial \dot{x}_1}
           + \beta \frac{\partial\mathcal{F}_1}{\partial x_1}
        &amp; = &amp; \alpha + \beta (x^2_0 - 1)/\epsilon \\
-\end{eqnarray*}" src="form_437.png" width="240" height="126"/></picture>
+\end{eqnarray*}" src="form_519.png"/></picture>
 </p>
  
 <p class="definition">Definition at line <a class="el" href="_van_der_pol_model__decl_8hpp_source.html#l00114">114</a> of file <a class="el" href="_van_der_pol_model__decl_8hpp_source.html">VanDerPolModel_decl.hpp</a>.</p>

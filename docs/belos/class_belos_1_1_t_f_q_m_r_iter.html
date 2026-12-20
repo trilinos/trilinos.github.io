@@ -91,9 +91,12 @@ Inheritance diagram for Belos::TFQMRIter&lt; ScalarType, MV, OP, DM &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_belos_1_1_t_f_q_m_r_iter__inherit__graph.gif" border="0" usemap="#a_belos_1_1_t_f_q_m_r_iter_3_01_scalar_type_00_01_m_v_00_01_o_p_00_01_d_m_01_4_inherit__map" loading="lazy" alt="Inheritance graph"/></div>
 <map name="a_belos_1_1_t_f_q_m_r_iter_3_01_scalar_type_00_01_m_v_00_01_o_p_00_01_d_m_01_4_inherit__map" id="a_belos_1_1_t_f_q_m_r_iter_3_01_scalar_type_00_01_m_v_00_01_o_p_00_01_d_m_01_4_inherit__map">
-<area shape="rect" title="This class implements the preconditioned transpose&#45;free QMR algorithm for solving non&#45;Hermitian linea..." alt="" coords="5,98,195,143"/>
-<area shape="rect" href="class_belos_1_1_iteration.html" title=" " alt="" coords="12,5,188,50"/>
-<area shape="poly" title=" " alt="" coords="102,64,102,99,98,97,98,68"/>
+<area shape="rect" title="This class implements the preconditioned transpose&#45;free QMR algorithm for solving non&#45;Hermitian linea..." alt="" coords="497,5,686,50"/>
+<area shape="rect" href="class_belos_1_1_iteration.html" title=" " alt="" coords="5,5,181,50"/>
+<area shape="poly" title=" " alt="" coords="196,21,229,20,449,20,499,23,494,24,449,25,229,25,197,26"/>
+<area shape="rect" href="class_belos_1_1_current_solution_provider.html" title=" " alt="" coords="229,35,449,79"/>
+<area shape="poly" title=" " alt="" coords="196,37,231,44,226,44,196,43"/>
+<area shape="poly" title=" " alt="" coords="464,40,494,39,499,38,465,45"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -112,39 +115,47 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a33eb707798849bf237e0d20d198b2ff6" id="r_a33eb707798849bf237e0d20d198b2ff6"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33eb707798849bf237e0d20d198b2ff6">~TFQMRIter</a> ()</td></tr>
 <tr class="memdesc:a33eb707798849bf237e0d20d198b2ff6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Belos::TFQMRIter destructor.  <br /></td></tr>
 <tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Solver methods</div></td></tr>
-<tr class="memitem:a1f6a8c5907eee6eb257f5712526935f6" id="r_a1f6a8c5907eee6eb257f5712526935f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f6a8c5907eee6eb257f5712526935f6">iterate</a> ()</td></tr>
-<tr class="memdesc:a1f6a8c5907eee6eb257f5712526935f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">This method performs TFQMR iterations until the status test indicates the need to stop or an error occurs (in which case, an std::exception is thrown).  <br /></td></tr>
+<tr class="memitem:a82781ed7a7f9685e503381cbd2aee41b" id="r_a82781ed7a7f9685e503381cbd2aee41b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82781ed7a7f9685e503381cbd2aee41b">iterate</a> () override</td></tr>
+<tr class="memdesc:a82781ed7a7f9685e503381cbd2aee41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">This method performs TFQMR iterations until the status test indicates the need to stop or an error occurs (in which case, an std::exception is thrown).  <br /></td></tr>
 <tr class="memitem:a57ac083cee378f32b535e73440dbc669" id="r_a57ac083cee378f32b535e73440dbc669"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57ac083cee378f32b535e73440dbc669">initializeTFQMR</a> (const <a class="el" href="struct_belos_1_1_t_f_q_m_r_iter_state.html">TFQMRIterState</a>&lt; ScalarType, MV &gt; &amp;newstate)</td></tr>
 <tr class="memdesc:a57ac083cee378f32b535e73440dbc669"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the solver to an iterate, providing a complete state.  <br /></td></tr>
-<tr class="memitem:a17fffa861da123bafd76457be94803b3" id="r_a17fffa861da123bafd76457be94803b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17fffa861da123bafd76457be94803b3">initialize</a> ()</td></tr>
-<tr class="memdesc:a17fffa861da123bafd76457be94803b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the solver with the initial vectors from the linear problem or random data.  <br /></td></tr>
+<tr class="memitem:ab2439f86fb8f32ead15a7d049567f2dd" id="r_ab2439f86fb8f32ead15a7d049567f2dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2439f86fb8f32ead15a7d049567f2dd">initialize</a> () override</td></tr>
+<tr class="memdesc:ab2439f86fb8f32ead15a7d049567f2dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the solver with the initial vectors from the linear problem or random data.  <br /></td></tr>
 <tr class="memitem:a217c534a4bd924e787cb43545529dd11" id="r_a217c534a4bd924e787cb43545529dd11"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_belos_1_1_t_f_q_m_r_iter_state.html">TFQMRIterState</a>&lt; ScalarType, MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a217c534a4bd924e787cb43545529dd11">getState</a> () const</td></tr>
 <tr class="memdesc:a217c534a4bd924e787cb43545529dd11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current state of the linear solver.  <br /></td></tr>
 <tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Status methods</div></td></tr>
-<tr class="memitem:a4f45e0676ae3ca5baf0ed48a50f81725" id="r_a4f45e0676ae3ca5baf0ed48a50f81725"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f45e0676ae3ca5baf0ed48a50f81725">getNumIters</a> () const</td></tr>
-<tr class="memdesc:a4f45e0676ae3ca5baf0ed48a50f81725"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current iteration count.  <br /></td></tr>
-<tr class="memitem:ae19b21e97e6057ffc9b655c40e13e2ad" id="r_ae19b21e97e6057ffc9b655c40e13e2ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae19b21e97e6057ffc9b655c40e13e2ad">resetNumIters</a> (int iter=0)</td></tr>
-<tr class="memdesc:ae19b21e97e6057ffc9b655c40e13e2ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the iteration count.  <br /></td></tr>
-<tr class="memitem:a68e74ed9ec044c0c43bb5bc6aa15f68c" id="r_a68e74ed9ec044c0c43bb5bc6aa15f68c"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; const MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68e74ed9ec044c0c43bb5bc6aa15f68c">getNativeResiduals</a> (std::vector&lt; <a class="el" href="#a80d8067a6b9dfdf0dbfc6416d1addf87">MagnitudeType</a> &gt; *norms) const</td></tr>
-<tr class="memitem:a9dcdb1878c4e95e161638251d1b581c3" id="r_a9dcdb1878c4e95e161638251d1b581c3"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9dcdb1878c4e95e161638251d1b581c3">getCurrentUpdate</a> () const</td></tr>
-<tr class="memdesc:a9dcdb1878c4e95e161638251d1b581c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current update to the linear system.  <br /></td></tr>
+<tr class="memitem:a30191d014e1bb1027515436d6c583eec" id="r_a30191d014e1bb1027515436d6c583eec"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30191d014e1bb1027515436d6c583eec">getNumIters</a> () const override</td></tr>
+<tr class="memdesc:a30191d014e1bb1027515436d6c583eec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current iteration count.  <br /></td></tr>
+<tr class="memitem:a29026eb6198297d756ca45a656c745b8" id="r_a29026eb6198297d756ca45a656c745b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29026eb6198297d756ca45a656c745b8">resetNumIters</a> (int iter=0) override</td></tr>
+<tr class="memdesc:a29026eb6198297d756ca45a656c745b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the iteration count.  <br /></td></tr>
+<tr class="memitem:a7a22a28a5e7be7d0afe9f0f212418ed9" id="r_a7a22a28a5e7be7d0afe9f0f212418ed9"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; const MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a22a28a5e7be7d0afe9f0f212418ed9">getNativeResiduals</a> (std::vector&lt; <a class="el" href="#a80d8067a6b9dfdf0dbfc6416d1addf87">MagnitudeType</a> &gt; *norms) const override</td></tr>
+<tr class="memitem:a7d64a751e425ee9ccc4944b3b769a04d" id="r_a7d64a751e425ee9ccc4944b3b769a04d"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d64a751e425ee9ccc4944b3b769a04d">getCurrentUpdate</a> () const override</td></tr>
+<tr class="memdesc:a7d64a751e425ee9ccc4944b3b769a04d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current update to the linear system.  <br /></td></tr>
+<tr class="memitem:a63905f586513e899acacaa672cedfadc" id="r_a63905f586513e899acacaa672cedfadc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63905f586513e899acacaa672cedfadc">hasCurrentSolution</a> () const override</td></tr>
+<tr class="memdesc:a63905f586513e899acacaa672cedfadc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this iteration can currently provide a solution estimate.  <br /></td></tr>
+<tr class="memitem:a68117b4d68f26fb710a2d584fdb3ef43" id="r_a68117b4d68f26fb710a2d584fdb3ef43"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; const MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68117b4d68f26fb710a2d584fdb3ef43">getCurrentSolutionUpdate</a> () const override</td></tr>
+<tr class="memdesc:a68117b4d68f26fb710a2d584fdb3ef43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current update in solution space.  <br /></td></tr>
+<tr class="memitem:a889909710091026508e5f21a2b195d7c" id="r_a889909710091026508e5f21a2b195d7c"><td class="memItemLeft" align="right" valign="top">Teuchos::RCP&lt; MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a889909710091026508e5f21a2b195d7c">getCurrentSolution</a> () const override</td></tr>
+<tr class="memdesc:a889909710091026508e5f21a2b195d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current solution estimate for the linear system.  <br /></td></tr>
 <tr class="inherit_header pub_methods_class_belos_1_1_iteration"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_belos_1_1_iteration')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="class_belos_1_1_iteration.html">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a></td></tr>
 <tr class="memitem:ad6870e3ffc55db2d07ed617b16fab3b9 inherit pub_methods_class_belos_1_1_iteration" id="r_ad6870e3ffc55db2d07ed617b16fab3b9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_belos_1_1_iteration.html#ad6870e3ffc55db2d07ed617b16fab3b9">Iteration</a> ()</td></tr>
 <tr class="memdesc:ad6870e3ffc55db2d07ed617b16fab3b9 inherit pub_methods_class_belos_1_1_iteration"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default Constructor.  <br /></td></tr>
 <tr class="memitem:a504b7f0583cc56514838cb4701688133 inherit pub_methods_class_belos_1_1_iteration" id="r_a504b7f0583cc56514838cb4701688133"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_belos_1_1_iteration.html#a504b7f0583cc56514838cb4701688133">~Iteration</a> ()</td></tr>
 <tr class="memdesc:a504b7f0583cc56514838cb4701688133 inherit pub_methods_class_belos_1_1_iteration"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <br /></td></tr>
 <tr class="memitem:a18b6ddaf1972b73731e97fc755d06204 inherit pub_methods_class_belos_1_1_iteration" id="r_a18b6ddaf1972b73731e97fc755d06204"><td class="memItemLeft" align="right" valign="top">virtual Teuchos::RCP&lt; const MV &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_belos_1_1_iteration.html#a18b6ddaf1972b73731e97fc755d06204">getNativeResiduals</a> (std::vector&lt; typename Teuchos::ScalarTraits&lt; ScalarType &gt;::magnitudeType &gt; *norms) const =0</td></tr>
+<tr class="inherit_header pub_methods_class_belos_1_1_current_solution_provider"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_belos_1_1_current_solution_provider')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="class_belos_1_1_current_solution_provider.html">Belos::CurrentSolutionProvider&lt; ScalarType, MV, OP, DM &gt;</a></td></tr>
+<tr class="memitem:a48548fa823fd811b972a9394e95e3f10 inherit pub_methods_class_belos_1_1_current_solution_provider" id="r_a48548fa823fd811b972a9394e95e3f10"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_belos_1_1_current_solution_provider.html#a48548fa823fd811b972a9394e95e3f10">~CurrentSolutionProvider</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
 Accessor methods</h2></td></tr>
-<tr class="memitem:abbe7097a65f56d9334516cbfe96dafbf" id="r_abbe7097a65f56d9334516cbfe96dafbf"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="class_belos_1_1_linear_problem.html">LinearProblem</a>&lt; ScalarType, MV, OP, DM &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbe7097a65f56d9334516cbfe96dafbf">getProblem</a> () const</td></tr>
-<tr class="memdesc:abbe7097a65f56d9334516cbfe96dafbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a constant reference to the linear problem.  <br /></td></tr>
-<tr class="memitem:a5879afd95e653e6bc1ce6ee63a6667d6" id="r_a5879afd95e653e6bc1ce6ee63a6667d6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5879afd95e653e6bc1ce6ee63a6667d6">getBlockSize</a> () const</td></tr>
-<tr class="memdesc:a5879afd95e653e6bc1ce6ee63a6667d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the blocksize to be used by the iterative solver in solving this linear problem.  <br /></td></tr>
-<tr class="memitem:adaed8f0c3013a1e1bc454101d8b2e261" id="r_adaed8f0c3013a1e1bc454101d8b2e261"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adaed8f0c3013a1e1bc454101d8b2e261">setBlockSize</a> (int blockSize)</td></tr>
-<tr class="memdesc:adaed8f0c3013a1e1bc454101d8b2e261"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the blocksize.  <br /></td></tr>
-<tr class="memitem:a6d21615ccff498ca68789330dabfc1ee" id="r_a6d21615ccff498ca68789330dabfc1ee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d21615ccff498ca68789330dabfc1ee">isInitialized</a> ()</td></tr>
-<tr class="memdesc:a6d21615ccff498ca68789330dabfc1ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">States whether the solver has been initialized or not.  <br /></td></tr>
+<tr class="memitem:a065664b1b8b3af331d785a5dc2f05e92" id="r_a065664b1b8b3af331d785a5dc2f05e92"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="class_belos_1_1_linear_problem.html">LinearProblem</a>&lt; ScalarType, MV, OP, DM &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a065664b1b8b3af331d785a5dc2f05e92">getProblem</a> () const override</td></tr>
+<tr class="memdesc:a065664b1b8b3af331d785a5dc2f05e92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a constant reference to the linear problem.  <br /></td></tr>
+<tr class="memitem:a35dc243bf78d63ddb21f62bb8d825d2b" id="r_a35dc243bf78d63ddb21f62bb8d825d2b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35dc243bf78d63ddb21f62bb8d825d2b">getBlockSize</a> () const override</td></tr>
+<tr class="memdesc:a35dc243bf78d63ddb21f62bb8d825d2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the blocksize to be used by the iterative solver in solving this linear problem.  <br /></td></tr>
+<tr class="memitem:a68507f6b149efc0737bcfa47ecc84034" id="r_a68507f6b149efc0737bcfa47ecc84034"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68507f6b149efc0737bcfa47ecc84034">setBlockSize</a> (int blockSize) override</td></tr>
+<tr class="memdesc:a68507f6b149efc0737bcfa47ecc84034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the blocksize.  <br /></td></tr>
+<tr class="memitem:ace58f2d934325e87e91de71e5629ca4f" id="r_ace58f2d934325e87e91de71e5629ca4f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace58f2d934325e87e91de71e5629ca4f">isInitialized</a> () override</td></tr>
+<tr class="memdesc:ace58f2d934325e87e91de71e5629ca4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">States whether the solver has been initialized or not.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&lt;int,ScalarType&gt;&gt;<br />
@@ -152,7 +163,7 @@ class Belos::TFQMRIter&lt; ScalarType, MV, OP, DM &gt;</div><p>This class implem
 <pre class="fragment">  \ingroup belos_solver_framework
 </pre><dl class="section author"><dt>Author</dt><dd>Heidi Thornquist </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00092">92</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00093">93</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="abeeef2ebac1b22e28b2d056fa404ff3a" name="abeeef2ebac1b22e28b2d056fa404ff3a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abeeef2ebac1b22e28b2d056fa404ff3a">&#9670;&#160;</a></span>MVT</h2>
@@ -168,7 +179,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00097">97</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00099">99</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -186,7 +197,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00098">98</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00100">100</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -204,7 +215,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00099">99</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00101">101</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -222,7 +233,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00100">100</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00102">102</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -260,7 +271,7 @@ template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
 
 <p>Belos::TFQMRIter constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00287">287</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00298">298</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -291,13 +302,13 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Belos::TFQMRIter destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00112">112</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00114">114</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1f6a8c5907eee6eb257f5712526935f6" name="a1f6a8c5907eee6eb257f5712526935f6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1f6a8c5907eee6eb257f5712526935f6">&#9670;&#160;</a></span>iterate()</h2>
+<a id="a82781ed7a7f9685e503381cbd2aee41b" name="a82781ed7a7f9685e503381cbd2aee41b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82781ed7a7f9685e503381cbd2aee41b">&#9670;&#160;</a></span>iterate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -316,17 +327,17 @@ template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>This method performs TFQMR iterations until the status test indicates the need to stop or an error occurs (in which case, an std::exception is thrown). </p>
-<p><a class="el" href="#a1f6a8c5907eee6eb257f5712526935f6" title="This method performs TFQMR iterations until the status test indicates the need to stop or an error oc...">iterate()</a> will first determine whether the solver is initialized; if not, it will call <a class="el" href="#a17fffa861da123bafd76457be94803b3" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a> using default arguments. After initialization, the solver performs TFQMR iterations until the status test evaluates as ::Passed, at which point the method returns to the caller. </p>
+<p><a class="el" href="#a82781ed7a7f9685e503381cbd2aee41b" title="This method performs TFQMR iterations until the status test indicates the need to stop or an error oc...">iterate()</a> will first determine whether the solver is initialized; if not, it will call <a class="el" href="#ab2439f86fb8f32ead15a7d049567f2dd" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a> using default arguments. After initialization, the solver performs TFQMR iterations until the status test evaluates as ::Passed, at which point the method returns to the caller. </p>
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#a5c6492d5a2ec86a96883522354a51d32">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00422">422</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00472">472</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -349,17 +360,17 @@ template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
 
 <p>Initialize the solver to an iterate, providing a complete state. </p>
 <p>The TFQMRIter contains a certain amount of state, consisting of the current Krylov basis and the associated Hessenberg matrix.</p>
-<p><a class="el" href="#a17fffa861da123bafd76457be94803b3" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a> gives the user the opportunity to manually set these, although this must be done with caution, abiding by the rules given below. All notions of orthogonality and orthonormality are derived from the inner product specified by the orthogonalization manager.</p>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6d21615ccff498ca68789330dabfc1ee" title="States whether the solver has been initialized or not.">isInitialized()</a> == <code>true</code> (see post-conditions of isInitialize())</dd></dl>
-<p>The user has the option of specifying any component of the state using <a class="el" href="#a17fffa861da123bafd76457be94803b3" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a>. However, these arguments are assumed to match the post-conditions specified under <a class="el" href="#a6d21615ccff498ca68789330dabfc1ee" title="States whether the solver has been initialized or not.">isInitialized()</a>. Any necessary component of the state not given to <a class="el" href="#a17fffa861da123bafd76457be94803b3" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a> will be generated.</p>
+<p><a class="el" href="#ab2439f86fb8f32ead15a7d049567f2dd" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a> gives the user the opportunity to manually set these, although this must be done with caution, abiding by the rules given below. All notions of orthogonality and orthonormality are derived from the inner product specified by the orthogonalization manager.</p>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ace58f2d934325e87e91de71e5629ca4f" title="States whether the solver has been initialized or not.">isInitialized()</a> == <code>true</code> (see post-conditions of isInitialize())</dd></dl>
+<p>The user has the option of specifying any component of the state using <a class="el" href="#ab2439f86fb8f32ead15a7d049567f2dd" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a>. However, these arguments are assumed to match the post-conditions specified under <a class="el" href="#ace58f2d934325e87e91de71e5629ca4f" title="States whether the solver has been initialized or not.">isInitialized()</a>. Any necessary component of the state not given to <a class="el" href="#ab2439f86fb8f32ead15a7d049567f2dd" title="Initialize the solver with the initial vectors from the linear problem or random data.">initialize()</a> will be generated.</p>
 <dl class="section note"><dt>Note</dt><dd>For any pointer in <code>newstate</code> which directly points to the multivectors in the solver, the data is not copied. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00359">359</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00409">409</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a17fffa861da123bafd76457be94803b3" name="a17fffa861da123bafd76457be94803b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17fffa861da123bafd76457be94803b3">&#9670;&#160;</a></span>initialize()</h2>
+<a id="ab2439f86fb8f32ead15a7d049567f2dd" name="ab2439f86fb8f32ead15a7d049567f2dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2439f86fb8f32ead15a7d049567f2dd">&#9670;&#160;</a></span>initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -378,7 +389,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -387,7 +398,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#aa4963cf135f20b6e55ba6728ec21add8">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00157">157</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00159">159</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
@@ -417,15 +428,15 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 </div><div class="memdoc">
 
 <p>Get the current state of the linear solver. </p>
-<p>The data is only valid if <a class="el" href="#a6d21615ccff498ca68789330dabfc1ee" title="States whether the solver has been initialized or not.">isInitialized()</a> == <code>true</code>.</p>
+<p>The data is only valid if <a class="el" href="#ace58f2d934325e87e91de71e5629ca4f" title="States whether the solver has been initialized or not.">isInitialized()</a> == <code>true</code>.</p>
 <dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="struct_belos_1_1_t_f_q_m_r_iter_state.html" title="Structure to contain pointers to TFQMRIter state variables.">TFQMRIterState</a> object containing const pointers to the current solver state. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00170">170</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00172">172</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a4f45e0676ae3ca5baf0ed48a50f81725" name="a4f45e0676ae3ca5baf0ed48a50f81725"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f45e0676ae3ca5baf0ed48a50f81725">&#9670;&#160;</a></span>getNumIters()</h2>
+<a id="a30191d014e1bb1027515436d6c583eec" name="a30191d014e1bb1027515436d6c583eec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30191d014e1bb1027515436d6c583eec">&#9670;&#160;</a></span>getNumIters()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -444,7 +455,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -453,12 +464,12 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#a305e31805250e25ae3358a660c032a68">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00189">189</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00191">191</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="ae19b21e97e6057ffc9b655c40e13e2ad" name="ae19b21e97e6057ffc9b655c40e13e2ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae19b21e97e6057ffc9b655c40e13e2ad">&#9670;&#160;</a></span>resetNumIters()</h2>
+<a id="a29026eb6198297d756ca45a656c745b8" name="a29026eb6198297d756ca45a656c745b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29026eb6198297d756ca45a656c745b8">&#9670;&#160;</a></span>resetNumIters()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -477,7 +488,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -486,17 +497,20 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#ad4a402ef748f03a3129f40bf02ee1e10">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00192">192</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00194">194</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a68e74ed9ec044c0c43bb5bc6aa15f68c" name="a68e74ed9ec044c0c43bb5bc6aa15f68c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68e74ed9ec044c0c43bb5bc6aa15f68c">&#9670;&#160;</a></span>getNativeResiduals()</h2>
+<a id="a7a22a28a5e7be7d0afe9f0f212418ed9" name="a7a22a28a5e7be7d0afe9f0f212418ed9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a22a28a5e7be7d0afe9f0f212418ed9">&#9670;&#160;</a></span>getNativeResiduals()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">Teuchos::RCP&lt; const MV &gt; <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html">Belos::TFQMRIter</a>&lt; ScalarType, MV, OP, DM &gt;::getNativeResiduals </td>
@@ -505,15 +519,20 @@ template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
           <td> const</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 <p>Get the norms of the residuals native to the solver. </p><dl class="section return"><dt>Returns</dt><dd>A std::vector of length blockSize containing the native residuals. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00311">311</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00361">361</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a9dcdb1878c4e95e161638251d1b581c3" name="a9dcdb1878c4e95e161638251d1b581c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9dcdb1878c4e95e161638251d1b581c3">&#9670;&#160;</a></span>getCurrentUpdate()</h2>
+<a id="a7d64a751e425ee9ccc4944b3b769a04d" name="a7d64a751e425ee9ccc4944b3b769a04d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d64a751e425ee9ccc4944b3b769a04d">&#9670;&#160;</a></span>getCurrentUpdate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -532,7 +551,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -542,12 +561,111 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#aee9aa96eaf3e2aff7ae7d08899dd9d62">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00202">202</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00204">204</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="abbe7097a65f56d9334516cbfe96dafbf" name="abbe7097a65f56d9334516cbfe96dafbf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abbe7097a65f56d9334516cbfe96dafbf">&#9670;&#160;</a></span>getProblem()</h2>
+<a id="a63905f586513e899acacaa672cedfadc" name="a63905f586513e899acacaa672cedfadc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63905f586513e899acacaa672cedfadc">&#9670;&#160;</a></span>hasCurrentSolution()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html">Belos::TFQMRIter</a>&lt; ScalarType, MV, OP, DM &gt;::hasCurrentSolution </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this iteration can currently provide a solution estimate. </p>
+
+<p>Reimplemented from <a class="el" href="class_belos_1_1_current_solution_provider.html#ae7e9c798d4e4233f3a98768ca89e2663">Belos::CurrentSolutionProvider&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00321">321</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a68117b4d68f26fb710a2d584fdb3ef43" name="a68117b4d68f26fb710a2d584fdb3ef43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68117b4d68f26fb710a2d584fdb3ef43">&#9670;&#160;</a></span>getCurrentSolutionUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Teuchos::RCP&lt; const MV &gt; <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html">Belos::TFQMRIter</a>&lt; ScalarType, MV, OP, DM &gt;::getCurrentSolutionUpdate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the current update in solution space. </p>
+
+<p>Reimplemented from <a class="el" href="class_belos_1_1_current_solution_provider.html#aab15b29ac4cb35dddf4d2d1e64b3b4f4">Belos::CurrentSolutionProvider&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00329">329</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a889909710091026508e5f21a2b195d7c" name="a889909710091026508e5f21a2b195d7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a889909710091026508e5f21a2b195d7c">&#9670;&#160;</a></span>getCurrentSolution()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class ScalarType, class MV, class OP, class DM&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Teuchos::RCP&lt; MV &gt; <a class="el" href="class_belos_1_1_t_f_q_m_r_iter.html">Belos::TFQMRIter</a>&lt; ScalarType, MV, OP, DM &gt;::getCurrentSolution </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the current solution estimate for the linear system. </p>
+
+<p>Reimplemented from <a class="el" href="class_belos_1_1_current_solution_provider.html#aba178d2d3d4853718b327fa93b81a9fb">Belos::CurrentSolutionProvider&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00345">345</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a065664b1b8b3af331d785a5dc2f05e92" name="a065664b1b8b3af331d785a5dc2f05e92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a065664b1b8b3af331d785a5dc2f05e92">&#9670;&#160;</a></span>getProblem()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -566,7 +684,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -575,12 +693,12 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#aa714d823d50d49d481f5a92e7e15707b">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00211">211</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00222">222</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a5879afd95e653e6bc1ce6ee63a6667d6" name="a5879afd95e653e6bc1ce6ee63a6667d6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5879afd95e653e6bc1ce6ee63a6667d6">&#9670;&#160;</a></span>getBlockSize()</h2>
+<a id="a35dc243bf78d63ddb21f62bb8d825d2b" name="a35dc243bf78d63ddb21f62bb8d825d2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35dc243bf78d63ddb21f62bb8d825d2b">&#9670;&#160;</a></span>getBlockSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -599,7 +717,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -608,12 +726,12 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#a8c9390a75125cc787d1e459d612d80c3">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00214">214</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00225">225</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="adaed8f0c3013a1e1bc454101d8b2e261" name="adaed8f0c3013a1e1bc454101d8b2e261"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adaed8f0c3013a1e1bc454101d8b2e261">&#9670;&#160;</a></span>setBlockSize()</h2>
+<a id="a68507f6b149efc0737bcfa47ecc84034" name="a68507f6b149efc0737bcfa47ecc84034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68507f6b149efc0737bcfa47ecc84034">&#9670;&#160;</a></span>setBlockSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -632,7 +750,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -641,12 +759,12 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#aed1bf8fc3971cd87b600fbd0e4217bfa">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00217">217</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00228">228</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a6d21615ccff498ca68789330dabfc1ee" name="a6d21615ccff498ca68789330dabfc1ee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6d21615ccff498ca68789330dabfc1ee">&#9670;&#160;</a></span>isInitialized()</h2>
+<a id="ace58f2d934325e87e91de71e5629ca4f" name="ace58f2d934325e87e91de71e5629ca4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace58f2d934325e87e91de71e5629ca4f">&#9670;&#160;</a></span>isInitialized()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -665,7 +783,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -674,7 +792,7 @@ template&lt;class ScalarType, class MV, class OP, class DM = DefaultDenseMatrix&
 
 <p>Implements <a class="el" href="class_belos_1_1_iteration.html#abb6f8abaf8d491a03d9468129d11dd0c">Belos::Iteration&lt; ScalarType, MV, OP, DM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00223">223</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html#l00234">234</a> of file <a class="el" href="_belos_t_f_q_m_r_iter_8hpp_source.html">BelosTFQMRIter.hpp</a>.</p>
 
 </div>
 </div>

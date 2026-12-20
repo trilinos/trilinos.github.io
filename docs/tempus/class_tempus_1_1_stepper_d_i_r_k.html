@@ -272,36 +272,36 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperDIRK&lt; Scalar &gt;</div><p>Diagonally Implicit Runge-Kutta (DIRK) time stepper. </p>
-<p>For the implicit ODE system, <picture><source srcset="form_42_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}(\dot{x},x,t) = 0$" src="form_42.png" width="74" height="14"/></picture>, the general DIRK method for <picture><source srcset="form_63_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$s$" src="form_63.png" width="5" height="6"/></picture>-stages, can be written as     </p><p class="formulaDsp">
-<picture><source srcset="form_64_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   X_{i} = x_{n-1}
+<p>For the implicit ODE system, <picture><source srcset="form_84_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}(\dot{x},x,t) = 0$" src="form_84.png"/></picture>, the general DIRK method for <picture><source srcset="form_105_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$s$" src="form_105.png"/></picture>-stages, can be written as     </p><p class="formulaDsp">
+<picture><source srcset="form_106_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   X_{i} = x_{n-1}
    + \Delta t\,\sum_{j=1}^{i-1} a_{ij}\,\bar{f}(X_{j},t_{n-1}+c_{j}\Delta t)
    + \Delta t\, a_{ii}\,\bar{f}(X_{i},t_{n-1}+c_{i}\Delta t)
-\&zwj;]" src="form_64.png" width="381" height="39"/></picture>
+\&zwj;]" src="form_106.png"/></picture>
 </p>
     <p class="formulaDsp">
-<picture><source srcset="form_65_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   x_{n} = x_{n-1}
+<picture><source srcset="form_107_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   x_{n} = x_{n-1}
    + \Delta t\,\sum_{i=1}^{s}b_{i}\,\bar{f}(X_{i},t_{n-1}+c_{i}\Delta t)
-\&zwj;]" src="form_65.png" width="224" height="35"/></picture>
+\&zwj;]" src="form_107.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_66_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}=\bar{f}(x,t)$" src="form_66.png" width="59" height="15"/></picture> is the explicit form of the ODE, <picture><source srcset="form_67_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$X_{i}$" src="form_67.png" width="15" height="13"/></picture> are intermediate approximations to the solution at times, <picture><source srcset="form_68_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_{n-1}+c_{i}\Delta t$" src="form_68.png" width="65" height="13"/></picture>, (stage solutions) which may be correct to a lower order of accuracy than the solution, <picture><source srcset="form_69_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_{n}$" src="form_69.png" width="14" height="9"/></picture>. We should note that these lower-order approximations are combined through <picture><source srcset="form_70_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$b_{i}$" src="form_70.png" width="9" height="13"/></picture> so that error terms cancel out and produce a more accurate solution. Note for DIRK methods that <picture><source srcset="form_71_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii}=a$" src="form_71.png" width="38" height="9"/></picture> for all the diagonal components is referred to as Singly Diagonal Implicit Runge-Kutta (SDIRK) methods.</p>
+<p> where <picture><source srcset="form_108_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}=\bar{f}(x,t)$" src="form_108.png"/></picture> is the explicit form of the ODE, <picture><source srcset="form_109_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$X_{i}$" src="form_109.png"/></picture> are intermediate approximations to the solution at times, <picture><source srcset="form_110_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t_{n-1}+c_{i}\Delta t$" src="form_110.png"/></picture>, (stage solutions) which may be correct to a lower order of accuracy than the solution, <picture><source srcset="form_111_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_{n}$" src="form_111.png"/></picture>. We should note that these lower-order approximations are combined through <picture><source srcset="form_112_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$b_{i}$" src="form_112.png"/></picture> so that error terms cancel out and produce a more accurate solution. Note for DIRK methods that <picture><source srcset="form_113_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii}=a$" src="form_113.png"/></picture> for all the diagonal components is referred to as Singly Diagonal Implicit Runge-Kutta (SDIRK) methods.</p>
 <p>Note that the stage time derivatives,   </p><p class="formulaDsp">
-<picture><source srcset="form_72_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_{i} = \bar{f}(X_{i},t_{n-1}+c_{i}\Delta t),
-\&zwj;]" src="form_72.png" width="135" height="16"/></picture>
+<picture><source srcset="form_114_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_{i} = \bar{f}(X_{i},t_{n-1}+c_{i}\Delta t),
+\&zwj;]" src="form_114.png"/></picture>
 </p>
 <p> can be found via     </p><p class="formulaDsp">
-<picture><source srcset="form_73_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{X}_{i} &amp; = &amp; \frac{1}{a_{ii} \Delta t} [ X_{i} - x_{n-1}
+<picture><source srcset="form_115_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{eqnarray*}   \dot{X}_{i} &amp; = &amp; \frac{1}{a_{ii} \Delta t} [ X_{i} - x_{n-1}
                     - \Delta t\,\sum_{j=1}^{i-1} a_{ij}\,\dot{X}_{j} ] \\
    \dot{X}_{i} &amp; = &amp; \frac{X_{i} - \tilde{X}}{a_{ii} \Delta t}
-\end{eqnarray*}" src="form_73.png" width="231" height="76"/></picture>
+\end{eqnarray*}" src="form_115.png"/></picture>
 </p>
 <p> where   </p><p class="formulaDsp">
-<picture><source srcset="form_74_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{X} = x_{n-1} + \Delta t \sum_{j=1}^{i-1} a_{ij}\, \dot{X}_{j}
-\&zwj;]" src="form_74.png" width="140" height="39"/></picture>
+<picture><source srcset="form_116_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \tilde{X} = x_{n-1} + \Delta t \sum_{j=1}^{i-1} a_{ij}\, \dot{X}_{j}
+\&zwj;]" src="form_116.png"/></picture>
 </p>
-<p> Recalling that the definition for a DIRK is that for <picture><source srcset="form_75_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$j&gt;i$" src="form_75.png" width="28" height="11"/></picture>, <picture><source srcset="form_76_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ij} = 0$" src="form_76.png" width="38" height="13"/></picture> and <picture><source srcset="form_77_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii} \neq 0$" src="form_77.png" width="36" height="13"/></picture> for at least one <picture><source srcset="form_38_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$i$" src="form_38.png" width="5" height="9"/></picture>. Thus for stages where <picture><source srcset="form_78_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii} = 0$" src="form_78.png" width="36" height="11"/></picture>, we can use the explicit RK methods (see <a class="el" href="class_tempus_1_1_stepper_explicit_r_k.html" title="Explicit Runge-Kutta time stepper.">StepperExplicitRK</a> for additional details).</p>
+<p> Recalling that the definition for a DIRK is that for <picture><source srcset="form_117_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$j&gt;i$" src="form_117.png"/></picture>, <picture><source srcset="form_118_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ij} = 0$" src="form_118.png"/></picture> and <picture><source srcset="form_119_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii} \neq 0$" src="form_119.png"/></picture> for at least one <picture><source srcset="form_80_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$i$" src="form_80.png"/></picture>. Thus for stages where <picture><source srcset="form_120_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$a_{ii} = 0$" src="form_120.png"/></picture>, we can use the explicit RK methods (see <a class="el" href="class_tempus_1_1_stepper_explicit_r_k.html" title="Explicit Runge-Kutta time stepper.">StepperExplicitRK</a> for additional details).</p>
 <p><b> Algorithm </b> The single-timestep algorithm for DIRK is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_79_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{6in}{
+<picture><source srcset="form_121_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{6in}{
    \rule{6in}{0.4pt} \\
    {\bf Algorithm} DIRK \\
    \rule{6in}{0.4pt} \vspace{-15pt}
@@ -344,27 +344,27 @@ t\,\dot{X}_i$ \item \quad  $\tilde{\mathbf{e}} \leftarrow \mathbf{e}/(a_{tol}
 appAction.execute(solutionHistory, stepper, END\_STEP)} \end{enumerate}
    \vspace{-10pt} \rule{6in}{0.4pt}
    }
-\end{center}" src="form_79.png" width="541" height="564"/></picture>
+\end{center}" src="form_121.png"/></picture>
 </p>
 <p>The First-Same-As-Last (FSAL) principle is not needed with DIRK, but maybe useful if the first stage is explicit (EDIRK) (e.g., Trapezoidal Method). The default is to set useFSAL=false.</p>
-<p><b> Iteration Matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>.</b> Recalling that the definition of the iteration matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>, is    </p><p class="formulaDsp">
-<picture><source srcset="form_45_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
+<p><b> Iteration Matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>.</b> Recalling that the definition of the iteration matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>, is    </p><p class="formulaDsp">
+<picture><source srcset="form_87_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
      + \beta  \frac{\partial \mathcal{F}_n}{\partial x_n},
-\&zwj;]" src="form_45.png" width="116" height="29"/></picture>
+\&zwj;]" src="form_87.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_46_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}, $" src="form_46.png" width="68" height="20"/></picture> and <picture><source srcset="form_47_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta \equiv \frac{\partial x_n}{\partial x_n} = 1$" src="form_47.png" width="69" height="19"/></picture>. For the stage solutions, we have   </p><p class="formulaDsp">
-<picture><source srcset="form_80_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{F}_i = \dot{X}_{i} - \bar{f}(X_{i},t_{n-1}+c_{i}\Delta t) = 0
-\&zwj;]" src="form_80.png" width="184" height="16"/></picture>
+<p> where <picture><source srcset="form_88_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}, $" src="form_88.png"/></picture> and <picture><source srcset="form_89_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta \equiv \frac{\partial x_n}{\partial x_n} = 1$" src="form_89.png"/></picture>. For the stage solutions, we have   </p><p class="formulaDsp">
+<picture><source srcset="form_122_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \mathcal{F}_i = \dot{X}_{i} - \bar{f}(X_{i},t_{n-1}+c_{i}\Delta t) = 0
+\&zwj;]" src="form_122.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_81_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n \rightarrow \mathcal{F}_i$" src="form_81.png" width="49" height="13"/></picture>, <picture><source srcset="form_82_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n \rightarrow X_{i}$" src="form_82.png" width="49" height="13"/></picture>, and <picture><source srcset="form_83_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_n(x_n) \rightarrow \dot{X}_{i}(X_{i})$" src="form_83.png" width="96" height="16"/></picture>. The time derivative for the DIRK stages is   </p><p class="formulaDsp">
-<picture><source srcset="form_84_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_{i}(X_{i}) = \frac{X_{i} - \tilde{X}}{a_{ii} \Delta t},
-\&zwj;]" src="form_84.png" width="103" height="31"/></picture>
+<p> where <picture><source srcset="form_123_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}_n \rightarrow \mathcal{F}_i$" src="form_123.png"/></picture>, <picture><source srcset="form_124_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n \rightarrow X_{i}$" src="form_124.png"/></picture>, and <picture><source srcset="form_125_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_n(x_n) \rightarrow \dot{X}_{i}(X_{i})$" src="form_125.png"/></picture>. The time derivative for the DIRK stages is   </p><p class="formulaDsp">
+<picture><source srcset="form_126_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{X}_{i}(X_{i}) = \frac{X_{i} - \tilde{X}}{a_{ii} \Delta t},
+\&zwj;]" src="form_126.png"/></picture>
 </p>
-<p> and we can determine that <picture><source srcset="form_85_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha = \frac{1}{a_{ii} \Delta t} $" src="form_85.png" width="51" height="18"/></picture> and <picture><source srcset="form_50_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta = 1 $" src="form_50.png" width="31" height="13"/></picture>, and therefore write     </p><p class="formulaDsp">
-<picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \frac{1}{a_{ii} \Delta t}
+<p> and we can determine that <picture><source srcset="form_127_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha = \frac{1}{a_{ii} \Delta t} $" src="form_127.png"/></picture> and <picture><source srcset="form_92_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta = 1 $" src="form_92.png"/></picture>, and therefore write     </p><p class="formulaDsp">
+<picture><source srcset="form_128_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \frac{1}{a_{ii} \Delta t}
        \frac{\partial \mathcal{F}_i}{\partial \dot{X}_i}
      + \frac{\partial \mathcal{F}_i}{\partial X_i}.
-\&zwj;]" src="form_86.png" width="130" height="30"/></picture>
+\&zwj;]" src="form_128.png"/></picture>
 </p>
  
 <p class="definition">Definition at line <a class="el" href="_tempus___stepper_d_i_r_k__decl_8hpp_source.html#l00144">144</a> of file <a class="el" href="_tempus___stepper_d_i_r_k__decl_8hpp_source.html">Tempus_StepperDIRK_decl.hpp</a>.</p>

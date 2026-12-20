@@ -2,7 +2,6 @@ var _metric_8cpp =
 [
     [ "user_t", "_metric_8cpp.html#a2972741213d55466b18c747c426c746b", null ],
     [ "basic_idInput_t", "_metric_8cpp.html#a376aafd4bc7e859fa743a3bd664a2a3a", null ],
-    [ "tcrsGraph_t", "_metric_8cpp.html#ae35b05184d0002a479d8062db50992d1", null ],
     [ "graph_idInput_t", "_metric_8cpp.html#a4eb851ea06961d548757ac73a630825b", null ],
     [ "doTest", "_metric_8cpp.html#a5460d474fc11caa2fc091c105fdeb071", null ],
     [ "runTestSuite", "_metric_8cpp.html#aff0cb83bc87182288496f8eab273e347", null ],

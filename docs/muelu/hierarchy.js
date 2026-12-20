@@ -418,7 +418,7 @@ var hierarchy =
     [ "MueLu::PRFactory&lt; LocalOrdinal, GlobalOrdinal, Node &gt;", "class_mue_lu_1_1_p_r_factory.html", null ],
     [ "MueLu::Projection&lt; Scalar, LocalOrdinal, GlobalOrdinal, Node &gt;", "class_mue_lu_1_1_projection.html", null ],
     [ "MueLu::LocalQR::ReduceMaxFunctor&lt; LocalOrdinal, View &gt;", "class_mue_lu_1_1_local_q_r_1_1_reduce_max_functor.html", null ],
-    [ "MueLu::RepartitionUtilities&lt; Scalar, LocalOrdinal, GlobalOrdinal, Node &gt;", "struct_mue_lu_1_1_repartition_utilities.html", null ],
+    [ "MueLu::RepartitionUtilities&lt; Scalar, LocalOrdinal, GlobalOrdinal, Node &gt;", "class_mue_lu_1_1_repartition_utilities.html", null ],
     [ "MueLuTests::ReplicatePFactoryTester&lt; Scalar, LocalOrdinal, GlobalOrdinal, Node &gt;", "class_mue_lu_tests_1_1_replicate_p_factory_tester.html", null ],
     [ "Tpetra::RowMatrix", null, [
       [ "MueLu::TpetraOperatorAsRowMatrix< Scalar, LocalOrdinal, GlobalOrdinal, Node >", "class_mue_lu_1_1_tpetra_operator_as_row_matrix.html", null ]

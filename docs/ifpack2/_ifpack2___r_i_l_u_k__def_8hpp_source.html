@@ -864,9 +864,9 @@ $(function() {
 <div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>    Teuchos::rcp_const_cast&lt;crs_graph_type&gt;(crsMat-&gt;getCrsGraph())-&gt;computeGlobalConstants();</div>
 <div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span> </div>
 <div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>  <span class="keywordtype">size_t</span> NumIn = 0, NumL = 0, NumU = 0;</div>
-<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>  <span class="keywordtype">bool</span> DiagFound         = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>  <span class="keywordtype">size_t</span> NumNonzeroDiags = 0;</div>
-<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>  <span class="keywordtype">size_t</span> MaxNumEntries   = A.getGlobalMaxNumRowEntries();</div>
+<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>  <span class="keywordtype">bool</span> DiagFound = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>  <span class="comment">// size_t NumNonzeroDiags = 0;</span></div>
+<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>  <span class="keywordtype">size_t</span> MaxNumEntries = A.getGlobalMaxNumRowEntries();</div>
 <div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span> </div>
 <div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>  <span class="comment">// Allocate temporary space for extracting the strictly</span></div>
 <div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>  <span class="comment">// lower and upper parts of the matrix A.</span></div>
@@ -945,7 +945,7 @@ $(function() {
 <div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span>    <span class="comment">// Check in things for this row of L and U</span></div>
 <div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span> </div>
 <div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span>    <span class="keywordflow">if</span> (DiagFound) {</div>
-<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>      ++NumNonzeroDiags;</div>
+<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>      <span class="comment">// ++NumNonzeroDiags;</span></div>
 <div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span>    } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span>      DV(local_row) = Athresh_;</div>
 <div class="line"><a id="l00823" name="l00823"></a><span class="lineno">  823</span>    }</div>

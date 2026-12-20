@@ -145,17 +145,17 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Regression check for the <a class="el" href="namespace_tempus.html">Tempus</a> tutorial van der Pol examples. </p>
-<p>This helper compares a computed solution against a fixed "gold" reference solution for the van der Pol tutorial problem at final time <picture><source srcset="form_456_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t = 2.0$" src="form_456.png" width="38" height="9"/></picture> using 2000 Forward Euler steps.</p>
-<p>The purpose of this check is not to validate the physical model against an analytic solution, since no closed-form analytic solution is available for the van der Pol problem. Rather, it is a regression check intended to ensure that the tutorial examples continue to reproduce the same numerical result to approximately 8 digits of relative accuracy for the fixed timestep size <picture><source srcset="form_457_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t = 0.001$" src="form_457.png" width="59" height="10"/></picture>.</p>
+<p>This helper compares a computed solution against a fixed "gold" reference solution for the van der Pol tutorial problem at final time <picture><source srcset="form_536_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t = 2.0$" src="form_536.png"/></picture> using 2000 Forward Euler steps.</p>
+<p>The purpose of this check is not to validate the physical model against an analytic solution, since no closed-form analytic solution is available for the van der Pol problem. Rather, it is a regression check intended to ensure that the tutorial examples continue to reproduce the same numerical result to approximately 8 digits of relative accuracy for the fixed timestep size <picture><source srcset="form_537_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\Delta t = 0.001$" src="form_537.png"/></picture>.</p>
 <p>The current gold values are:         </p><p class="formulaDsp">
-<picture><source srcset="form_458_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  x_{\mathrm{gold}} =
+<picture><source srcset="form_538_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[  x_{\mathrm{gold}} =
   \left[
     \begin{array}{c}
       -1.59496108218721311 \\
        0.96359412806611255
     \end{array}
   \right]
-\&zwj;]" src="form_458.png" width="191" height="31"/></picture>
+\&zwj;]" src="form_538.png"/></picture>
 </p>
 <p>In practice, this tutorial example often reproduces the gold values much more accurately than the required 8 digits, but the acceptance threshold is intentionally looser in order to keep the regression check robust.</p>
 <p>Replacing this regression test with a comparison to an analytic solution would answer a different question: it would primarily measure temporal discretization error at this timestep size. That error would be much larger than the regression tolerance used here, and would make it harder to detect simple coding mistakes that this tutorial regression check is meant to catch, such as taking one too many timesteps or changing the update logic.</p>
@@ -166,7 +166,7 @@ How to update the gold values</h1>
 <li>rerun a temporal refinement study for the same problem to verify that the Forward Euler implementation still exhibits the expected first-order convergence behavior and that no first-order bugs have been introduced</li>
 <li>once satisfied that the implementation is correct, record the final solution for the tutorial configuration:<ul>
 <li>van der Pol problem</li>
-<li>final time <picture><source srcset="form_456_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t = 2.0$" src="form_456.png" width="38" height="9"/></picture></li>
+<li>final time <picture><source srcset="form_536_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$t = 2.0$" src="form_536.png"/></picture></li>
 <li>2000 Forward Euler steps</li>
 </ul>
 </li>

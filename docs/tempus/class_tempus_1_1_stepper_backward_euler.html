@@ -246,10 +246,10 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperBackwardEuler&lt; Scalar &gt;</div><p>Backward Euler time stepper. </p>
-<p>For the implicit ODE system, <picture><source srcset="form_42_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}(\dot{x},x,t) = 0$" src="form_42.png" width="74" height="14"/></picture>, the solution, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png" width="8" height="9"/></picture> and <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png" width="8" height="6"/></picture>, is determined using a solver (e.g., a non-linear solver, like <a class="elRef" href="/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/tempus/doc/../../../packages/nox/doc/html/namespace_n_o_x.html">NOX</a>).</p>
+<p>For the implicit ODE system, <picture><source srcset="form_84_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\mathcal{F}(\dot{x},x,t) = 0$" src="form_84.png"/></picture>, the solution, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png"/></picture> and <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png"/></picture>, is determined using a solver (e.g., a non-linear solver, like <a class="elRef" href="/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/tempus/doc/../../../packages/nox/doc/html/namespace_n_o_x.html">NOX</a>).</p>
 <p><b> Algorithm </b> The single-timestep algorithm for Backward Euler is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_43_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
+<picture><source srcset="form_85_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
    \rule{5in}{0.4pt} \\
    {\bf Algorithm} Backward Euler \\
    \rule{5in}{0.4pt} \vspace{-15pt}
@@ -265,23 +265,23 @@ stepper, AFTER\_SOLVE)} \item $\dot{x}_n \leftarrow (x_n-x_{n-1})/\Delta t_n$
    \end{enumerate}
    \vspace{-10pt} \rule{5in}{0.4pt}
    }
-\end{center}" src="form_43.png" width="451" height="155"/></picture>
+\end{center}" src="form_85.png"/></picture>
 </p>
 <p>The First-Same-As-Last (FSAL) principle is not needed with Backward Euler. The default is to set useFSAL=false, however useFSAL=true will also work but have no affect (i.e., no-op).</p>
-<p><b> Iteration Matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>.</b> Recalling that the definition of the iteration matrix, <picture><source srcset="form_44_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_44.png" width="14" height="10"/></picture>, is    </p><p class="formulaDsp">
-<picture><source srcset="form_45_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
+<p><b> Iteration Matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>.</b> Recalling that the definition of the iteration matrix, <picture><source srcset="form_86_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$W$" src="form_86.png"/></picture>, is    </p><p class="formulaDsp">
+<picture><source srcset="form_87_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \alpha \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
      + \beta  \frac{\partial \mathcal{F}_n}{\partial x_n},
-\&zwj;]" src="form_45.png" width="116" height="29"/></picture>
+\&zwj;]" src="form_87.png"/></picture>
 </p>
-<p> where <picture><source srcset="form_46_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}, $" src="form_46.png" width="68" height="20"/></picture> and <picture><source srcset="form_47_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta \equiv \frac{\partial x_n}{\partial x_n} = 1$" src="form_47.png" width="69" height="19"/></picture>, and the time derivative for Backward Euler is   </p><p class="formulaDsp">
-<picture><source srcset="form_48_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t},
-\&zwj;]" src="form_48.png" width="116" height="24"/></picture>
+<p> where <picture><source srcset="form_88_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha \equiv \frac{\partial \dot{x}_n(x_n) }{\partial x_n}, $" src="form_88.png"/></picture> and <picture><source srcset="form_89_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta \equiv \frac{\partial x_n}{\partial x_n} = 1$" src="form_89.png"/></picture>, and the time derivative for Backward Euler is   </p><p class="formulaDsp">
+<picture><source srcset="form_90_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x}_n(x_n) = \frac{x_n - x_{n-1}}{\Delta t},
+\&zwj;]" src="form_90.png"/></picture>
 </p>
-<p> we can determine that <picture><source srcset="form_49_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha = \frac{1}{\Delta t} $" src="form_49.png" width="39" height="16"/></picture> and <picture><source srcset="form_50_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta = 1 $" src="form_50.png" width="31" height="13"/></picture>, and therefore write     </p><p class="formulaDsp">
-<picture><source srcset="form_51_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \frac{1}{\Delta t}
+<p> we can determine that <picture><source srcset="form_91_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \alpha = \frac{1}{\Delta t} $" src="form_91.png"/></picture> and <picture><source srcset="form_92_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$ \beta = 1 $" src="form_92.png"/></picture>, and therefore write     </p><p class="formulaDsp">
+<picture><source srcset="form_93_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   W = \frac{1}{\Delta t}
        \frac{\partial \mathcal{F}_n}{\partial \dot{x}_n}
      + \frac{\partial \mathcal{F}_n}{\partial x_n}.
-\&zwj;]" src="form_51.png" width="119" height="29"/></picture>
+\&zwj;]" src="form_93.png"/></picture>
 </p>
  
 <p class="definition">Definition at line <a class="el" href="_tempus___stepper_backward_euler__decl_8hpp_source.html#l00075">75</a> of file <a class="el" href="_tempus___stepper_backward_euler__decl_8hpp_source.html">Tempus_StepperBackwardEuler_decl.hpp</a>.</p>

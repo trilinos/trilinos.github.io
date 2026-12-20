@@ -202,20 +202,20 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class Scalar&gt;<br />
 class Tempus::StepperForwardEuler&lt; Scalar &gt;</div><p>Forward Euler time stepper. </p>
 <p>For the explicit ODE system,   </p><p class="formulaDsp">
-<picture><source srcset="form_90_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x} = \bar{f}(x,t),
-\&zwj;]" src="form_90.png" width="61" height="15"/></picture>
+<picture><source srcset="form_141_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x} = \bar{f}(x,t),
+\&zwj;]" src="form_141.png"/></picture>
 </p>
 <p> the Forward Euler stepper can be written as   </p><p class="formulaDsp">
-<picture><source srcset="form_100_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   x_{n} = x_{n-1} + \Delta t\, \bar{f}(x_{n-1},t_{n-1})
-\&zwj;]" src="form_100.png" width="163" height="15"/></picture>
+<picture><source srcset="form_162_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   x_{n} = x_{n-1} + \Delta t\, \bar{f}(x_{n-1},t_{n-1})
+\&zwj;]" src="form_162.png"/></picture>
 </p>
 <p> Forward Euler is an explicit time stepper (i.e., no solver used). Note that the time derivative by definition is   </p><p class="formulaDsp">
-<picture><source srcset="form_94_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x}_{n} = \bar{f}(x_{n},t_{n}),
-\&zwj;]" src="form_94.png" width="81" height="15"/></picture>
+<picture><source srcset="form_145_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[   \dot{x}_{n} = \bar{f}(x_{n},t_{n}),
+\&zwj;]" src="form_145.png"/></picture>
 </p>
 <p><b> Algorithm </b> The single-timestep algorithm for Forward Euler is</p>
 <p class="formulaDsp">
-<picture><source srcset="form_101_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
+<picture><source srcset="form_163_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\begin{center}   \parbox{5in}{
    \rule{5in}{0.4pt} \\
    {\bf Algorithm} Forward Euler \\
    \rule{5in}{0.4pt} \vspace{-15pt}
@@ -234,11 +234,11 @@ BEFORE\_EXPLICIT\_EVAL)} \item \quad  $\dot{x}_n \leftarrow
 appAction.execute(solutionHistory, stepper, END\_STEP)} \end{enumerate}
    \vspace{-10pt} \rule{5in}{0.4pt}
    }
-\end{center}" src="form_101.png" width="451" height="230"/></picture>
+\end{center}" src="form_163.png"/></picture>
 </p>
-<p>Note that with useFSAL=false <picture><source srcset="form_29_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_29.png" width="14" height="9"/></picture> and <picture><source srcset="form_102_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_{n-1}$" src="form_102.png" width="26" height="11"/></picture> are not at the same time level at the end of the time step (i.e., they are not sync'ed).</p>
+<p>Note that with useFSAL=false <picture><source srcset="form_71_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x_n$" src="form_71.png"/></picture> and <picture><source srcset="form_164_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_{n-1}$" src="form_164.png"/></picture> are not at the same time level at the end of the time step (i.e., they are not sync'ed).</p>
 <p>To have them at the same time level, we can use the First-Same-As-Last (FSAL) principle where the function evaulation from the last time step can be used as the first function evalulation of the current step.</p>
-<p>The default for Forward Euler is to use FSAL (useFSAL=true), but will also work with useFSAL=false. Using useFSAL=true does assume that the solution, <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png" width="8" height="6"/></picture>, and its time derivative, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png" width="8" height="9"/></picture>, are consistent at the initial conditions (ICs), i.e., <picture><source srcset="form_103_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_{0} = \bar{f}(x_{0},t_{0})$" src="form_103.png" width="75" height="15"/></picture>. This can be ensured by setting setICConsistency("Consistent"), and checked with setICConsistencyCheck(true). </p>
+<p>The default for Forward Euler is to use FSAL (useFSAL=true), but will also work with useFSAL=false. Using useFSAL=true does assume that the solution, <picture><source srcset="form_1_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$x$" src="form_1.png"/></picture>, and its time derivative, <picture><source srcset="form_2_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}$" src="form_2.png"/></picture>, are consistent at the initial conditions (ICs), i.e., <picture><source srcset="form_165_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaInl" alt="$\dot{x}_{0} = \bar{f}(x_{0},t_{0})$" src="form_165.png"/></picture>. This can be ensured by setting setICConsistency("Consistent"), and checked with setICConsistencyCheck(true). </p>
 
 <p class="definition">Definition at line <a class="el" href="_tempus___stepper_forward_euler__decl_8hpp_source.html#l00077">77</a> of file <a class="el" href="_tempus___stepper_forward_euler__decl_8hpp_source.html">Tempus_StepperForwardEuler_decl.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>

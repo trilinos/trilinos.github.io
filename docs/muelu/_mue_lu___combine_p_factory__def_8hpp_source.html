@@ -290,7 +290,7 @@ $(function(){initNavTree('_mue_lu___combine_p_factory__def_8hpp_source.html','',
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>  Teuchos::ArrayRCP&lt;LocalOrdinal&gt; comboPCols(nnzCombo);</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>  Teuchos::ArrayRCP&lt;Scalar&gt; comboPVals(nnzCombo);</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>  <span class="keywordtype">size_t</span> nnzCnt = 0, nrowCntFromPrevBlks = 0, ncolCntFromPrevBlks = 0;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>  <span class="keywordtype">size_t</span> nnzCnt = 0, nrowCntFromPrevBlks = 0;  <span class="comment">// , ncolCntFromPrevBlks = 0;</span></div>
 <div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  LO maxNzPerRow = 0;</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; nBlks; j++) {</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="comment">// grab csr pointers for individual blocks of P</span></div>
@@ -330,7 +330,7 @@ $(function(){initNavTree('_mue_lu___combine_p_factory__def_8hpp_source.html','',
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>      }</div>
 <div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
 <div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>      nrowCntFromPrevBlks += Teuchos::as&lt;size_t&gt;((arrayOfMatrices[j])-&gt;getRowMap()-&gt;getLocalNumElements());</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>      ncolCntFromPrevBlks += DomMapSizePerBlk[j];  <span class="comment">// rst: check this</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>      <span class="comment">// ncolCntFromPrevBlks += DomMapSizePerBlk[j];  // rst: check this</span></div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>  }</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>  comboPRowPtr[nComboRowMap] = nnzCnt;</div>

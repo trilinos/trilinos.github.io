@@ -144,6 +144,14 @@ Parameter handling</h2></td></tr>
 <tr class="memdesc:a8e2a8e241a6990316727a6aea8533d14"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Interpret parameter list  <br /></td></tr>
 <tr class="memitem:ad2362fd582116b0eff2a2f638da3ec5f" id="r_ad2362fd582116b0eff2a2f638da3ec5f"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2362fd582116b0eff2a2f638da3ec5f">GetSmootherFactory</a> (const Teuchos::ParameterList &amp;paramList, Teuchos::ParameterList &amp;adaptingParamList, const std::string &amp;pname, const std::string &amp;value)</td></tr>
 <tr class="memdesc:ad2362fd582116b0eff2a2f638da3ec5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Helper function which translates ML smoother/solver paramters to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML string  <br /></td></tr>
+<tr class="memitem:ac3feb6be0c38ec3503cd6defc46f4be7" id="r_ac3feb6be0c38ec3503cd6defc46f4be7"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3feb6be0c38ec3503cd6defc46f4be7">ParseLevelID</a> (const std::string &amp;pname, const std::string &amp;expectedType)</td></tr>
+<tr class="memdesc:ac3feb6be0c38ec3503cd6defc46f4be7"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Extract the level number from a level-specific ML sublist name  <br /></td></tr>
+<tr class="memitem:aea46ac40a3e7cf02dfe8c495597acf9f" id="r_aea46ac40a3e7cf02dfe8c495597acf9f"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea46ac40a3e7cf02dfe8c495597acf9f">MapAggregationType</a> (const std::string &amp;mlType)</td></tr>
+<tr class="memdesc:aea46ac40a3e7cf02dfe8c495597acf9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Translate an ML "aggregation: type" value to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters  <br /></td></tr>
+<tr class="memitem:ac3986f5b85e03893620ab1eaa24c78ee" id="r_ac3986f5b85e03893620ab1eaa24c78ee"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3986f5b85e03893620ab1eaa24c78ee">TranslateAuxAggregation</a> (const Teuchos::ParameterList &amp;list, const Teuchos::ParameterList *parentList, const std::string &amp;context)</td></tr>
+<tr class="memdesc:ac3986f5b85e03893620ab1eaa24c78ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Translate the ML aux-aggregation and threshold parameters of one list to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters  <br /></td></tr>
+<tr class="memitem:a10de151b8ae4a10b7ab0c43fa2a96851" id="r_a10de151b8ae4a10b7ab0c43fa2a96851"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10de151b8ae4a10b7ab0c43fa2a96851">TranslateAggregationList</a> (const Teuchos::ParameterList &amp;aggList, const Teuchos::ParameterList &amp;parentList, int mlLevel)</td></tr>
+<tr class="memdesc:a10de151b8ae4a10b7ab0c43fa2a96851"><td class="mdescLeft">&#160;</td><td class="mdescRight">: Translate a level-specific ML aggregation list ("aggregation: list (level N)") to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters  <br /></td></tr>
 <tr class="memitem:a38b4936f1511abdb1d24eccc0373323e" id="r_a38b4936f1511abdb1d24eccc0373323e"><td class="memItemLeft" align="right" valign="top">static std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38b4936f1511abdb1d24eccc0373323e">ltrim</a> (std::string &amp;s)</td></tr>
 <tr class="memitem:adb6b3c8517c547fe316d62ee6fbc289c" id="r_adb6b3c8517c547fe316d62ee6fbc289c"><td class="memItemLeft" align="right" valign="top">static std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb6b3c8517c547fe316d62ee6fbc289c">rtrim</a> (std::string &amp;s)</td></tr>
 <tr class="memitem:a29713815c683e0b4fb865c74773d2872" id="r_a29713815c683e0b4fb865c74773d2872"><td class="memItemLeft" align="right" valign="top">static std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29713815c683e0b4fb865c74773d2872">trim</a> (std::string &amp;s)</td></tr>
@@ -365,7 +373,7 @@ Parameter handling</h2></td></tr>
 </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00662">662</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00827">827</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -408,7 +416,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets default parameters for aggregation-based 2-level domain decomposition preconditioners. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00745">745</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00910">910</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -451,7 +459,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets default parameters for aggregation-based 2-level domain decomposition preconditioners, using LU on each subdomain. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00905">905</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l01070">1070</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -494,7 +502,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets default parameters for aggregation-based 3-level domain decomposition preconditioners. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00786">786</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00951">951</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -537,7 +545,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets default parameters for aggregation-based 3-level domain decomposition preconditioners with LU. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00947">947</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l01112">1112</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -580,7 +588,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets default parameters for the eddy current equations equations. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00829">829</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00994">994</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -623,7 +631,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets default parameters for classical smoothed aggregation. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00711">711</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00876">876</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -666,7 +674,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets defaults for energy minimization preconditioning for nonsymmetric problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00871">871</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l01036">1036</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -709,7 +717,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets defaults for classical amg. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00983">983</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l01148">1148</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -742,7 +750,7 @@ Parameter handling</h2></td></tr>
 
 <p>Sets defaults for <a class="el" href="class_mue_lu_1_1_ref_maxwell.html" title="Preconditioner (wrapped as a Xpetra::Operator) for Maxwell&#39;s equations in curl-curl form.">RefMaxwell</a> / Maxwell2. </p>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l01011">1011</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l01176">1176</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -782,7 +790,7 @@ Parameter handling</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>std::string with <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00305">305</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00475">475</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -834,7 +842,180 @@ Parameter handling</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00019">19</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00026">26</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac3feb6be0c38ec3503cd6defc46f4be7" name="ac3feb6be0c38ec3503cd6defc46f4be7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3feb6be0c38ec3503cd6defc46f4be7">&#9670;&#160;</a></span>ParseLevelID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MueLu::ML2MueLuParameterTranslator::ParseLevelID </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>pname</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>expectedType</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>: Extract the level number from a level-specific ML sublist name </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pname</td><td>sublist name, e.g. "smoother: list (level 2)" or "aggregation: list (level 0)" </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">expectedType</td><td>expected prefix, e.g. "smoother:" or "aggregation:" </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the (ML) level number. Throws if pname cannot be parsed, has the wrong prefix or a negative level. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00312">312</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aea46ac40a3e7cf02dfe8c495597acf9f" name="aea46ac40a3e7cf02dfe8c495597acf9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea46ac40a3e7cf02dfe8c495597acf9f">&#9670;&#160;</a></span>MapAggregationType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string MueLu::ML2MueLuParameterTranslator::MapAggregationType </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>mlType</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>: Translate an ML "aggregation: type" value to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mlType</td><td>ML aggregation type ("Uncoupled", "Uncoupled-MIS" or "mis") </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>XML string setting "aggregation: type" and "aggregation: backend". Throws for unsupported types. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00328">328</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac3986f5b85e03893620ab1eaa24c78ee" name="ac3986f5b85e03893620ab1eaa24c78ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3986f5b85e03893620ab1eaa24c78ee">&#9670;&#160;</a></span>TranslateAuxAggregation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string MueLu::ML2MueLuParameterTranslator::TranslateAuxAggregation </td>
+          <td>(</td>
+          <td class="paramtype">const Teuchos::ParameterList &amp;</td>          <td class="paramname"><span class="paramname"><em>list</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Teuchos::ParameterList *</td>          <td class="paramname"><span class="paramname"><em>parentList</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>: Translate the ML aux-aggregation and threshold parameters of one list to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters </p>
+<p>Handles "aggregation: aux: enable", "aggregation: aux: threshold" and "aggregation: threshold".</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">list</td><td>list containing the parameters (top-level list or level-specific aggregation list) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">parentList</td><td>top-level list the level inherits from, or nullptr when translating the top-level list itself </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">context</td><td>description of the list used in error messages (only used if parentList != nullptr) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>XML string with "aggregation: drop scheme" and/or "aggregation: drop tol" as needed </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00338">338</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a10de151b8ae4a10b7ab0c43fa2a96851" name="a10de151b8ae4a10b7ab0c43fa2a96851"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10de151b8ae4a10b7ab0c43fa2a96851">&#9670;&#160;</a></span>TranslateAggregationList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string MueLu::ML2MueLuParameterTranslator::TranslateAggregationList </td>
+          <td>(</td>
+          <td class="paramtype">const Teuchos::ParameterList &amp;</td>          <td class="paramname"><span class="paramname"><em>aggList</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Teuchos::ParameterList &amp;</td>          <td class="paramname"><span class="paramname"><em>parentList</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>mlLevel</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>: Translate a level-specific ML aggregation list ("aggregation: list (level N)") to <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> XML parameters </p>
+<p>Unknown or untranslatable parameters throw.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aggList</td><td>level-specific ML aggregation list </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">parentList</td><td>top-level ML list, used to resolve inherited aux-aggregation settings </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mlLevel</td><td>ML level number of aggList (used in error messages) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>XML string with the parameters for the <a class="el" href="namespace_mue_lu.html" title="Namespace for MueLu classes and methods.">MueLu</a> "level mlLevel+1" sublist </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html#l00421">421</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8cpp_source.html">MueLu_ML2MueLuParameterTranslator.cpp</a>.</p>
 
 </div>
 </div>
@@ -861,7 +1042,7 @@ Parameter handling</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html#l00173">173</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html">MueLu_ML2MueLuParameterTranslator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html#l00205">205</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html">MueLu_ML2MueLuParameterTranslator.hpp</a>.</p>
 
 </div>
 </div>
@@ -888,7 +1069,7 @@ Parameter handling</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html#l00179">179</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html">MueLu_ML2MueLuParameterTranslator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html#l00211">211</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html">MueLu_ML2MueLuParameterTranslator.hpp</a>.</p>
 
 </div>
 </div>
@@ -915,7 +1096,7 @@ Parameter handling</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html#l00185">185</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html">MueLu_ML2MueLuParameterTranslator.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html#l00217">217</a> of file <a class="el" href="_mue_lu___m_l2_mue_lu_parameter_translator_8hpp_source.html">MueLu_ML2MueLuParameterTranslator.hpp</a>.</p>
 
 </div>
 </div>
