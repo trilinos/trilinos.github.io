@@ -1,5 +1,13 @@
 var NAVTREEINDEX42 =
 {
+"class_mue_lu_1_1_vector_dropping_classical.html#a6ef2264b1bbafd76e9ea8af8dbe212ae":[10,0,2,29,12],
+"class_mue_lu_1_1_vector_dropping_classical.html#a811ffa3999d2f734bbc8f093d9531c7d":[9,0,7,37,1],
+"class_mue_lu_1_1_vector_dropping_classical.html#a811ffa3999d2f734bbc8f093d9531c7d":[10,0,2,29,1],
+"class_mue_lu_1_1_vector_dropping_classical.html#a936e04f4b670d86977d297ae860c6390":[9,0,7,37,13],
+"class_mue_lu_1_1_vector_dropping_classical.html#a936e04f4b670d86977d297ae860c6390":[10,0,2,29,13],
+"class_mue_lu_1_1_vector_dropping_classical.html#a96c5c5c196c1fd1c32163c8a437fafd5":[9,0,7,37,3],
+"class_mue_lu_1_1_vector_dropping_classical.html#a96c5c5c196c1fd1c32163c8a437fafd5":[10,0,2,29,3],
+"class_mue_lu_1_1_vector_dropping_classical.html#a9df18369826dbab61c7e7a7334036980":[9,0,7,37,0],
 "class_mue_lu_1_1_vector_dropping_classical.html#a9df18369826dbab61c7e7a7334036980":[10,0,2,29,0],
 "class_mue_lu_1_1_vector_dropping_classical.html#ac4cf5aac207543106603d6d3131e939e":[9,0,7,37,2],
 "class_mue_lu_1_1_vector_dropping_classical.html#ac4cf5aac207543106603d6d3131e939e":[10,0,2,29,2],
@@ -241,13 +249,5 @@ var NAVTREEINDEX42 =
 "class_mue_lu_1_1my_triangle.html#a509c57318e94bc8c4956a4428bd2d465":[10,0,2,253,3],
 "class_mue_lu_1_1my_triangle.html#a9e3c5d9bc92fc6daeb780f2952eb910b":[9,0,7,261,0],
 "class_mue_lu_1_1my_triangle.html#a9e3c5d9bc92fc6daeb780f2952eb910b":[10,0,2,253,0],
-"class_mue_lu_1_1my_triangle.html#ad6d696c5b66e70383f073d3c50741088":[9,0,7,261,1],
-"class_mue_lu_1_1my_triangle.html#ad6d696c5b66e70383f073d3c50741088":[10,0,2,253,1],
-"class_mue_lu_1_1my_triangle.html#ae354eeb0a7b130c100e2ba4d9069e794":[9,0,7,261,4],
-"class_mue_lu_1_1my_triangle.html#ae354eeb0a7b130c100e2ba4d9069e794":[10,0,2,253,4],
-"class_mue_lu_1_1my_vec2.html":[9,0,7,263],
-"class_mue_lu_1_1my_vec2.html":[10,0,2,255],
-"class_mue_lu_1_1my_vec2.html#a86b2ec91c0759cf3b6eeb1baa6a53b4e":[9,0,7,263,0],
-"class_mue_lu_1_1my_vec2.html#a86b2ec91c0759cf3b6eeb1baa6a53b4e":[10,0,2,255,0],
-"class_mue_lu_1_1my_vec2.html#a9c7ebfeb2ec695014550a3dc5e79fb5c":[9,0,7,263,2]
+"class_mue_lu_1_1my_triangle.html#ad6d696c5b66e70383f073d3c50741088":[9,0,7,261,1]
 };

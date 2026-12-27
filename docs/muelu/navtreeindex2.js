@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"_mue_lu___factory_factory__decl_8hpp.html":[11,0,2,2,3],
+"_mue_lu___factory_factory__decl_8hpp.html#a4869b49eafd84ae6eedf0ceda8bb66a2":[11,0,2,2,3,1],
 "_mue_lu___factory_factory__decl_8hpp_source.html":[11,0,2,2,3],
 "_mue_lu___factory_factory__def_8hpp.html":[11,0,2,2,4],
 "_mue_lu___factory_factory__def_8hpp.html#a76c293b23689c3af4ec5f6b48cbefe65":[11,0,2,2,4,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "_mue_lu___kokkos_tuning_interface_8cpp.html":[11,0,2,9,24],
 "_mue_lu___kokkos_tuning_interface_8cpp_source.html":[11,0,2,9,24],
 "_mue_lu___kokkos_tuning_interface_8hpp.html":[11,0,2,9,25],
-"_mue_lu___kokkos_tuning_interface_8hpp_source.html":[11,0,2,9,25],
-"_mue_lu___l_w_graph__decl_8hpp.html":[11,0,2,0,1,2],
-"_mue_lu___l_w_graph__decl_8hpp.html#ae6ba7b5dc57aa8252db249b8006b3fef":[11,0,2,0,1,2,1]
+"_mue_lu___kokkos_tuning_interface_8hpp_source.html":[11,0,2,9,25]
 };

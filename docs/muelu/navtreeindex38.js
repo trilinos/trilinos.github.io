@@ -1,5 +1,13 @@
 var NAVTREEINDEX38 =
 {
+"class_mue_lu_1_1_structured_line_detection_factory.html#a345818f2d8bec4429740f930bfeb7045":[10,0,2,84,3],
+"class_mue_lu_1_1_structured_line_detection_factory.html#a44132cd07f73d90c5a3c715e37172ce3":[9,0,7,92,2],
+"class_mue_lu_1_1_structured_line_detection_factory.html#a44132cd07f73d90c5a3c715e37172ce3":[10,0,2,84,2],
+"class_mue_lu_1_1_structured_line_detection_factory.html#a9d6da646b84ed74601c04cc7928e3af1":[9,0,7,92,4],
+"class_mue_lu_1_1_structured_line_detection_factory.html#a9d6da646b84ed74601c04cc7928e3af1":[10,0,2,84,4],
+"class_mue_lu_1_1_structured_line_detection_factory.html#ac348797eb8e194b2a7652ec34f2aa94d":[9,0,7,92,0],
+"class_mue_lu_1_1_structured_line_detection_factory.html#ac348797eb8e194b2a7652ec34f2aa94d":[10,0,2,84,0],
+"class_mue_lu_1_1_structured_line_detection_factory.html#acc8feeaf2b004749cf2da8bad2d403c0":[9,0,7,92,1],
 "class_mue_lu_1_1_structured_line_detection_factory.html#acc8feeaf2b004749cf2da8bad2d403c0":[10,0,2,84,1],
 "class_mue_lu_1_1_structured_r_a_p_factory.html":[9,0,7,93],
 "class_mue_lu_1_1_structured_r_a_p_factory.html":[10,0,2,85],
@@ -241,13 +249,5 @@ var NAVTREEINDEX38 =
 "class_mue_lu_1_1_toggle_coordinates_transfer_factory.html#abab55dcb0f24004e1947cb108c5b61c0":[10,0,2,195,4],
 "class_mue_lu_1_1_toggle_coordinates_transfer_factory.html#aefcdb01d5992e6fc74bb551f1522648d":[9,0,7,203,1],
 "class_mue_lu_1_1_toggle_coordinates_transfer_factory.html#aefcdb01d5992e6fc74bb551f1522648d":[10,0,2,195,1],
-"class_mue_lu_1_1_toggle_coordinates_transfer_factory.html#afa95b4fecc620c285d616c7f626b91c9":[9,0,7,203,3],
-"class_mue_lu_1_1_toggle_coordinates_transfer_factory.html#afa95b4fecc620c285d616c7f626b91c9":[10,0,2,195,3],
-"class_mue_lu_1_1_toggle_p_factory.html":[9,0,7,204],
-"class_mue_lu_1_1_toggle_p_factory.html":[10,0,2,196],
-"class_mue_lu_1_1_toggle_p_factory.html#a16d64c13cba8eb21d1fb5ec6116473cc":[9,0,7,204,14],
-"class_mue_lu_1_1_toggle_p_factory.html#a16d64c13cba8eb21d1fb5ec6116473cc":[10,0,2,196,14],
-"class_mue_lu_1_1_toggle_p_factory.html#a20d54294edfdfbc5d6c827882eaec84c":[9,0,7,204,12],
-"class_mue_lu_1_1_toggle_p_factory.html#a20d54294edfdfbc5d6c827882eaec84c":[10,0,2,196,12],
-"class_mue_lu_1_1_toggle_p_factory.html#a334748ad80cfb87f9665b4f0e5fa4d01":[9,0,7,204,11]
+"class_mue_lu_1_1_toggle_coordinates_transfer_factory.html#afa95b4fecc620c285d616c7f626b91c9":[9,0,7,203,3]
 };

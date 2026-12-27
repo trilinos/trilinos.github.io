@@ -4,7 +4,9 @@ var NAVTREEINDEX1 =
 "_mue_lu___classical_p_factory__decl_8hpp.html#a6b154397674c432fab6c2cedb1f58ae1":[11,0,2,8,3,2,1],
 "_mue_lu___classical_p_factory__decl_8hpp_source.html":[11,0,2,8,3,2],
 "_mue_lu___classical_p_factory__def_8hpp.html":[11,0,2,8,3,3],
-"_mue_lu___classical_p_factory__def_8hpp.html#a6b154397674c432fab6c2cedb1f58ae1":[11,0,2,8,3,3,1],
+"_mue_lu___classical_p_factory__def_8hpp.html#a10714910d61abfe939d6179b6649b751":[11,0,2,8,3,3,1],
+"_mue_lu___classical_p_factory__def_8hpp.html#a65ae60668d7db01c8bc9f1c6ebb7d637":[11,0,2,8,3,3,2],
+"_mue_lu___classical_p_factory__def_8hpp.html#a6b154397674c432fab6c2cedb1f58ae1":[11,0,2,8,3,3,3],
 "_mue_lu___classical_p_factory__def_8hpp.html#af6a857c25bcca4f300e01312cd6d4331":[11,0,2,8,3,3,0],
 "_mue_lu___classical_p_factory__def_8hpp_source.html":[11,0,2,8,3,3],
 "_mue_lu___classical_p_factory__fwd_8hpp.html":[11,0,2,9,0,25],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "_mue_lu___factory_base_8hpp_source.html":[11,0,2,4,7],
 "_mue_lu___factory_base__fwd_8hpp.html":[11,0,2,9,0,47],
 "_mue_lu___factory_base__fwd_8hpp.html#acc8e37790f1ea059c9fded2a64b082b0":[11,0,2,9,0,47,0],
-"_mue_lu___factory_base__fwd_8hpp_source.html":[11,0,2,9,0,47],
-"_mue_lu___factory_factory__decl_8hpp.html":[11,0,2,2,3],
-"_mue_lu___factory_factory__decl_8hpp.html#a4869b49eafd84ae6eedf0ceda8bb66a2":[11,0,2,2,3,1]
+"_mue_lu___factory_base__fwd_8hpp_source.html":[11,0,2,9,0,47]
 };

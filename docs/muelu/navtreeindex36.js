@@ -1,5 +1,13 @@
 var NAVTREEINDEX36 =
 {
+"class_mue_lu_1_1_shifted_laplacian.html#a36da627f9095ed90f8db5d725fd5033c":[10,0,2,257,79],
+"class_mue_lu_1_1_shifted_laplacian.html#a37ad0ced30e06c4ddc7fc6819f84407e":[9,0,7,265,102],
+"class_mue_lu_1_1_shifted_laplacian.html#a37ad0ced30e06c4ddc7fc6819f84407e":[10,0,2,257,102],
+"class_mue_lu_1_1_shifted_laplacian.html#a384d676bb88a4a45e2cbc89151e245b1":[9,0,7,265,55],
+"class_mue_lu_1_1_shifted_laplacian.html#a384d676bb88a4a45e2cbc89151e245b1":[10,0,2,257,55],
+"class_mue_lu_1_1_shifted_laplacian.html#a390f3af35057e06c32b17bc2550d4e24":[9,0,7,265,18],
+"class_mue_lu_1_1_shifted_laplacian.html#a390f3af35057e06c32b17bc2550d4e24":[10,0,2,257,18],
+"class_mue_lu_1_1_shifted_laplacian.html#a3c66665b36fdd5176e82e516f6179505":[9,0,7,265,87],
 "class_mue_lu_1_1_shifted_laplacian.html#a3c66665b36fdd5176e82e516f6179505":[10,0,2,257,87],
 "class_mue_lu_1_1_shifted_laplacian.html#a3cca3885d19285913f327fe026f5fb54":[9,0,7,265,98],
 "class_mue_lu_1_1_shifted_laplacian.html#a3cca3885d19285913f327fe026f5fb54":[10,0,2,257,98],
@@ -241,13 +249,5 @@ var NAVTREEINDEX36 =
 "class_mue_lu_1_1_simple_smoother.html#a5ebd31c9810839962230a0f627b42e64":[10,0,2,137,2],
 "class_mue_lu_1_1_simple_smoother.html#a687231d9666f4e756a32327beff82f12":[9,0,7,145,10],
 "class_mue_lu_1_1_simple_smoother.html#a687231d9666f4e756a32327beff82f12":[10,0,2,137,10],
-"class_mue_lu_1_1_simple_smoother.html#a7415d0994d5c8da061a0ac48fbb50cfa":[9,0,7,145,0],
-"class_mue_lu_1_1_simple_smoother.html#a7415d0994d5c8da061a0ac48fbb50cfa":[10,0,2,137,0],
-"class_mue_lu_1_1_simple_smoother.html#a820bdf006698aabcd495d6af0030c199":[9,0,7,145,7],
-"class_mue_lu_1_1_simple_smoother.html#a820bdf006698aabcd495d6af0030c199":[10,0,2,137,7],
-"class_mue_lu_1_1_simple_smoother.html#a96e8298027a1e0d6bbeacc3cafa13831":[9,0,7,145,25],
-"class_mue_lu_1_1_simple_smoother.html#a96e8298027a1e0d6bbeacc3cafa13831":[10,0,2,137,25],
-"class_mue_lu_1_1_simple_smoother.html#a9fa5f459b4fcaa377cc0450f546cc00c":[9,0,7,145,9],
-"class_mue_lu_1_1_simple_smoother.html#a9fa5f459b4fcaa377cc0450f546cc00c":[10,0,2,137,9],
-"class_mue_lu_1_1_simple_smoother.html#aafe1a63183dd1b871e29160b5065712b":[9,0,7,145,21]
+"class_mue_lu_1_1_simple_smoother.html#a7415d0994d5c8da061a0ac48fbb50cfa":[9,0,7,145,0]
 };

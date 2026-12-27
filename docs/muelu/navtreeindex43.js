@@ -1,5 +1,13 @@
 var NAVTREEINDEX43 =
 {
+"class_mue_lu_1_1my_triangle.html#ad6d696c5b66e70383f073d3c50741088":[10,0,2,253,1],
+"class_mue_lu_1_1my_triangle.html#ae354eeb0a7b130c100e2ba4d9069e794":[9,0,7,261,4],
+"class_mue_lu_1_1my_triangle.html#ae354eeb0a7b130c100e2ba4d9069e794":[10,0,2,253,4],
+"class_mue_lu_1_1my_vec2.html":[9,0,7,263],
+"class_mue_lu_1_1my_vec2.html":[10,0,2,255],
+"class_mue_lu_1_1my_vec2.html#a86b2ec91c0759cf3b6eeb1baa6a53b4e":[9,0,7,263,0],
+"class_mue_lu_1_1my_vec2.html#a86b2ec91c0759cf3b6eeb1baa6a53b4e":[10,0,2,255,0],
+"class_mue_lu_1_1my_vec2.html#a9c7ebfeb2ec695014550a3dc5e79fb5c":[9,0,7,263,2],
 "class_mue_lu_1_1my_vec2.html#a9c7ebfeb2ec695014550a3dc5e79fb5c":[10,0,2,255,2],
 "class_mue_lu_1_1my_vec2.html#abbfa1dea51a5465210e61f7cc9721188":[9,0,7,263,1],
 "class_mue_lu_1_1my_vec2.html#abbfa1dea51a5465210e61f7cc9721188":[10,0,2,255,1],
@@ -241,13 +249,5 @@ var NAVTREEINDEX43 =
 "functions_type_p.html":[10,3,3,13],
 "functions_type_r.html":[10,3,3,14],
 "functions_type_s.html":[10,3,3,15],
-"functions_type_t.html":[10,3,3,16],
-"functions_type_v.html":[10,3,3,17],
-"functions_u.html":[10,3,0,20],
-"functions_v.html":[10,3,0,21],
-"functions_vars.html":[10,3,2],
-"functions_vars.html":[10,3,2,0],
-"functions_vars_b.html":[10,3,2,1],
-"functions_vars_c.html":[10,3,2,2],
-"functions_vars_d.html":[10,3,2,3]
+"functions_type_t.html":[10,3,3,16]
 };

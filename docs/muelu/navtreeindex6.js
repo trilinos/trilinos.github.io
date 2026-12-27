@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"_mue_lu___stratimikos_smoother__fwd_8hpp_source.html":[11,0,2,9,0,159],
+"_mue_lu___structured_aggregation_factory__decl_8hpp.html":[11,0,2,0,5,8],
 "_mue_lu___structured_aggregation_factory__decl_8hpp.html#a71ef579df0c164cd63aaf757d7fe533a":[11,0,2,0,5,8,1],
 "_mue_lu___structured_aggregation_factory__decl_8hpp_source.html":[11,0,2,0,5,8],
 "_mue_lu___structured_aggregation_factory__def_8hpp.html":[11,0,2,0,5,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "_mue_lu___uzawa_smoother__decl_8hpp.html":[11,0,2,7,0,14],
 "_mue_lu___uzawa_smoother__decl_8hpp.html#aae417e5c32ae73570bc9bb2438f6a783":[11,0,2,7,0,14,1],
 "_mue_lu___uzawa_smoother__decl_8hpp_source.html":[11,0,2,7,0,14],
-"_mue_lu___uzawa_smoother__def_8hpp.html":[11,0,2,7,0,15],
-"_mue_lu___uzawa_smoother__def_8hpp_source.html":[11,0,2,7,0,15],
-"_mue_lu___uzawa_smoother__fwd_8hpp.html":[11,0,2,9,0,185]
+"_mue_lu___uzawa_smoother__def_8hpp.html":[11,0,2,7,0,15]
 };

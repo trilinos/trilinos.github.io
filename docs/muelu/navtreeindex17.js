@@ -1,5 +1,13 @@
 var NAVTREEINDEX17 =
 {
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#ac928c695fa007e739d8635670d347357":[10,0,2,4,0,4],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#acf5dda70c1b33f88e7f45d644ec1de0f":[9,0,7,4,0,11],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#acf5dda70c1b33f88e7f45d644ec1de0f":[10,0,2,4,0,11],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#ada264159e3fa52ae6f5c0a0f0e629a8d":[9,0,7,4,0,8],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#ada264159e3fa52ae6f5c0a0f0e629a8d":[10,0,2,4,0,8],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#af4944803e2e0bbcdf732d12217f98209":[9,0,7,4,0,0],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#af4944803e2e0bbcdf732d12217f98209":[10,0,2,4,0,0],
+"class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#aff7600d7c76bf01a0591f66356b7f6d6":[9,0,7,4,0,5],
 "class_mue_lu_1_1_distance_laplacian_1_1_unweighted_distance_functor.html#aff7600d7c76bf01a0591f66356b7f6d6":[10,0,2,4,0,5],
 "class_mue_lu_1_1_distance_laplacian_1_1_vector_drop_functor.html":[9,0,7,4,7],
 "class_mue_lu_1_1_distance_laplacian_1_1_vector_drop_functor.html":[10,0,2,4,7],
@@ -241,13 +249,5 @@ var NAVTREEINDEX17 =
 "class_mue_lu_1_1_facade_simple.html#afdefbd7c48c0d7c304df97c1270bf7b8":[10,0,2,55,1],
 "class_mue_lu_1_1_factory.html":[9,0,7,97],
 "class_mue_lu_1_1_factory.html":[10,0,2,89],
-"class_mue_lu_1_1_factory.html#a03a3a7f4fb3d408a57eed75f9ce6f66e":[9,0,7,97,6],
-"class_mue_lu_1_1_factory.html#a03a3a7f4fb3d408a57eed75f9ce6f66e":[10,0,2,89,6],
-"class_mue_lu_1_1_factory.html#a07c6036d140f9c522227b87d586306f0":[9,0,7,97,2],
-"class_mue_lu_1_1_factory.html#a07c6036d140f9c522227b87d586306f0":[10,0,2,89,2],
-"class_mue_lu_1_1_factory.html#a0d0276a8e5af4cad7be9d002b955f8d0":[9,0,7,97,20],
-"class_mue_lu_1_1_factory.html#a0d0276a8e5af4cad7be9d002b955f8d0":[10,0,2,89,20],
-"class_mue_lu_1_1_factory.html#a27d16374f4005df25deafffb46b67cf7":[9,0,7,97,1],
-"class_mue_lu_1_1_factory.html#a27d16374f4005df25deafffb46b67cf7":[10,0,2,89,1],
-"class_mue_lu_1_1_factory.html#a314faa92bb48ca9c400aaff1858689c3":[9,0,7,97,17]
+"class_mue_lu_1_1_factory.html#a03a3a7f4fb3d408a57eed75f9ce6f66e":[9,0,7,97,6]
 };
