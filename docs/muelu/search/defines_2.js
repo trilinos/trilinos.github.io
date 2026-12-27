@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['horizontal_0',['HORIZONTAL',['../_mue_lu___line_detection_factory__decl_8hpp.html#a583cfe7670aa69f02d684bb5c5d3799e',1,'HORIZONTAL:&#160;MueLu_LineDetectionFactory_decl.hpp'],['../_mue_lu___semi_coarsen_p_factory__decl_8hpp.html#a583cfe7670aa69f02d684bb5c5d3799e',1,'HORIZONTAL:&#160;MueLu_SemiCoarsenPFactory_decl.hpp']]]
+  ['fetch_5fand_5fpossibly_5flump_5frow_0',['FETCH_AND_POSSIBLY_LUMP_ROW',['../_mue_lu___classical_p_factory__def_8hpp.html#a65ae60668d7db01c8bc9f1c6ebb7d637',1,'MueLu_ClassicalPFactory_def.hpp']]]
 ];

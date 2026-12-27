@@ -8,8 +8,9 @@ var class_mue_lu_1_1_classical_p_factory =
     [ "Build", "class_mue_lu_1_1_classical_p_factory.html#a63c55c6044b595adcc63578799181175", null ],
     [ "BuildP", "class_mue_lu_1_1_classical_p_factory.html#a0cc5ea62776ca5f70f5c97c7efa1d558", null ],
     [ "GenerateStrengthFlags", "class_mue_lu_1_1_classical_p_factory.html#af47a5281c69fa315ceb078c56c18247e", null ],
+    [ "setupDistributedLump", "class_mue_lu_1_1_classical_p_factory.html#aff564bf4c78eead29ccef2e2141f22a0", null ],
     [ "GhostCoarseMap", "class_mue_lu_1_1_classical_p_factory.html#afc9c5553e5ab18dbe58e4ec9f603cc91", null ],
-    [ "Coarsen_ClassicalModified", "class_mue_lu_1_1_classical_p_factory.html#a2eba4889e30b8e0fed33ee2aa27a96eb", null ],
-    [ "Coarsen_Direct", "class_mue_lu_1_1_classical_p_factory.html#a54dc4037e58843b1ab977ab843bebae9", null ],
+    [ "Coarsen_ClassicalModified", "class_mue_lu_1_1_classical_p_factory.html#a1e7ab37fb594dec5eada795338c3a5b2", null ],
+    [ "Coarsen_Direct", "class_mue_lu_1_1_classical_p_factory.html#a4b982cc5b95d4fac057aae464b540d64", null ],
     [ "Coarsen_Ext_Plus_I", "class_mue_lu_1_1_classical_p_factory.html#a4865ccec0ef0a148ee3c8dae2c60a71d", null ]
 ];

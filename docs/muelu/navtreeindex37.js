@@ -1,5 +1,13 @@
 var NAVTREEINDEX37 =
 {
+"class_mue_lu_1_1_simple_smoother.html#a7415d0994d5c8da061a0ac48fbb50cfa":[10,0,2,137,0],
+"class_mue_lu_1_1_simple_smoother.html#a820bdf006698aabcd495d6af0030c199":[9,0,7,145,7],
+"class_mue_lu_1_1_simple_smoother.html#a820bdf006698aabcd495d6af0030c199":[10,0,2,137,7],
+"class_mue_lu_1_1_simple_smoother.html#a96e8298027a1e0d6bbeacc3cafa13831":[9,0,7,145,25],
+"class_mue_lu_1_1_simple_smoother.html#a96e8298027a1e0d6bbeacc3cafa13831":[10,0,2,137,25],
+"class_mue_lu_1_1_simple_smoother.html#a9fa5f459b4fcaa377cc0450f546cc00c":[9,0,7,145,9],
+"class_mue_lu_1_1_simple_smoother.html#a9fa5f459b4fcaa377cc0450f546cc00c":[10,0,2,137,9],
+"class_mue_lu_1_1_simple_smoother.html#aafe1a63183dd1b871e29160b5065712b":[9,0,7,145,21],
 "class_mue_lu_1_1_simple_smoother.html#aafe1a63183dd1b871e29160b5065712b":[10,0,2,137,21],
 "class_mue_lu_1_1_simple_smoother.html#ab073eed9308681f108d1961019ea788e":[9,0,7,145,24],
 "class_mue_lu_1_1_simple_smoother.html#ab073eed9308681f108d1961019ea788e":[10,0,2,137,24],
@@ -241,13 +249,5 @@ var NAVTREEINDEX37 =
 "class_mue_lu_1_1_structured_aggregation_factory__kokkos.html#aba5fdc2392bc71520af1bf6cd8745799":[10,0,2,39,1],
 "class_mue_lu_1_1_structured_line_detection_factory.html":[9,0,7,92],
 "class_mue_lu_1_1_structured_line_detection_factory.html":[10,0,2,84],
-"class_mue_lu_1_1_structured_line_detection_factory.html#a345818f2d8bec4429740f930bfeb7045":[9,0,7,92,3],
-"class_mue_lu_1_1_structured_line_detection_factory.html#a345818f2d8bec4429740f930bfeb7045":[10,0,2,84,3],
-"class_mue_lu_1_1_structured_line_detection_factory.html#a44132cd07f73d90c5a3c715e37172ce3":[9,0,7,92,2],
-"class_mue_lu_1_1_structured_line_detection_factory.html#a44132cd07f73d90c5a3c715e37172ce3":[10,0,2,84,2],
-"class_mue_lu_1_1_structured_line_detection_factory.html#a9d6da646b84ed74601c04cc7928e3af1":[9,0,7,92,4],
-"class_mue_lu_1_1_structured_line_detection_factory.html#a9d6da646b84ed74601c04cc7928e3af1":[10,0,2,84,4],
-"class_mue_lu_1_1_structured_line_detection_factory.html#ac348797eb8e194b2a7652ec34f2aa94d":[9,0,7,92,0],
-"class_mue_lu_1_1_structured_line_detection_factory.html#ac348797eb8e194b2a7652ec34f2aa94d":[10,0,2,84,0],
-"class_mue_lu_1_1_structured_line_detection_factory.html#acc8feeaf2b004749cf2da8bad2d403c0":[9,0,7,92,1]
+"class_mue_lu_1_1_structured_line_detection_factory.html#a345818f2d8bec4429740f930bfeb7045":[9,0,7,92,3]
 };

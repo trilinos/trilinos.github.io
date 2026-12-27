@@ -117,6 +117,8 @@ $(function(){initNavTree('_mue_lu___classical_p_factory__def_8hpp.html','',''); 
 <code>#include &quot;MueLu_ClassicalMapFactory.hpp&quot;</code><br />
 <code>#include &quot;MueLu_AmalgamationInfo.hpp&quot;</code><br />
 <code>#include &quot;MueLu_LWGraph.hpp&quot;</code><br />
+<code>#include &quot;MueLu_LWGraph_kokkos.hpp&quot;</code><br />
+<code>#include &quot;<a class="el" href="_mue_lu___no_factory_8hpp_source.html">MueLu_NoFactory.hpp</a>&quot;</code><br />
 </div>
 <p><a href="_mue_lu___classical_p_factory__def_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -128,6 +130,8 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:af6a857c25bcca4f300e01312cd6d4331" id="r_af6a857c25bcca4f300e01312cd6d4331"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6a857c25bcca4f300e01312cd6d4331">SET_VALID_ENTRY</a>(name)</td></tr>
+<tr class="memitem:a10714910d61abfe939d6179b6649b751" id="r_a10714910d61abfe939d6179b6649b751"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10714910d61abfe939d6179b6649b751">DISTRIBUTED_LUMP</a>(A_vals,  edgeIsStrong,  row_start,  row,  lumpWeight)</td></tr>
+<tr class="memitem:a65ae60668d7db01c8bc9f1c6ebb7d637" id="r_a65ae60668d7db01c8bc9f1c6ebb7d637"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65ae60668d7db01c8bc9f1c6ebb7d637">FETCH_AND_POSSIBLY_LUMP_ROW</a>(useDistributedLumping,  A,  i,  A_indices_i,  A_vals_i,  A_indices_i_copy,  A_vals_i_copy,  edgeIsStrong,  row_start,  lumpWeight)</td></tr>
 <tr class="memitem:a6b154397674c432fab6c2cedb1f58ae1" id="r_a6b154397674c432fab6c2cedb1f58ae1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b154397674c432fab6c2cedb1f58ae1">MUELU_CLASSICALPFACTORY_SHORT</a></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -149,6 +153,128 @@ Macros</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="a10714910d61abfe939d6179b6649b751" name="a10714910d61abfe939d6179b6649b751"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10714910d61abfe939d6179b6649b751">&#9670;&#160;</a></span>DISTRIBUTED_LUMP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DISTRIBUTED_LUMP</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A_vals</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>edgeIsStrong</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>row_start</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>lumpWeight</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">  {                                                                                                      \</div>
+<div class="line">    for (LO iii = 0; iii &lt; (A_vals).size(); ++iii) {                                                     \</div>
+<div class="line">      if (!(edgeIsStrong)[(row_start) + iii])                                                            \</div>
+<div class="line">        (A_vals)[iii] = Teuchos::ScalarTraits&lt;SC&gt;::zero();                                               \</div>
+<div class="line">      else                                                                                               \</div>
+<div class="line">        A_vals[iii] = A_vals[iii] + Teuchos::ScalarTraits&lt;SC&gt;::magnitude(A_vals[iii]) * lumpWeight[row]; \</div>
+<div class="line">    }                                                                                                    \</div>
+<div class="line">  }</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html#l00390">390</a> of file <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html">MueLu_ClassicalPFactory_def.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a65ae60668d7db01c8bc9f1c6ebb7d637" name="a65ae60668d7db01c8bc9f1c6ebb7d637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65ae60668d7db01c8bc9f1c6ebb7d637">&#9670;&#160;</a></span>FETCH_AND_POSSIBLY_LUMP_ROW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FETCH_AND_POSSIBLY_LUMP_ROW</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>useDistributedLumping</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A_indices_i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A_vals_i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A_indices_i_copy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A_vals_i_copy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>edgeIsStrong</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>row_start</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>lumpWeight</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">  {                                                                                                                                                           \</div>
+<div class="line">    if (useDistributedLumping) {                                                                                                                              \</div>
+<div class="line">      <span class="keywordtype">size_t</span> numEntries = (A).getNumEntriesInLocalRow(i);                                                                                                     \</div>
+<div class="line">      (A_indices_i_copy).resize(numEntries);                                                                                                                  \</div>
+<div class="line">      (A_vals_i_copy).resize(numEntries);                                                                                                                     \</div>
+<div class="line">      (A).getLocalRowCopy(i, (A_indices_i_copy)(), (A_vals_i_copy)(), numEntries);                                                                            \</div>
+<div class="line">      DISTRIBUTED_LUMP((A_vals_i_copy)(), edgeIsStrong, row_start, i, lumpWeight);                                                                            \</div>
+<div class="line">      (A_indices_i) = (A_indices_i_copy)();                                                                                                                   \</div>
+<div class="line">      (A_vals_i)    = (A_vals_i_copy)();                                                                                                                      \</div>
+<div class="line">    } <span class="keywordflow">else</span> {                                                                                                                                                  \</div>
+<div class="line">      (A).getLocalRowView(i, A_indices_i, A_vals_i);                                                                                                          \</div>
+<div class="line">    }                                                                                                                                                         \</div>
+<div class="line">  }</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html#l00402">402</a> of file <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html">MueLu_ClassicalPFactory_def.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a6b154397674c432fab6c2cedb1f58ae1" name="a6b154397674c432fab6c2cedb1f58ae1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6b154397674c432fab6c2cedb1f58ae1">&#9670;&#160;</a></span>MUELU_CLASSICALPFACTORY_SHORT</h2>
 
@@ -161,7 +287,7 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html#l01086">1086</a> of file <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html">MueLu_ClassicalPFactory_def.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html#l01221">1221</a> of file <a class="el" href="_mue_lu___classical_p_factory__def_8hpp_source.html">MueLu_ClassicalPFactory_def.hpp</a>.</p>
 
 </div>
 </div>

@@ -23,6 +23,7 @@ var searchData=
   ['lotupleview_20',['LOTupleView',['../class_mue_lu_1_1_index_manager__kokkos.html#a47bfa42ac48d1eb40cfafcdab706742b',1,'MueLu::IndexManager_kokkos::LOTupleView'],['../class_mue_lu_1_1_region_r_factory__kokkos.html#a0b692480e284ed63034292348a90fe59',1,'MueLu::RegionRFactory_kokkos::LOTupleView']]],
   ['lovectorview_21',['LOVectorView',['../class_mue_lu_1_1_aggregation_structured_algorithm.html#a0070f3ea7a81a40e2c6374f5172835cc',1,'MueLu::AggregationStructuredAlgorithm']]],
   ['lsc_22',['LSC',['/home/runner/work/trilinos.github.io/trilinos.github.io/Trilinos/packages/muelu/doc/../../../packages/ifpack2/doc/html/class_ifpack2_1_1_container_impl.html#aa0783aa5543beda71383aa0cf2256ce4',1,'Ifpack2::ContainerImpl']]],
-  ['lwgraphhosttype_23',['LWGraphHostType',['../class_mue_lu_1_1_aggregation_algorithm_base.html#a3a973bc9c902dceaa8d8124b1e717ec4',1,'MueLu::AggregationAlgorithmBase']]],
-  ['lwgraphtype_24',['LWGraphType',['../class_mue_lu_1_1_aggregation_algorithm_base.html#a77f2078429beb1f03263c76e9d47f549',1,'MueLu::AggregationAlgorithmBase']]]
+  ['lwgraphdevice_23',['LWGraphDevice',['../class_mue_lu_1_1_classical_map_factory.html#a3c6597b911c07c3c6fda28864d575bc1',1,'MueLu::ClassicalMapFactory']]],
+  ['lwgraphhosttype_24',['LWGraphHostType',['../class_mue_lu_1_1_aggregation_algorithm_base.html#a3a973bc9c902dceaa8d8124b1e717ec4',1,'MueLu::AggregationAlgorithmBase']]],
+  ['lwgraphtype_25',['LWGraphType',['../class_mue_lu_1_1_aggregation_algorithm_base.html#a77f2078429beb1f03263c76e9d47f549',1,'MueLu::AggregationAlgorithmBase']]]
 ];
